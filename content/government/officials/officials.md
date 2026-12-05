@@ -1,10 +1,10 @@
 # Officials
 
-Meet the elected officials of {GOVERNMENT_NAME}'s executive and legislative branches.
+Find out who represents you in {GOVERNMENT_NAME}: the Mayor and Vice Mayor, your district's member of Congress, and your district's city councilors.
 
 # City Council
 
-The **Sangguniang Panlungsod** is the legislative body of **{GOVERNMENT_NAME}**, composed of the Vice Mayor as presiding officer, eight elected councilors from each of the three legislative districts, and three sectoral representatives who sit ex officio: the presidents of the youth council (SK) federation and of the league of barangays, and the Indigenous Peoples Mandatory Representative.
+The Vice Mayor leads the **City Council** (Sangguniang Panlungsod), which passes the city's ordinances. Each of the three districts elects eight councilors. Three more members sit on the Council because of another role: the presidents of the youth council (SK) federation and of the league of barangays, and the Indigenous Peoples Mandatory Representative.
 
 # Committee changes
 

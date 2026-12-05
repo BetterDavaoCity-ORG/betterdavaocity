@@ -21,6 +21,14 @@ interface OfficialsPageProps {
   documentSlug: string;
 }
 
+/** One office phone line: what to show, what to dial, and any local. */
+interface PhoneLine {
+  display: string;
+  /** E.164 number for the tel: link, e.g. +63822411000. */
+  tel: string;
+  note?: string;
+}
+
 interface CongressionalRep {
   district: string;
   name: string;
@@ -56,13 +64,14 @@ interface CommitteeChair {
   districtAnchor?: string;
 }
 
-/** "Chairs (as of July 2025): Health; Social Services". Committee names
- * contain commas. The date says which committee list the chairs come from. */
+/** "Committee chair (July 2025 list): Health; Social Services". Committee
+ * names contain commas, so they are split with semicolons. The date names the
+ * official list the chairs come from, which may since have changed. */
 function ChairsLine({ chairs, asOf }: { chairs?: string[]; asOf?: string }) {
   if (!chairs?.length) return null;
   return (
     <span className="block text-sm font-normal text-gray-700">
-      Chairs{asOf ? ` (as of ${asOf})` : ''}: {chairs.join('; ')}
+      Committee chair{asOf ? ` (${asOf} list)` : ''}: {chairs.join('; ')}
     </span>
   );
 }
@@ -73,8 +82,12 @@ interface OfficialsData {
   MAYOR?: string;
   HONORIFIC_TITLE?: string;
   VICE_MAYOR?: string;
+  /** As printed by the City directory; kept for the source record. */
   MAYOR_CONTACT?: string;
   VICE_MAYOR_CONTACT?: string;
+  /** The same numbers, split into lines a phone can dial. */
+  MAYOR_PHONES?: PhoneLine[];
+  VICE_MAYOR_PHONES?: PhoneLine[];
   MAYOR_PHOTO?: string;
   VICE_MAYOR_PHOTO?: string;
   /** ISO date of the standing committee list the `chairs` come from. */
@@ -179,7 +192,7 @@ function OfficialPhoto({
       {showImage ? (
         <img
           src={src}
-          alt={`Photo of ${name}`}
+          alt=""
           className="w-full h-full object-cover object-top"
           loading="lazy"
           onError={() => setFailed(true)}
@@ -199,12 +212,12 @@ function PersonRow({
   name,
   role,
   photo,
-  contactNumber,
+  phones = [],
 }: {
   name: string;
   role: string;
   photo?: string;
-  contactNumber?: string;
+  phones?: PhoneLine[];
 }) {
   return (
     <div className="flex items-center gap-4">
@@ -219,14 +232,26 @@ function PersonRow({
         <h3 className="text-lg font-bold text-gray-900 leading-snug text-balance break-words">
           {name}
         </h3>
-        {contactNumber && (
-          <p className="mt-1 inline-flex items-start gap-1.5 text-sm text-gray-700">
-            <Phone
-              className="h-[1em] w-[1em] mt-[0.2em] shrink-0"
-              aria-hidden="true"
-            />
-            <span className="tabular-nums">{contactNumber}</span>
-          </p>
+        {phones.length > 0 && (
+          <ul className="mt-2 space-y-1 text-sm text-gray-700">
+            {phones.map(line => (
+              <li key={line.tel} className="flex items-start gap-1.5">
+                <Phone
+                  className="h-[1em] w-[1em] mt-[0.2em] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  <a
+                    href={`tel:${line.tel}`}
+                    className="inline-block py-1 font-semibold tabular-nums text-primary-600 underline underline-offset-2 hover:text-primary-800"
+                  >
+                    {line.display}
+                  </a>
+                  {line.note && `, ${line.note}`}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </div>
@@ -417,7 +442,7 @@ export default function OfficialsPage({
         {(mayor || viceMayor) && (
           <section aria-labelledby="citywide-heading" className="mt-12">
             <Heading level={2} size={3}>
-              <span id="citywide-heading">Citywide</span>
+              <span id="citywide-heading">Mayor and Vice Mayor</span>
             </Heading>
             <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
               {mayor && (
@@ -426,7 +451,7 @@ export default function OfficialsPage({
                     role={`Mayor of ${gov}`}
                     name={mayor}
                     photo={data.MAYOR_PHOTO}
-                    contactNumber={data.MAYOR_CONTACT}
+                    phones={data.MAYOR_PHONES}
                   />
                 </li>
               )}
@@ -436,7 +461,7 @@ export default function OfficialsPage({
                     role={`Vice Mayor of ${gov}`}
                     name={viceMayor}
                     photo={data.VICE_MAYOR_PHOTO}
-                    contactNumber={data.VICE_MAYOR_CONTACT}
+                    phones={data.VICE_MAYOR_PHONES}
                   />
                 </li>
               )}
@@ -581,9 +606,13 @@ export default function OfficialsPage({
             </Heading>
             <p className="mb-4 max-w-[65ch] text-gray-700">
               The Council splits its work into committees by topic, each led by
-              a chair. Find your topic to see who leads it.
+              a council member. Look for your topic to see who leads it.
               {committeesAsOf &&
-                ` This list is as of ${committeesAsOf}, the latest official list we have. Some committees and chairs may have changed since.`}
+                ` This is the official list of ${committeesAsOf}, the latest we could find.`}
+              {committeesAsOf &&
+                (sectionMap['Committee changes']
+                  ? ' A news report says some chairs have changed since; see the note below the list.'
+                  : ' Some chairs may have changed since.')}
             </p>
             <ul className="grid grid-cols-1 border-t border-gray-200 md:grid-cols-2 md:gap-x-8">
               {committeeChairs.map(c => (

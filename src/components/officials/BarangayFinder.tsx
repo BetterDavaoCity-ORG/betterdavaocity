@@ -109,7 +109,7 @@ export default function BarangayFinder({
           aria-describedby={statusId}
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="e.g. Mintal, Matina Crossing, 23-C"
+          placeholder="e.g. Mintal or 23-C"
           className="h-12 w-full rounded-lg border border-gray-300 bg-white pl-10 pr-4 text-base text-gray-900 placeholder:text-gray-600 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
       </div>

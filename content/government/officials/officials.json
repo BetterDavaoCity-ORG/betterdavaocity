@@ -6,6 +6,25 @@
   "VICE_MAYOR": "Rodrigo S. Duterte II",
   "MAYOR_CONTACT": "241-1000 Local 265/266",
   "VICE_MAYOR_CONTACT": "222-0855 to 63/ 221-9991 Local 228/428",
+  "MAYOR_PHONES": [
+    {
+      "display": "(082) 241-1000",
+      "tel": "+63822411000",
+      "note": "local 265 or 266"
+    }
+  ],
+  "VICE_MAYOR_PHONES": [
+    {
+      "display": "(082) 222-0855",
+      "tel": "+63822220855",
+      "note": "or any line up to 222-0863; local 228 or 428"
+    },
+    {
+      "display": "(082) 221-9991",
+      "tel": "+63822219991",
+      "note": "local 228 or 428"
+    }
+  ],
   "MAYOR_PHOTO": "/images/officials/sebastian-duterte.jpg",
   "VICE_MAYOR_PHOTO": "/images/officials/rodrigo-duterte-ii.jpg",
   "COMMITTEES_AS_OF": "2025-07-01",
