@@ -1,6 +1,6 @@
 {
   "GOVERNMENT_NAME": "Davao City",
-  "LAST_UPDATED": "2026-08-08",
+  "LAST_UPDATED": "2026-12-05",
   "MAYOR": "Sebastian Z. Duterte",
   "HONORIFIC_TITLE": "Hon.",
   "VICE_MAYOR": "Rodrigo S. Duterte II",
@@ -8,6 +8,7 @@
   "VICE_MAYOR_CONTACT": "222-0855 to 63/ 221-9991 Local 228/428",
   "MAYOR_PHOTO": "/images/officials/sebastian-duterte.jpg",
   "VICE_MAYOR_PHOTO": "/images/officials/rodrigo-duterte-ii.jpg",
+  "COMMITTEES_AS_OF": "2025-07-01",
   "congressionalReps": [
     {
       "district": "1st District",
@@ -25,45 +26,411 @@
       "photo": "/images/officials/isidro-ungab.jpg"
     }
   ],
+  "districtAreas": [
+    {
+      "district": "1st District",
+      "areas": [
+        {
+          "name": "Poblacion",
+          "barangays": [
+            "1-A",
+            "2-A",
+            "3-A",
+            "4-A",
+            "5-A",
+            "6-A",
+            "7-A",
+            "8-A",
+            "9-A",
+            "10-A",
+            "11-B",
+            "12-B",
+            "13-B",
+            "14-B",
+            "15-B",
+            "16-B",
+            "17-B",
+            "18-B",
+            "19-B",
+            "20-B",
+            "21-C",
+            "22-C",
+            "23-C",
+            "24-C",
+            "25-C",
+            "26-C",
+            "27-C",
+            "28-C",
+            "29-C",
+            "30-C",
+            "31-D",
+            "32-D",
+            "33-D",
+            "34-D",
+            "35-D",
+            "36-D",
+            "37-D",
+            "38-D",
+            "39-D",
+            "40-D"
+          ]
+        },
+        {
+          "name": "Talomo",
+          "barangays": [
+            "Bago Aplaya",
+            "Bago Gallera",
+            "Baliok",
+            "Bucana",
+            "Catalunan Grande",
+            "Catalunan Pequeño",
+            "Dumoy",
+            "Langub",
+            "Maa",
+            "Magtuod",
+            "Matina Aplaya",
+            "Matina Crossing",
+            "Matina Pangi",
+            "Talomo Proper"
+          ]
+        }
+      ]
+    },
+    {
+      "district": "2nd District",
+      "areas": [
+        {
+          "name": "Agdao",
+          "barangays": [
+            "Agdao Proper",
+            "Wilfredo Aquino",
+            "Centro",
+            "Lapu-Lapu",
+            "Leon Garcia",
+            "Tomas Monteverde",
+            "Paciano Bangoy",
+            "Rafael Castillo",
+            "San Antonio",
+            "Ubalde",
+            "Vicente Duterte"
+          ]
+        },
+        {
+          "name": "Buhangin",
+          "barangays": [
+            "Acacia",
+            "Angliongto",
+            "Buhangin Proper",
+            "Cabantian",
+            "Callawa",
+            "Communal",
+            "Hizon",
+            "Indangan",
+            "Mandug",
+            "Pampanga",
+            "Sasa",
+            "Tigatto",
+            "Waan"
+          ]
+        },
+        {
+          "name": "Bunawan",
+          "barangays": [
+            "Bunawan Proper",
+            "Gatungan",
+            "Ilang",
+            "Lasang",
+            "Mahayag",
+            "Mudiang",
+            "Panacan",
+            "San Isidro",
+            "Tibungco"
+          ]
+        },
+        {
+          "name": "Paquibato",
+          "barangays": [
+            "Colosas",
+            "Fatima",
+            "Lumiad",
+            "Mabuhay",
+            "Malabog",
+            "Mapula",
+            "Panalum",
+            "Pandaitan",
+            "Paquibato Proper",
+            "Paradise Embac",
+            "Salapawan",
+            "Sumimao",
+            "Tapak"
+          ]
+        }
+      ]
+    },
+    {
+      "district": "3rd District",
+      "areas": [
+        {
+          "name": "Baguio",
+          "barangays": [
+            "Baguio Proper",
+            "Cadalian",
+            "Carmen",
+            "Gumalang",
+            "Malagos",
+            "Tambobong",
+            "Tawan-Tawan",
+            "Wines"
+          ]
+        },
+        {
+          "name": "Calinan",
+          "barangays": [
+            "Biao Joaquin",
+            "Calinan Poblacion",
+            "Cawayan",
+            "Dacudao",
+            "Dalagdag",
+            "Dominga",
+            "Inayangan",
+            "Lacson",
+            "Lamanan",
+            "Lampianao",
+            "Megcawayan",
+            "Pangyan",
+            "Riverside",
+            "Saloy",
+            "Sirib",
+            "Subasta",
+            "Talomo River",
+            "Tamayong",
+            "Wangan"
+          ]
+        },
+        {
+          "name": "Marilog",
+          "barangays": [
+            "Baganihan",
+            "Bantol",
+            "Buda",
+            "Dalag",
+            "Datu Salumay",
+            "Gumitan",
+            "Magsaysay",
+            "Malamba",
+            "Marilog Proper",
+            "Salaysay",
+            "Suawan",
+            "Tamugan"
+          ]
+        },
+        {
+          "name": "Tugbok",
+          "barangays": [
+            "Angalan",
+            "Bago Oshiro",
+            "Balingaeng",
+            "Biao Escuela",
+            "Biao Guianga",
+            "Los Amigos",
+            "Manambulan",
+            "Manuel Guianga",
+            "Matina Biao",
+            "Mintal",
+            "New Carmen",
+            "New Valencia",
+            "Sto. Niño",
+            "Tacunan",
+            "Tagakpan",
+            "Talandang",
+            "Tugbok Proper",
+            "Ula"
+          ]
+        },
+        {
+          "name": "Toril",
+          "barangays": [
+            "Alambre",
+            "Atan-Awe",
+            "Bankas Heights",
+            "Baracatan",
+            "Bato",
+            "Bayabas",
+            "Binugao",
+            "Camansi",
+            "Catigan",
+            "Crossing Bayabas",
+            "Daliao",
+            "Daliaon Plantation",
+            "Eden",
+            "Kilate",
+            "Lizada",
+            "Lubogan",
+            "Marapangi",
+            "Mulig",
+            "Sibulan",
+            "Sirawan",
+            "Tagluno",
+            "Tagurano",
+            "Tibuloy",
+            "Toril Proper",
+            "Tungkalan"
+          ]
+        }
+      ]
+    }
+  ],
   "councilDistricts": [
     {
       "district": "1st District",
       "members": [
-        { "name": "Ragde Niño P. Ibuyan" },
-        { "name": "Luna Marie Dominique S. Acosta" },
-        { "name": "Jessica M. Bonguyan" },
-        { "name": "Temujin B. Ocampo" },
-        { "name": "Pamela A. Librado" },
-        { "name": "Bonz Andre A. Militar" },
-        { "name": "J. Melchor B. Quitain Jr." },
-        { "vacant": true }
+        {
+          "name": "Ragde Niño P. Ibuyan",
+          "chairs": ["Government Enterprises and Privatization"]
+        },
+        {
+          "name": "Luna Maria Dominique S. Acosta",
+          "chairs": ["Anti-Terrorism", "Peace and Public Safety"]
+        },
+        {
+          "name": "Jessica M. Bonguyan",
+          "chairs": ["Public Works and Highways"]
+        },
+        {
+          "name": "Temujin B. Ocampo",
+          "chairs": [
+            "Environment and Natural Resources",
+            "Special Publications"
+          ]
+        },
+        {
+          "name": "Pamela A. Librado",
+          "chairs": [
+            "Civil, Political, and Human Rights",
+            "Labor and Employment Opportunities"
+          ]
+        },
+        {
+          "name": "Bonz Andre A. Militar",
+          "chairs": ["Information Technology"]
+        },
+        {
+          "name": "J. Melchor B. Quitain Jr.",
+          "chairs": ["City-Owned Real Properties"]
+        },
+        {
+          "vacant": true
+        }
       ]
     },
     {
       "district": "2nd District",
       "members": [
-        { "name": "Richlyn N. Justol-Baguilod" },
-        { "name": "Danilo C. Dayanghirang" },
-        { "name": "Louie John J. Bonguyan" },
-        { "name": "Doce L. Apostol" },
-        { "name": "Diosdado Angelo R. Mahipus" },
-        { "name": "Arnolfo Ricardo B. Cabling" },
-        { "name": "Ralph O. Abella" },
-        { "name": "Al Ryan S. Alejandre" }
+        {
+          "name": "Richlyn N. Justol-Baguilod",
+          "chairs": ["Women, Children, and Family Relations"]
+        },
+        {
+          "name": "Danilo C. Dayanghirang",
+          "chairs": [
+            "Finance, Ways and Means, and Appropriations",
+            "Games and Amusements"
+          ]
+        },
+        {
+          "name": "Louie John J. Bonguyan",
+          "chairs": [
+            "Energy and Water",
+            "Housing and Subdivision Development under BP 220 (Economic Housing Projects)"
+          ]
+        },
+        {
+          "name": "Doce L. Apostol",
+          "chairs": ["Franchises and Public Utilities"]
+        },
+        {
+          "name": "Diosdado Angelo R. Mahipus",
+          "chairs": [
+            "Housing, Rural and Urban Development (Socialized Housing Projects)",
+            "Oversight Committee"
+          ]
+        },
+        {
+          "name": "Arnolfo Ricardo B. Cabling",
+          "chairs": ["Ethics and Good Government"]
+        },
+        {
+          "name": "Ralph O. Abella",
+          "chairs": ["Agriculture, Aquaculture, and Food"]
+        },
+        {
+          "name": "Al Ryan S. Alejandre",
+          "chairs": ["Cooperative Development and People’s Participation"]
+        }
       ]
     },
     {
       "district": "3rd District",
       "members": [
-        { "name": "Alberto T. Ungab" },
-        { "name": "Antoinette G. Principe" },
-        { "name": "Trisha Ann J. Villafuerte" },
-        { "name": "Myrna G. Dalodo-Ortiz" },
-        { "name": "Bai Hundra N. Advincula" },
-        { "name": "Rachel P. Zozobrado" },
-        { "name": "Jose Marie Bernardo R. Baluran" },
-        { "name": "Lorenzo Benjamin D. Villafuerte" }
+        {
+          "name": "Alberto T. Ungab",
+          "chairs": [
+            "Appointments and Government Reorganization",
+            "Disaster Risk Reduction and Management"
+          ]
+        },
+        {
+          "name": "Antoinette G. Principe",
+          "chairs": ["Education, Science and Technology, Arts and Culture"]
+        },
+        {
+          "name": "Trisha Ann J. Villafuerte",
+          "chairs": ["Health"]
+        },
+        {
+          "name": "Myrna G. Dalodo-Ortiz",
+          "chairs": [
+            "Tourism and Beautification",
+            "Trade, Commerce, and Industry"
+          ]
+        },
+        {
+          "name": "Bai Hundra N. Advincula",
+          "chairs": ["Rules, Privileges, Laws, and Ordinances"]
+        },
+        {
+          "name": "Rachel P. Zozobrado",
+          "chairs": ["International Relations"]
+        },
+        {
+          "name": "Jose Marie Bernardo R. Baluran",
+          "chairs": ["Transportation and Communications"]
+        },
+        {
+          "name": "Lorenzo Benjamin D. Villafuerte",
+          "chairs": ["Social Services"]
+        }
       ]
+    }
+  ],
+  "exOfficioMembers": [
+    {
+      "name": "Kristine May John A. Mercado",
+      "role": "President, Sangguniang Kabataan (youth council) Federation",
+      "since": "2023-11-21",
+      "chairs": ["Youth and Sports Development"]
+    },
+    {
+      "name": "January N. Duterte",
+      "role": "President, Liga ng mga Barangay (league of barangays)",
+      "since": "2024-01-30",
+      "chairs": ["Barangay Affairs"]
+    },
+    {
+      "name": "Pagdatua Demetrio B. Bolo Sr.",
+      "role": "Indigenous Peoples Mandatory Representative",
+      "since": "2025-03-21",
+      "chairs": ["Indigenous People, Cultural Communities and Muslim Affairs"]
     }
   ]
 }

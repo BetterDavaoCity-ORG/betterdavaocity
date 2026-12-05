@@ -10,6 +10,9 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 import { Phone } from 'lucide-react';
 import SEO from '../components/SEO';
+import BarangayFinder, {
+  type DistrictArea,
+} from '../components/officials/BarangayFinder';
 
 interface OfficialsPageProps {
   markdownContent: MarkdownContent;
@@ -26,11 +29,41 @@ interface CongressionalRep {
 interface CouncilMember {
   name?: string;
   vacant?: boolean;
+  /** Standing committees this member chairs. */
+  chairs?: string[];
 }
 
 interface CouncilDistrict {
   district: string;
   members: CouncilMember[];
+}
+
+interface ExOfficioMember {
+  name: string;
+  role: string;
+  /** ISO date the member took the seat, per the council's member list. */
+  since?: string;
+  chairs?: string[];
+}
+
+/** One standing committee and who leads it, for the committee list. */
+interface CommitteeChair {
+  committee: string;
+  chair: string;
+  /** Where the chair sits: a district (linked) or a citywide role. */
+  seat: string;
+  districtAnchor?: string;
+}
+
+/** "Chairs (as of July 2025): Health; Social Services". Committee names
+ * contain commas. The date says which committee list the chairs come from. */
+function ChairsLine({ chairs, asOf }: { chairs?: string[]; asOf?: string }) {
+  if (!chairs?.length) return null;
+  return (
+    <span className="block text-sm font-normal text-gray-700">
+      Chairs{asOf ? ` (as of ${asOf})` : ''}: {chairs.join('; ')}
+    </span>
+  );
 }
 
 interface OfficialsData {
@@ -43,8 +76,12 @@ interface OfficialsData {
   VICE_MAYOR_CONTACT?: string;
   MAYOR_PHOTO?: string;
   VICE_MAYOR_PHOTO?: string;
+  /** ISO date of the standing committee list the `chairs` come from. */
+  COMMITTEES_AS_OF?: string;
   congressionalReps?: CongressionalRep[];
   councilDistricts?: CouncilDistrict[];
+  districtAreas?: DistrictArea[];
+  exOfficioMembers?: ExOfficioMember[];
 }
 
 function formatLastUpdated(dateStr?: string): string | null {
@@ -99,7 +136,7 @@ function OfficialPhoto({
 
   return (
     <div
-      className={`${sizeClassName} mx-auto rounded-full overflow-hidden flex items-center justify-center shrink-0 ${className}`}
+      className={`${sizeClassName} rounded-full overflow-hidden flex items-center justify-center shrink-0 ${className}`}
     >
       {showImage ? (
         <img
@@ -118,81 +155,48 @@ function OfficialPhoto({
   );
 }
 
-function OfficialCard({
-  role,
+/** One person, photo beside name: used for the citywide row and for each
+ * district's member of Congress, so both read as the same kind of entry. */
+function PersonRow({
   name,
-  government,
-  contactNumber,
+  role,
   photo,
-  variant = 'primary',
+  contactNumber,
 }: {
-  role: string;
   name: string;
-  government: string;
-  contactNumber?: string;
+  role: string;
   photo?: string;
-  variant?: 'primary' | 'dark';
+  contactNumber?: string;
 }) {
-  const bgClass = variant === 'dark' ? 'bg-gray-800' : 'bg-primary-600';
-
   return (
-    <div className={`rounded-xl h-full p-6 text-center ${bgClass}`}>
+    <div className="flex items-center gap-4">
       <OfficialPhoto
         src={photo}
         name={name}
-        sizeClassName="w-28 h-28 text-3xl"
-        className="mb-4 ring-4 ring-white/30 bg-white/10 text-white"
+        sizeClassName="w-16 h-16 md:w-20 md:h-20 text-lg"
+        className="bg-primary-50 text-primary-700 ring-2 ring-primary-100"
       />
-      <h3 className="text-xl font-bold text-white text-balance">{name}</h3>
-      <p className="text-sm text-gray-100 mb-3">
-        {role}, {government}
-      </p>
-      {contactNumber && (
-        <p className="inline-flex items-center gap-1.5 text-sm text-gray-100">
-          <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="tabular-nums">{contactNumber}</span>
-        </p>
-      )}
-    </div>
-  );
-}
-
-function CompactOfficialCard({
-  name,
-  role,
-  vacant = false,
-  photo,
-  showPhoto = false,
-}: {
-  name?: string;
-  role: string;
-  vacant?: boolean;
-  photo?: string;
-  showPhoto?: boolean;
-}) {
-  if (vacant) {
-    return (
-      <div className="rounded-lg border border-dashed border-gray-400 flex items-center justify-center p-4 text-center h-full min-h-20">
-        <p className="text-sm font-medium text-gray-600">Vacant seat</p>
+      <div className="min-w-0">
+        <p className="text-sm text-gray-700">{role}</p>
+        <h3 className="text-lg font-bold text-gray-900 leading-snug text-balance">
+          {name}
+        </h3>
+        {contactNumber && (
+          <p className="mt-1 inline-flex items-start gap-1.5 text-sm text-gray-700">
+            <Phone
+              className="h-[1em] w-[1em] mt-[0.2em] shrink-0"
+              aria-hidden="true"
+            />
+            <span className="tabular-nums">{contactNumber}</span>
+          </p>
+        )}
       </div>
-    );
-  }
-
-  return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 text-center h-full">
-      {showPhoto && name && (
-        <OfficialPhoto
-          src={photo}
-          name={name}
-          sizeClassName="w-20 h-20 text-xl"
-          className="mb-3 bg-primary-50 text-primary-700 ring-2 ring-primary-100"
-        />
-      )}
-      <p className="text-sm font-semibold text-gray-900 leading-snug">{name}</p>
-      <p className="text-xs text-gray-600 mt-0.5">{role}</p>
     </div>
   );
 }
+
+const districtAnchor = (district: string) =>
+  `district-${district.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 export default function OfficialsPage({
   markdownContent,
@@ -211,6 +215,50 @@ export default function OfficialsPage({
   const congressionalReps = data.congressionalReps ?? [];
   const councilDistricts = data.councilDistricts ?? [];
   const lastUpdated = formatLastUpdated(data.LAST_UPDATED);
+  // Districts in data order; a district shows if it has a rep or a council.
+  const districts = [
+    ...new Set([
+      ...congressionalReps.map(r => r.district),
+      ...councilDistricts.map(c => c.district),
+    ]),
+  ];
+
+  // Barangays by district, from the City's barangay directory.
+  const districtAreas = data.districtAreas ?? [];
+  const exOfficioMembers = data.exOfficioMembers ?? [];
+  const areasByDistrict = new Map(
+    districtAreas.map(d => [d.district, d.areas.map(a => a.name).join(', ')])
+  );
+
+  // The committee list's date, shown wherever chairs appear.
+  const committeesAsOf = formatLastUpdated(data.COMMITTEES_AS_OF);
+  const chairsAsOf = data.COMMITTEES_AS_OF
+    ? new Date(`${data.COMMITTEES_AS_OF}T00:00:00`).toLocaleDateString(
+        'en-US',
+        { year: 'numeric', month: 'long' }
+      )
+    : undefined;
+
+  // Every standing committee with its chair, from the members' `chairs`.
+  const committeeChairs: CommitteeChair[] = [
+    ...councilDistricts.flatMap(({ district, members }) =>
+      members.flatMap(m =>
+        (m.chairs ?? []).map(committee => ({
+          committee,
+          chair: `${honorific}${m.name}`,
+          seat: `${district} councilor`,
+          districtAnchor: districtAnchor(district),
+        }))
+      )
+    ),
+    ...exOfficioMembers.flatMap(m =>
+      (m.chairs ?? []).map(committee => ({
+        committee,
+        chair: `${honorific}${m.name}`,
+        seat: m.role,
+      }))
+    ),
+  ].sort((a, b) => a.committee.localeCompare(b.committee));
 
   const sections = parseSections(markdownContent.content);
   const sectionMap = Object.fromEntries(sections.map(s => [s.heading, s.body]));
@@ -242,84 +290,266 @@ export default function OfficialsPage({
         <Heading level={1}>{markdownContent.title || 'Officials'}</Heading>
         {sectionMap['Officials'] && <Prose content={sectionMap['Officials']} />}
         {lastUpdated && (
-          <p className="text-sm text-gray-600 mb-8">
-            Last updated: {lastUpdated}
-          </p>
+          <p className="text-sm text-gray-700">Last updated: {lastUpdated}</p>
         )}
 
-        <section aria-labelledby="executive-heading" className="mb-12">
-          <Heading level={2} size={3} className="sr-only">
-            <span id="executive-heading">Mayor and Vice Mayor</span>
-          </Heading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <OfficialCard
-              role="Mayor"
-              name={mayor}
-              government={gov}
-              contactNumber={data.MAYOR_CONTACT}
-              photo={data.MAYOR_PHOTO}
-            />
-            <OfficialCard
-              role="Vice Mayor"
-              name={viceMayor}
-              government={gov}
-              contactNumber={data.VICE_MAYOR_CONTACT}
-              photo={data.VICE_MAYOR_PHOTO}
-              variant="dark"
-            />
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <Heading level={2} size={3}>
-            Legislative Representation in Congress
-          </Heading>
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {congressionalReps.map(rep => (
-              <li key={rep.district}>
-                <CompactOfficialCard
-                  name={`${honorific}${rep.name}`}
-                  role={`${rep.district}, House of Representatives`}
-                  photo={rep.photo}
-                  showPhoto
-                />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section>
-          <Heading level={2} size={3}>
-            City Council — Sangguniang Panlungsod
-          </Heading>
-          {sectionMap['City Council'] && (
-            <Prose content={sectionMap['City Council']} />
-          )}
-
-          {councilDistricts.map(district => (
-            <div
-              key={district.district}
-              className="mt-8 pt-6 border-t border-gray-200"
-            >
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                {district.district}
-              </h3>
-              <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {district.members.map((member, i) => (
-                  <li key={member.vacant ? `vacant-${i}` : member.name}>
-                    <CompactOfficialCard
-                      name={
-                        member.vacant ? undefined : `${honorific}${member.name}`
-                      }
-                      role="Councilor"
-                      vacant={member.vacant}
-                    />
-                  </li>
-                ))}
+        {/* 1. Lead: the resident picks their district. */}
+        {districts.length > 0 && (
+          <section
+            id="find-district"
+            aria-labelledby="find-district-heading"
+            className="mt-8 md:mt-10 rounded-lg border border-gray-200 bg-primary-50 p-4 md:p-6 scroll-mt-24"
+          >
+            <Heading level={2} size={4} className="mb-2">
+              <span id="find-district-heading">Who represents you?</span>
+            </Heading>
+            <p className="max-w-[65ch] text-gray-700">
+              {gov} has {districts.length} congressional districts. Pick yours
+              to see its member of Congress and its city councilors.
+            </p>
+            <nav aria-label="Districts" className="mt-4">
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 md:gap-3">
+                {districts.map(district => {
+                  const areas = areasByDistrict.get(district);
+                  return (
+                    <li key={district}>
+                      <a
+                        href={`#${districtAnchor(district)}`}
+                        className="group flex h-full min-h-14 flex-col justify-center rounded-md border border-primary-600 bg-white px-4 py-3 text-primary-700 transition-colors hover:bg-primary-600 hover:text-white"
+                      >
+                        <span className="text-lg font-bold leading-tight">
+                          {district}
+                        </span>
+                        {areas && (
+                          <span className="mt-0.5 text-sm leading-snug text-gray-700 group-hover:text-white">
+                            {areas}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
+            </nav>
+            {districtAreas.length > 0 && (
+              <BarangayFinder
+                districtAreas={districtAreas}
+                anchorFor={districtAnchor}
+              />
+            )}
+            {committeeChairs.length > 0 && (
+              <p className="mt-6 text-gray-700">
+                Looking for who handles a topic, such as health, housing or
+                trade?{' '}
+                <a
+                  href="#committees"
+                  className="font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-800"
+                >
+                  See council committees
+                </a>
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* 2. Citywide: the two offices every resident shares. */}
+        <section aria-labelledby="citywide-heading" className="mt-12">
+          <Heading level={2} size={3}>
+            <span id="citywide-heading">Citywide</span>
+          </Heading>
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+            <li>
+              <PersonRow
+                role={`Mayor of ${gov}`}
+                name={mayor}
+                photo={data.MAYOR_PHOTO}
+                contactNumber={data.MAYOR_CONTACT}
+              />
+            </li>
+            <li>
+              <PersonRow
+                role={`Vice Mayor of ${gov}`}
+                name={viceMayor}
+                photo={data.VICE_MAYOR_PHOTO}
+                contactNumber={data.VICE_MAYOR_CONTACT}
+              />
+            </li>
+          </ul>
+          {sectionMap['City Council'] && (
+            <div className="mt-6 max-w-[70ch] [&_p]:mb-0">
+              <Prose content={sectionMap['City Council']} />
             </div>
-          ))}
+          )}
         </section>
+
+        {/* 3. One block per district: its member of Congress, then its
+            councilors, so everything for one address sits together. */}
+        {districts.map(district => {
+          const rep = congressionalReps.find(r => r.district === district);
+          const council = councilDistricts.find(c => c.district === district);
+          const anchor = districtAnchor(district);
+
+          return (
+            <section
+              key={district}
+              id={anchor}
+              aria-labelledby={`${anchor}-heading`}
+              className="mt-12 border-t border-gray-200 pt-8 scroll-mt-24"
+            >
+              <Heading level={2} size={3}>
+                <span id={`${anchor}-heading`}>{district}</span>
+              </Heading>
+
+              {rep && (
+                <div className="mb-8">
+                  <PersonRow
+                    role="Member of Congress, House of Representatives"
+                    name={`${honorific}${rep.name}`}
+                    photo={rep.photo}
+                  />
+                </div>
+              )}
+
+              {council && council.members.length > 0 && (
+                <>
+                  <Heading
+                    level={3}
+                    className="mb-3 text-lg md:text-lg lg:text-lg text-gray-900"
+                  >
+                    City councilors
+                  </Heading>
+                  <ul className="grid grid-cols-1 border-t border-gray-200 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+                    {council.members.map((member, i) => (
+                      <li
+                        key={member.vacant ? `vacant-${i}` : member.name}
+                        className={`border-b border-gray-200 py-3 leading-snug ${
+                          member.vacant
+                            ? 'text-gray-700 italic'
+                            : 'font-semibold text-gray-900'
+                        }`}
+                      >
+                        {member.vacant ? (
+                          'Vacant seat'
+                        ) : (
+                          <>
+                            {`${honorific}${member.name}`}
+                            <ChairsLine
+                              chairs={member.chairs}
+                              asOf={chairsAsOf}
+                            />
+                          </>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <p className="mt-6 text-sm">
+                <a
+                  href="#find-district"
+                  className="text-primary-600 underline underline-offset-2 hover:text-primary-800"
+                >
+                  Choose another district
+                </a>
+              </p>
+            </section>
+          );
+        })}
+
+        {/* 4. Council members who hold their seat through another office.
+            They serve the whole city, so they sit outside the districts. */}
+        {exOfficioMembers.length > 0 && (
+          <section
+            aria-labelledby="ex-officio-heading"
+            className="mt-12 border-t border-gray-200 pt-8"
+          >
+            <Heading level={2} size={4} className="mb-2">
+              <span id="ex-officio-heading">Also on the City Council</span>
+            </Heading>
+            <p className="mb-4 max-w-[65ch] text-gray-700">
+              These members are not elected by district. They sit on the Council
+              because of another role they hold.
+            </p>
+            <ul className="grid grid-cols-1 border-t border-gray-200 md:grid-cols-3 md:gap-x-8">
+              {exOfficioMembers.map(member => {
+                const since = formatLastUpdated(member.since);
+                return (
+                  <li
+                    key={member.name}
+                    className="border-b border-gray-200 py-3 leading-snug"
+                  >
+                    <span className="block font-semibold text-gray-900">
+                      {`${honorific}${member.name}`}
+                    </span>
+                    <span className="block text-sm text-gray-700">
+                      {member.role}
+                    </span>
+                    {since && (
+                      <span className="block text-sm text-gray-700">
+                        Member since {since}
+                      </span>
+                    )}
+                    <ChairsLine chairs={member.chairs} asOf={chairsAsOf} />
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        {/* 5. Topic lookup: who leads the committee on health, housing,
+            trade and so on. */}
+        {committeeChairs.length > 0 && (
+          <section
+            id="committees"
+            aria-labelledby="committees-heading"
+            className="mt-12 border-t border-gray-200 pt-8 scroll-mt-24"
+          >
+            <Heading level={2} size={4} className="mb-2">
+              <span id="committees-heading">Council committees</span>
+            </Heading>
+            <p className="mb-4 max-w-[65ch] text-gray-700">
+              The Council splits its work into committees by topic, each led by
+              a chair. Find your topic to see who leads it.
+              {committeesAsOf &&
+                ` This list is as of ${committeesAsOf}, the latest official list we have. Some committees and chairs may have changed since.`}
+            </p>
+            <ul className="grid grid-cols-1 border-t border-gray-200 md:grid-cols-2 md:gap-x-8">
+              {committeeChairs.map(c => (
+                <li
+                  key={c.committee}
+                  className="border-b border-gray-200 py-3 leading-snug"
+                >
+                  <span className="block font-semibold text-gray-900">
+                    {c.committee}
+                  </span>
+                  <span className="block text-sm text-gray-700">
+                    {c.chair},{' '}
+                    {c.districtAnchor ? (
+                      <a
+                        href={`#${c.districtAnchor}`}
+                        className="text-primary-600 underline underline-offset-2 hover:text-primary-800"
+                      >
+                        {c.seat}
+                      </a>
+                    ) : (
+                      c.seat
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {/* Reported changes not yet on an official list (officials.md):
+                a <details> whose summary states the news, so it is seen
+                without opening. Show/Hide text swaps with the open state. */}
+            {sectionMap['Committee changes'] && (
+              <div className="mt-6 max-w-[70ch] [&_summary]:flex [&_summary]:min-h-12 [&_summary]:cursor-pointer [&_summary]:flex-wrap [&_summary]:items-center [&_summary]:gap-x-2 [&_summary]:rounded-md [&_summary]:border [&_summary]:border-gray-200 [&_summary]:bg-gray-50 [&_summary]:px-4 [&_summary]:py-3 [&_summary]:text-gray-900 [&_.when-closed]:font-semibold [&_.when-closed]:text-primary-700 [&_.when-closed]:underline [&_.when-open]:hidden [&_.when-open]:font-semibold [&_.when-open]:text-primary-700 [&_.when-open]:underline [&_details[open]_.when-closed]:hidden [&_details[open]_.when-open]:inline [&_details[open]_summary]:mb-4">
+                <Prose content={sectionMap['Committee changes']} />
+              </div>
+            )}
+          </section>
+        )}
       </Section>
     </>
   );

@@ -64,6 +64,9 @@ terraform.rc
 
 code-reviews/
 
+# Playwright MCP browser tool: logs, snapshots and screenshots
+.playwright-mcp/
+
 # impeccable-ignore-start
 **/.impeccable/*.png
 **/.impeccable/review/
