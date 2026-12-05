@@ -76,13 +76,20 @@ export default function BarangayFinder({
   }, [index, q]);
 
   const shown = matches.slice(0, MAX_RESULTS);
-  const status = !q
-    ? ''
-    : matches.length === 0
-      ? `No barangay matches “${query.trim()}”. Check the spelling, or pick a district above.`
-      : matches.length > MAX_RESULTS
-        ? `${matches.length} matches. Showing the first ${MAX_RESULTS}; type more of the name to narrow it down.`
-        : `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}.`;
+  const typed = query.trim();
+  // Echo at most 40 characters of what was typed, so a pasted paragraph
+  // cannot push the message off the screen.
+  const echo = typed.length > 40 ? `${typed.slice(0, 40)}…` : typed;
+  // Just "Brgy." or "Barangay": the resident is still typing, so wait.
+  const stillTyping = /^(barangay|brgy)\.?$/i.test(typed);
+  const status =
+    !typed || stillTyping
+      ? ''
+      : matches.length === 0
+        ? `No barangay matches “${echo}”. Check the spelling, or pick a district above.`
+        : matches.length > MAX_RESULTS
+          ? `${matches.length} matches. Showing the first ${MAX_RESULTS}; type more of the name to narrow it down.`
+          : `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}.`;
 
   return (
     <div className="mt-6">
@@ -110,7 +117,9 @@ export default function BarangayFinder({
       <p
         id={statusId}
         role="status"
-        className={q ? 'mt-2 text-sm text-gray-700' : 'sr-only'}
+        className={
+          status ? 'mt-2 max-w-md text-sm text-gray-700 break-words' : 'sr-only'
+        }
       >
         {status}
       </p>

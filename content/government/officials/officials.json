@@ -12,17 +12,17 @@
   "congressionalReps": [
     {
       "district": "1st District",
-      "name": "Paolo Duterte",
+      "name": "Paolo Z. Duterte",
       "photo": "/images/officials/paolo-duterte.jpg"
     },
     {
       "district": "2nd District",
-      "name": "Omar Duterte",
+      "name": "Omar Vincent S. Duterte",
       "photo": "/images/officials/omar-duterte.jpg"
     },
     {
       "district": "3rd District",
-      "name": "Isidro Ungab",
+      "name": "Isidro T. Ungab",
       "photo": "/images/officials/isidro-ungab.jpg"
     }
   ],
@@ -349,7 +349,7 @@
           "chairs": ["Franchises and Public Utilities"]
         },
         {
-          "name": "Diosdado Angelo R. Mahipus",
+          "name": "Diosdado Angelo Junior R. Mahipus",
           "chairs": [
             "Housing, Rural and Urban Development (Socialized Housing Projects)",
             "Oversight Committee"
@@ -395,7 +395,7 @@
           ]
         },
         {
-          "name": "Bai Hundra N. Advincula",
+          "name": "Bai Hundra Cassandra Dominique N. Advincula",
           "chairs": ["Rules, Privileges, Laws, and Ordinances"]
         },
         {

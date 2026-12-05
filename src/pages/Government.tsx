@@ -45,6 +45,11 @@ const Government: React.FC = () => {
 
   const [specializedContent, setSpecializedContent] =
     useState<MarkdownContent | null>(null);
+  // A failed load (often a dropped connection) must not leave the page on
+  // "Loading..." forever; the resident gets a message and a reload button.
+  // A full reload is used because some browsers cache a failed dynamic
+  // import, so calling it again would keep failing without a network retry.
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const getCategory = () => {
     return governmentCategories.categories.find(c => c.slug === category);
@@ -60,9 +65,13 @@ const Government: React.FC = () => {
   useEffect(() => {
     if (category && categoryData && SpecializedCategory) {
       setLoading(true);
+      setLoadFailed(false);
       loadMarkdownContent(category, category, 'government')
         .then(setSpecializedContent)
-        .catch(console.error)
+        .catch(error => {
+          console.error(error);
+          setLoadFailed(true);
+        })
         .finally(() => setLoading(false));
     } else if (category && categoryData) {
       setLoading(true);
@@ -74,6 +83,27 @@ const Government: React.FC = () => {
   }, [category, categoryData, SpecializedCategory]);
 
   if (SpecializedCategory && categoryData) {
+    if (loadFailed && !loading) {
+      return (
+        <Section className="py-6 md:py-10">
+          <Breadcrumbs className="mb-8" />
+          <Banner
+            type="error"
+            title={`Couldn't load ${categoryData.category}`}
+            description="This page didn't finish loading. Check your internet connection, then reload the page."
+            icon
+          />
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-4 min-h-12 rounded-lg bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
+          >
+            Reload the page
+          </button>
+        </Section>
+      );
+    }
+
     if (loading || !specializedContent) {
       return (
         <Section className="py-6 md:py-10">

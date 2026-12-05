@@ -10,6 +10,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 import { Phone } from 'lucide-react';
 import SEO from '../components/SEO';
+import { Banner } from '@bettergov/kapwa/banner';
 import BarangayFinder, {
   type DistrictArea,
 } from '../components/officials/BarangayFinder';
@@ -84,15 +85,52 @@ interface OfficialsData {
   exOfficioMembers?: ExOfficioMember[];
 }
 
-function formatLastUpdated(dateStr?: string): string | null {
-  if (!dateStr) return null;
-  const date = new Date(`${dateStr}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString('en-US', {
+/** ISO date ("2026-12-05") to "December 5, 2026", or null when missing or
+ * malformed, so a typo in the JSON hides the line instead of printing
+ * "Invalid Date". */
+function formatLastUpdated(
+  dateStr?: string,
+  options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-  });
+  }
+): string | null {
+  if (!dateStr) return null;
+  const date = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString('en-US', options);
+}
+
+/** "Hon. Name", or '' when the name is missing, so a blank JSON value never
+ * renders a bare "Hon.". */
+function withHonorific(honorific: string, name?: string): string {
+  const trimmed = name?.trim();
+  return trimmed ? `${honorific}${trimmed}` : '';
+}
+
+type MarkdownComponents = ReturnType<typeof createMarkdownComponents>;
+
+// List markers are styled under .markdown-content (index.css). Defined at
+// module level so React keeps the same component between renders.
+function Prose({
+  content,
+  components,
+}: {
+  content: string;
+  components: MarkdownComponents;
+}) {
+  return (
+    <div className="markdown-content">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeRaw]}
+        components={components}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
 }
 
 function parseSections(content: string): { heading: string; body: string }[] {
@@ -178,7 +216,7 @@ function PersonRow({
       />
       <div className="min-w-0">
         <p className="text-sm text-gray-700">{role}</p>
-        <h3 className="text-lg font-bold text-gray-900 leading-snug text-balance">
+        <h3 className="text-lg font-bold text-gray-900 leading-snug text-balance break-words">
           {name}
         </h3>
         {contactNumber && (
@@ -210,10 +248,17 @@ export default function OfficialsPage({
 
   const gov = data.GOVERNMENT_NAME ?? '';
   const honorific = data.HONORIFIC_TITLE ? `${data.HONORIFIC_TITLE} ` : '';
-  const mayor = `${honorific}${data.MAYOR ?? ''}`;
-  const viceMayor = `${honorific}${data.VICE_MAYOR ?? ''}`;
-  const congressionalReps = data.congressionalReps ?? [];
-  const councilDistricts = data.councilDistricts ?? [];
+  const mayor = withHonorific(honorific, data.MAYOR);
+  const viceMayor = withHonorific(honorific, data.VICE_MAYOR);
+  // Drop entries with no name so a blank row never reaches the page; a seat
+  // marked `vacant` stays and reads "Vacant seat".
+  const congressionalReps = (data.congressionalReps ?? []).filter(r =>
+    r.name?.trim()
+  );
+  const councilDistricts = (data.councilDistricts ?? []).map(c => ({
+    ...c,
+    members: c.members.filter(m => m.vacant || m.name?.trim()),
+  }));
   const lastUpdated = formatLastUpdated(data.LAST_UPDATED);
   // Districts in data order; a district shows if it has a rep or a council.
   const districts = [
@@ -225,19 +270,20 @@ export default function OfficialsPage({
 
   // Barangays by district, from the City's barangay directory.
   const districtAreas = data.districtAreas ?? [];
-  const exOfficioMembers = data.exOfficioMembers ?? [];
+  const exOfficioMembers = (data.exOfficioMembers ?? []).filter(m =>
+    m.name?.trim()
+  );
   const areasByDistrict = new Map(
     districtAreas.map(d => [d.district, d.areas.map(a => a.name).join(', ')])
   );
 
   // The committee list's date, shown wherever chairs appear.
   const committeesAsOf = formatLastUpdated(data.COMMITTEES_AS_OF);
-  const chairsAsOf = data.COMMITTEES_AS_OF
-    ? new Date(`${data.COMMITTEES_AS_OF}T00:00:00`).toLocaleDateString(
-        'en-US',
-        { year: 'numeric', month: 'long' }
-      )
-    : undefined;
+  const chairsAsOf =
+    formatLastUpdated(data.COMMITTEES_AS_OF, {
+      year: 'numeric',
+      month: 'long',
+    }) ?? undefined;
 
   // Every standing committee with its chair, from the members' `chairs`.
   const committeeChairs: CommitteeChair[] = [
@@ -245,7 +291,7 @@ export default function OfficialsPage({
       members.flatMap(m =>
         (m.chairs ?? []).map(committee => ({
           committee,
-          chair: `${honorific}${m.name}`,
+          chair: withHonorific(honorific, m.name),
           seat: `${district} councilor`,
           districtAnchor: districtAnchor(district),
         }))
@@ -254,7 +300,7 @@ export default function OfficialsPage({
     ...exOfficioMembers.flatMap(m =>
       (m.chairs ?? []).map(committee => ({
         committee,
-        chair: `${honorific}${m.name}`,
+        chair: withHonorific(honorific, m.name),
         seat: m.role,
       }))
     ),
@@ -263,18 +309,10 @@ export default function OfficialsPage({
   const sections = parseSections(markdownContent.content);
   const sectionMap = Object.fromEntries(sections.map(s => [s.heading, s.body]));
 
-  // List markers are styled under .markdown-content (index.css).
-  const Prose = ({ content }: { content: string }) => (
-    <div className="markdown-content">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw]}
-        components={markdownComponents}
-      >
-        {content}
-      </ReactMarkdown>
-    </div>
-  );
+  // The names live in officials.json. If that file fails to load (a dropped
+  // connection), the loader still returns the Markdown with empty data; say
+  // so instead of showing an empty page.
+  const hasOfficials = Boolean(mayor || viceMayor || districts.length);
 
   return (
     <>
@@ -288,9 +326,32 @@ export default function OfficialsPage({
       <Section className="py-6 md:py-10">
         <Breadcrumbs className="mb-8" items={breadcrumbs} />
         <Heading level={1}>{markdownContent.title || 'Officials'}</Heading>
-        {sectionMap['Officials'] && <Prose content={sectionMap['Officials']} />}
+        {sectionMap['Officials'] && (
+          <Prose
+            content={sectionMap['Officials']}
+            components={markdownComponents}
+          />
+        )}
         {lastUpdated && (
           <p className="text-sm text-gray-700">Last updated: {lastUpdated}</p>
+        )}
+
+        {!hasOfficials && (
+          <div role="alert" className="mt-8">
+            <Banner
+              type="error"
+              title="The list of officials didn't load."
+              description="Check your internet connection, then reload the page."
+              icon
+            />
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-4 min-h-12 rounded-lg bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
+            >
+              Reload the page
+            </button>
+          </div>
         )}
 
         {/* 1. Lead: the resident picks their district. */}
@@ -353,34 +414,43 @@ export default function OfficialsPage({
         )}
 
         {/* 2. Citywide: the two offices every resident shares. */}
-        <section aria-labelledby="citywide-heading" className="mt-12">
-          <Heading level={2} size={3}>
-            <span id="citywide-heading">Citywide</span>
-          </Heading>
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-            <li>
-              <PersonRow
-                role={`Mayor of ${gov}`}
-                name={mayor}
-                photo={data.MAYOR_PHOTO}
-                contactNumber={data.MAYOR_CONTACT}
-              />
-            </li>
-            <li>
-              <PersonRow
-                role={`Vice Mayor of ${gov}`}
-                name={viceMayor}
-                photo={data.VICE_MAYOR_PHOTO}
-                contactNumber={data.VICE_MAYOR_CONTACT}
-              />
-            </li>
-          </ul>
-          {sectionMap['City Council'] && (
-            <div className="mt-6 max-w-[70ch] [&_p]:mb-0">
-              <Prose content={sectionMap['City Council']} />
-            </div>
-          )}
-        </section>
+        {(mayor || viceMayor) && (
+          <section aria-labelledby="citywide-heading" className="mt-12">
+            <Heading level={2} size={3}>
+              <span id="citywide-heading">Citywide</span>
+            </Heading>
+            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+              {mayor && (
+                <li>
+                  <PersonRow
+                    role={`Mayor of ${gov}`}
+                    name={mayor}
+                    photo={data.MAYOR_PHOTO}
+                    contactNumber={data.MAYOR_CONTACT}
+                  />
+                </li>
+              )}
+              {viceMayor && (
+                <li>
+                  <PersonRow
+                    role={`Vice Mayor of ${gov}`}
+                    name={viceMayor}
+                    photo={data.VICE_MAYOR_PHOTO}
+                    contactNumber={data.VICE_MAYOR_CONTACT}
+                  />
+                </li>
+              )}
+            </ul>
+            {sectionMap['City Council'] && (
+              <div className="mt-6 max-w-[70ch] [&_p]:mb-0">
+                <Prose
+                  content={sectionMap['City Council']}
+                  components={markdownComponents}
+                />
+              </div>
+            )}
+          </section>
+        )}
 
         {/* 3. One block per district: its member of Congress, then its
             councilors, so everything for one address sits together. */}
@@ -404,7 +474,7 @@ export default function OfficialsPage({
                 <div className="mb-8">
                   <PersonRow
                     role="Member of Congress, House of Representatives"
-                    name={`${honorific}${rep.name}`}
+                    name={withHonorific(honorific, rep.name)}
                     photo={rep.photo}
                   />
                 </div>
@@ -422,7 +492,7 @@ export default function OfficialsPage({
                     {council.members.map((member, i) => (
                       <li
                         key={member.vacant ? `vacant-${i}` : member.name}
-                        className={`border-b border-gray-200 py-3 leading-snug ${
+                        className={`border-b border-gray-200 py-3 leading-snug break-words ${
                           member.vacant
                             ? 'text-gray-700 italic'
                             : 'font-semibold text-gray-900'
@@ -432,7 +502,7 @@ export default function OfficialsPage({
                           'Vacant seat'
                         ) : (
                           <>
-                            {`${honorific}${member.name}`}
+                            {withHonorific(honorific, member.name)}
                             <ChairsLine
                               chairs={member.chairs}
                               asOf={chairsAsOf}
@@ -477,10 +547,10 @@ export default function OfficialsPage({
                 return (
                   <li
                     key={member.name}
-                    className="border-b border-gray-200 py-3 leading-snug"
+                    className="border-b border-gray-200 py-3 leading-snug break-words"
                   >
                     <span className="block font-semibold text-gray-900">
-                      {`${honorific}${member.name}`}
+                      {withHonorific(honorific, member.name)}
                     </span>
                     <span className="block text-sm text-gray-700">
                       {member.role}
@@ -518,8 +588,8 @@ export default function OfficialsPage({
             <ul className="grid grid-cols-1 border-t border-gray-200 md:grid-cols-2 md:gap-x-8">
               {committeeChairs.map(c => (
                 <li
-                  key={c.committee}
-                  className="border-b border-gray-200 py-3 leading-snug"
+                  key={`${c.committee}|${c.chair}`}
+                  className="border-b border-gray-200 py-3 leading-snug break-words"
                 >
                   <span className="block font-semibold text-gray-900">
                     {c.committee}
@@ -545,7 +615,10 @@ export default function OfficialsPage({
                 without opening. Show/Hide text swaps with the open state. */}
             {sectionMap['Committee changes'] && (
               <div className="mt-6 max-w-[70ch] [&_summary]:flex [&_summary]:min-h-12 [&_summary]:cursor-pointer [&_summary]:flex-wrap [&_summary]:items-center [&_summary]:gap-x-2 [&_summary]:rounded-md [&_summary]:border [&_summary]:border-gray-200 [&_summary]:bg-gray-50 [&_summary]:px-4 [&_summary]:py-3 [&_summary]:text-gray-900 [&_.when-closed]:font-semibold [&_.when-closed]:text-primary-700 [&_.when-closed]:underline [&_.when-open]:hidden [&_.when-open]:font-semibold [&_.when-open]:text-primary-700 [&_.when-open]:underline [&_details[open]_.when-closed]:hidden [&_details[open]_.when-open]:inline [&_details[open]_summary]:mb-4">
-                <Prose content={sectionMap['Committee changes']} />
+                <Prose
+                  content={sectionMap['Committee changes']}
+                  components={markdownComponents}
+                />
               </div>
             )}
           </section>
