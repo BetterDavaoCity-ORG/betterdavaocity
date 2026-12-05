@@ -1,5 +1,5 @@
 ---
-name: BetterDavao
+name: BetterDavaoCity
 description: One guide for everyone who calls Davao home — BetterGov navy, gold and white, with the city's threads woven through it.
 colors:
   davao-navy: '#1e3a8a'
@@ -203,11 +203,11 @@ components:
     padding: '1px 6px'
 ---
 
-# Design System: BetterDavao
+# Design System: BetterDavaoCity
 
 <!-- impeccable:design-map -->
 
-Name: BetterDavao
+Name: BetterDavaoCity
 Colors: primary: davao-navy #1e3a8a; secondary: golden-time #d4af37; tertiary: hotline-red oklch(57.7% 0.245 27.325); neutral: ink #212529; thread: thread-red #9b2d20; primary: navy-ink #1e306e (+25 more in the sidecar)
 Fonts: Inter (display, headline, section, figure, title, body, body-small, label); Roboto Mono (mono)
 Spacing: gutter-phone 20px, gutter-tablet 32px, gutter-desktop 48px, container 1280px, tap 44px, card-phone 16px, card 20px, section-phone 40px, section 48px

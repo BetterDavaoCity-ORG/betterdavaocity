@@ -1,5 +1,5 @@
 ---
-name: BetterDavao
+name: BetterDavaoCity
 description: One guide for everyone who calls Davao home — BetterGov navy, gold and white, with the city's threads woven through it.
 colors:
   davao-navy: '#1e3a8a'
@@ -203,13 +203,13 @@ components:
     padding: '1px 6px'
 ---
 
-# Design System: BetterDavao
+# Design System: BetterDavaoCity
 
 ## Overview
 
 **Creative North Star: "Davao, the Melting Pot"**
 
-BetterDavao is one guide for everyone who calls Davao home, built on the BetterGov standard. The frame is institutional and steady: a red hotline bar that never hides, a white masthead, a navy info strip, a navy hero, white content bands and a charcoal footer. Inside that frame the city's many peoples appear as threads. Seven colours sampled from the artwork "Davao's Golden Time of 2021" by Rembert Vergara Jr. are woven into one cloth: a band that closes the hero and opens the footer. Each service topic keeps one of those threads, so a resident can follow a colour from the home page to the guide.
+BetterDavaoCity is one guide for everyone who calls Davao home, built on the BetterGov standard. The frame is institutional and steady: a red hotline bar that never hides, a white masthead, a navy info strip, a navy hero, white content bands and a charcoal footer. Inside that frame the city's many peoples appear as threads. Seven colours sampled from the artwork "Davao's Golden Time of 2021" by Rembert Vergara Jr. are woven into one cloth: a band that closes the hero and opens the footer. Each service topic keeps one of those threads, so a resident can follow a colour from the home page to the guide.
 
 The site is task-first and dense in a calm way. The first viewport answers "What do you need to do today?" with a search panel and an "I want to…" hub, and every task is one tap from its guide. Guides read like a clear notice: a summary block (where, how long, how much, how long it lasts), one gold action to the official portal, numbered steps, sources and verification stamps. The home page shows only checked figures. Unverified home figures are hidden, not stamped.
 

@@ -136,7 +136,7 @@ const Government: React.FC = () => {
       <>
         <SEO
           title="Government"
-          description={`Officials, departments, and public information from the ${import.meta.env.VITE_GOVERNMENT_NAME}, gathered by BetterDavao with links to official sources.`}
+          description={`Officials, departments, and public information from the ${import.meta.env.VITE_GOVERNMENT_NAME}, gathered by BetterDavaoCity with links to official sources.`}
           keywords="Davao City government, officials, departments, city council"
         />
         <GovernmentActivitySection

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-25T07:32:24.016Z",
-  "title": "Design System: BetterDavao",
+  "title": "Design System: BetterDavaoCity",
   "extensions": {
     "colorMeta": {
       "davao-navy": {
@@ -671,7 +671,7 @@
   ],
   "narrative": {
     "northStar": "Davao, the Melting Pot",
-    "overview": "BetterDavao is one guide for everyone who calls Davao home, built on the BetterGov standard. The frame is institutional and steady: a red hotline bar that never hides, a white masthead, a navy info strip, a navy hero, white content bands and a charcoal footer. Inside that frame the city's many peoples appear as threads. Seven colours sampled from the artwork \"Davao's Golden Time of 2021\" by Rembert Vergara Jr. are woven into one cloth: a band that closes the hero and opens the footer. Each service topic keeps one of those threads, so a resident can follow a colour from the home page to the guide.\n\nThe site is task-first and dense in a calm way. The first viewport answers \"What do you need to do today?\" with a search panel and an \"I want to…\" hub, and every task is one tap from its guide. Guides read like a clear notice: a summary block (where, how long, how much, how long it lasts), one gold action to the official portal, numbered steps, sources and verification stamps. The home page shows only checked figures. Unverified home figures are hidden, not stamped.\n\nIt refuses two looks: the generic BetterGov clone (navy and gold with nothing of Davao in it) and festival or tourism styling (fiesta bunting, postcard heroes, decorative ethnic patterns). The threads are the only ornament, and they always carry meaning: the city's peoples, or a topic.",
+    "overview": "BetterDavaoCity is one guide for everyone who calls Davao home, built on the BetterGov standard. The frame is institutional and steady: a red hotline bar that never hides, a white masthead, a navy info strip, a navy hero, white content bands and a charcoal footer. Inside that frame the city's many peoples appear as threads. Seven colours sampled from the artwork \"Davao's Golden Time of 2021\" by Rembert Vergara Jr. are woven into one cloth: a band that closes the hero and opens the footer. Each service topic keeps one of those threads, so a resident can follow a colour from the home page to the guide.\n\nThe site is task-first and dense in a calm way. The first viewport answers \"What do you need to do today?\" with a search panel and an \"I want to…\" hub, and every task is one tap from its guide. Guides read like a clear notice: a summary block (where, how long, how much, how long it lasts), one gold action to the official portal, numbered steps, sources and verification stamps. The home page shows only checked figures. Unverified home figures are hidden, not stamped.\n\nIt refuses two looks: the generic BetterGov clone (navy and gold with nothing of Davao in it) and festival or tourism styling (fiesta bunting, postcard heroes, decorative ethnic patterns). The threads are the only ornament, and they always carry meaning: the city's peoples, or a topic.",
     "keyCharacteristics": [
       "Three-band header on every page: hotline red, white masthead with the A/A+/A++ switch, navy info strip.",
       "Navy carries the structure; gold marks the main action and the end of a process; red means emergency.",

@@ -23,10 +23,10 @@ web
 
 ## Product Purpose
 
-BetterDavao is an unofficial, community-built guide to Davao City government
+BetterDavaoCity is an unofficial, community-built guide to Davao City government
 services and offices. Official LGU websites are usually organized around the
 government's own structure, hide information in PDFs, and are hard to use on a
-phone or a slow connection. BetterDavao reorganizes that information around what
+phone or a slow connection. BetterDavaoCity reorganizes that information around what
 residents need to do, in plain language, and links every fact back to its
 official source.
 
@@ -36,7 +36,7 @@ queueing just to ask, and can trust what they read.
 
 ## Positioning
 
-BetterDavao is people-first and task-first rather than organized by office, and
+BetterDavaoCity is people-first and task-first rather than organized by office, and
 it is source-accountable: every fact shown to residents traces to an official or
 reliable source recorded in `docs/data-sources.md`. Because it is independent of
 the City, it can be clearer, faster, and more candid about gaps ("needs
@@ -82,7 +82,7 @@ verification") than an official portal.
 
 ## Brand Commitments
 
-- Name: **BetterDavao** (site URL in env: BetterDavao.org).
+- Name: **BetterDavaoCity** (site URL in env: BetterDavaoCity.org).
 - Voice: plain, citizen-first, practical. Write for residents, not officials.
   Avoid jargon and unexplained acronyms.
 - Honesty over completeness: say what is unverified instead of filling gaps.

@@ -5,7 +5,7 @@ primary_target: 'src/pages/Home.tsx'
 related_targets: ['src/pages/Services.tsx', 'src/pages/Document.tsx']
 ---
 
-# Surface brief: BetterDavao site (home hub, listings, service guides)
+# Surface brief: BetterDavaoCity site (home hub, listings, service guides)
 
 Scope: whole site redesign. Mode: Operate (service guides read in Read register).
 Audience: Davao residents on cheap phones and slow data; seniors, PWDs and lower-literacy readers; business owners.
