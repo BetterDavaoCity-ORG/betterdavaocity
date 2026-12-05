@@ -6,6 +6,7 @@ import { mainNavigation } from '../../data/navigation';
 import { NAVBAR_HOTLINES as HOTLINES } from '../../data/hotlines';
 import InfoStrip from './InfoStrip';
 import TextSizeControl from './TextSizeControl';
+import Wordmark from './Wordmark';
 
 const MOBILE_LINK =
   'flex items-center min-h-11 px-4 text-base font-medium text-gray-800 hover:bg-gray-50 hover:text-primary-600';
@@ -50,7 +51,7 @@ const Navbar: React.FC = () => {
               Call {h.number.number} · Emergency
             </a>
           ))}
-          <ul className="grid grid-cols-3 mt-1">
+          <ul className="grid grid-cols-3 gap-x-2 mt-1">
             {others.map(h => (
               <li key={h.number.tel}>
                 <a
@@ -74,7 +75,7 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop: one centered row */}
-        <div className="hidden sm:flex items-center justify-center gap-1 px-4 py-1.5 overflow-x-auto whitespace-nowrap text-xs">
+        <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 px-4 py-1.5 text-xs">
           <Phone className="h-3.5 w-3.5 mr-1 shrink-0" aria-hidden="true" />
           <span className="font-bold uppercase tracking-wide mr-2">
             Hotlines
@@ -90,7 +91,12 @@ const Navbar: React.FC = () => {
                 {h.number.number} Emergency
               </a>
             ) : (
-              <React.Fragment key={h.number.tel}>
+              // Number and its separator stay together; the row wraps
+              // between entries on tablets instead of running off-screen.
+              <span
+                key={h.number.tel}
+                className="inline-flex items-center whitespace-nowrap"
+              >
                 <a
                   href={`tel:${h.number.tel}`}
                   className="px-2.5 py-1.5 hover:underline"
@@ -101,7 +107,7 @@ const Navbar: React.FC = () => {
                 <span className="text-red-200 select-none" aria-hidden="true">
                   |
                 </span>
-              </React.Fragment>
+              </span>
             )
           )}
           <Link
@@ -116,19 +122,28 @@ const Navbar: React.FC = () => {
 
       <nav className="bg-white shadow-sm sticky top-0 z-50" aria-label="Main">
         <div className="site-container">
-          <div className="flex items-center gap-6 h-16 lg:h-19">
-            <Link to="/" className="flex items-center gap-2 rounded-md min-w-0">
-              <img
-                src="/logo-masthead.png"
-                alt=""
-                width="160"
-                height="160"
-                className="h-10 w-10 lg:h-12 lg:w-12 shrink-0"
-              />
-              <span className="truncate font-bold tracking-tight text-primary-700 text-base lg:text-lg leading-tight">
-                {import.meta.env.VITE_WEBSITE_URL}
-              </span>
-            </Link>
+          <div className="flex items-center gap-3 lg:gap-6 h-16 lg:h-19">
+            {/* Below lg the logo gets whatever the Menu button leaves. On a
+                small phone at A++ that is too little for even "BetterDavao",
+                so the name hides visually (still read out) and the eagle
+                stays, instead of the name sliding under the Menu button. */}
+            <div className="max-lg:@container flex-1 lg:flex-none min-w-0">
+              <Link
+                to="/"
+                className="flex w-fit max-w-full items-center gap-2 rounded-md"
+              >
+                <img
+                  src="/logo-masthead.png"
+                  alt=""
+                  width="160"
+                  height="160"
+                  className="h-10 w-10 lg:h-12 lg:w-12 shrink-0"
+                />
+                <span className="min-w-0 break-words font-bold tracking-tight text-primary-700 text-base lg:text-lg leading-tight @max-[8.75rem]:sr-only">
+                  <Wordmark name={import.meta.env.VITE_WEBSITE_URL} />
+                </span>
+              </Link>
+            </div>
 
             {/* Desktop navigation */}
             <ul className="hidden lg:flex items-center gap-1">

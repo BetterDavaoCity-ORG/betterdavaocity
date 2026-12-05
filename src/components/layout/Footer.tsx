@@ -3,6 +3,7 @@ import { footerNavigation } from '../../data/navigation';
 import { REPO_URL } from '../../data/repo';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Wordmark from './Wordmark';
 
 const FOOTER_LINK =
   'inline-flex items-center min-h-11 text-gray-300 hover:text-white text-sm transition-colors';
@@ -26,8 +27,8 @@ const Footer: React.FC = () => {
                 loading="lazy"
                 className="h-12 w-auto"
               />
-              <span className="font-bold tracking-tight text-white text-lg leading-tight">
-                {import.meta.env.VITE_WEBSITE_URL}
+              <span className="min-w-0 break-words font-bold tracking-tight text-white text-lg leading-tight">
+                <Wordmark name={import.meta.env.VITE_WEBSITE_URL} />
               </span>
             </div>
             <p className="text-gray-300 text-sm max-w-xs">
