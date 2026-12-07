@@ -1,10 +1,24 @@
 /**
- * Optional "at a glance" block for a guide, read from the `summary` key of
- * the guide's companion JSON (content/services/{category}/{slug}.json).
- * Use only facts already sourced in the guide itself.
+ * Optional "at a glance" block, read from the `summary` key of a companion
+ * JSON:
+ * - a service guide's (content/services/{category}/{slug}.json);
+ * - an office page's (content/government/departments/{slug}.json), where
+ *   OfficePage puts the directory's phone and head first. An office JSON may
+ *   also list `services` ({ category, slug }) for the guides done there.
+ * Use only facts already sourced in the page itself.
  */
+import type { PhoneLine } from '../data/yamlLoader';
+
 export interface GuideSummaryData {
-  facts: { label: string; value: string; verified?: boolean }[];
+  facts: {
+    label: string;
+    value: string;
+    verified?: boolean;
+    /** Shown as tappable phone lines in place of `value`. */
+    phones?: PhoneLine[];
+    /** Makes `value` a link: mailto:, tel: or https:// (opens a new tab). */
+    href?: string;
+  }[];
   source?: { label: string; url: string };
   action?: { label: string; url: string };
 }

@@ -27,7 +27,14 @@ should trace back to an entry here.
 City office pages used for `index.yaml` (all Davao City Government, undated,
 footer © 2026; last checked 2026-12-07):
 
-- [Business Bureau](https://davaocity.gov.ph/business-bureau/)
+- [Business Bureau](https://davaocity.gov.ph/business-bureau/). Also the
+  source of its office page (`business-bureau.md` and `.json`): description,
+  services, hours, email, Facebook. The street (San Pedro St.) and the Online
+  BPLS link come from
+  [Processing of Business Permits](https://davaocity.gov.ph/services/social-services/processing-of-business-permits/).
+  That page and the 2026 renewal notice give other locals for questions
+  (380/381; 377, 378, 379, 381). `phones` keeps the Directory's 377/378 and
+  adds the Processing page's 380/381 for business permit questions.
 - [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/)
 - [Ancillary Services Unit](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/)
 - [Vices Regulation Unit](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/)

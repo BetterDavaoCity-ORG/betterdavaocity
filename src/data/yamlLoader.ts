@@ -345,6 +345,11 @@ export function hasOfficePage(slug: string): boolean {
   return officePages.has(slug);
 }
 
+/** One office by slug, or undefined if it is not in the directory. */
+export function getOffice(slug: string): OfficeEntry | undefined {
+  return getOffices().pages.find(page => page.slug === slug);
+}
+
 /** Where an office row leads, or undefined while its page is unwritten. */
 export function officeHref(office: OfficeEntry): string | undefined {
   if (office.link) return office.link;

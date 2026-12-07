@@ -17,8 +17,8 @@
 # - `topic` is a service-category slug from src/data/services.yaml; set only
 #   when the office's work matches that topic.
 # - `link` sends the row somewhere other than an office page.
-# - No `description` yet: each is added with its own source when the office
-#   page is written.
+# - `description` is added with its own source when the office page is
+#   written, and is cited in that page's Sources line.
 # - `phoneCaveat` is shown to residents under the phones while a number is in
 #   doubt (listed under "Needs verification" in docs/data-sources.md). Remove
 #   it once the office confirms.
@@ -40,6 +40,7 @@ pages:
     aliases: ['Business Permits and Licenses Division', 'BPLD']
     group: 'permits'
     topic: 'business'
+    description: "Issues and renews business permits (Mayor's Permits)."
     officePage: 'https://davaocity.gov.ph/business-bureau/'
     heads:
       - name: 'Ms. Maribel T. Paguican'
@@ -49,6 +50,9 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 377 or 378'
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 380 or 381, business permit questions'
 
   - name: "City Treasurer's Office"
     slug: 'city-treasurers-office'

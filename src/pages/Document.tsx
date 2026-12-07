@@ -3,7 +3,7 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
 import { Text } from '../components/ui/Text';
 import { Banner } from '@bettergov/kapwa/banner';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -26,7 +26,8 @@ import {
 import SEO from '../components/SEO';
 import GuideSummary from '../components/GuideSummary';
 import { getGuideSummary } from '../lib/guideSummary';
-import { correctionIssueUrl } from '../data/repo';
+import IndependentGuideNote from '../components/IndependentGuideNote';
+import OfficePage from './OfficePage';
 
 // Maps document slugs to specialized page components.
 // Add entries here when a document needs a dedicated layout beyond generic markdown.
@@ -38,6 +39,19 @@ const SPECIALIZED_PAGES: Record<
     documentSlug: string;
   }>
 > = {};
+
+// Maps government category slugs to the component that renders each of
+// their documents, e.g. every office page under /government/departments.
+const SPECIALIZED_CATEGORY_PAGES: Record<
+  string,
+  React.ComponentType<{
+    markdownContent: MarkdownContent;
+    breadcrumbs: { label: string; href: string }[];
+    documentSlug: string;
+  }>
+> = {
+  departments: OfficePage,
+};
 
 interface DocumentProps {
   theme?: string;
@@ -151,6 +165,18 @@ export default function Document({
           description={error}
           icon
         />
+        {categoryType === 'government' && category === 'departments' && (
+          // An office without its own page is still in the directory,
+          // with its phone numbers.
+          <p className="mt-4 text-base text-gray-800">
+            <Link
+              to="/government/departments"
+              className="font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-800"
+            >
+              See all departments and offices
+            </Link>
+          </p>
+        )}
       </Section>
     );
   }
@@ -219,7 +245,11 @@ export default function Document({
     return null;
   }
 
-  const SpecializedPage = SPECIALIZED_PAGES[documentSlug ?? ''];
+  const SpecializedPage =
+    SPECIALIZED_PAGES[documentSlug ?? ''] ??
+    (categoryType === 'government'
+      ? SPECIALIZED_CATEGORY_PAGES[category ?? '']
+      : undefined);
   if (SpecializedPage) {
     return (
       <SpecializedPage
@@ -272,22 +302,9 @@ export default function Document({
               </>
             );
           })()}
-          <aside className="mt-10 max-w-[72ch] rounded-lg border border-primary-100 bg-primary-50 px-5 py-4 text-base leading-relaxed text-gray-800">
-            <strong className="text-gray-900">
-              This is an independent guide.
-            </strong>{' '}
-            Always confirm fees and requirements with the official source linked
-            on this page. Spotted something outdated?{' '}
-            <a
-              href={correctionIssueUrl(markdownContent.title ?? documentSlug)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary-600 underline underline-offset-2"
-            >
-              Report a mistake
-            </a>
-            .
-          </aside>
+          <IndependentGuideNote
+            pageTitle={markdownContent.title ?? documentSlug ?? ''}
+          />
         </article>
       </Section>
     </>
