@@ -20,6 +20,22 @@ should trace back to an entry here.
 | [Davao del Sur statistical tables, QS-2025-02PSO24-04 (PDF)](https://rsso11.psa.gov.ph/system/files/11RSSO-DEL-SUR/Attachments/QS-2025-02PSO24-04.pdf)                                 | Philippine Statistics Authority, Davao del Sur                       | 2025                                                   | Official (PSA)                         | 182 barangays, 11 administrative districts, 3 congressional districts in `src/data/glance.yaml`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 2026-11-25                                   |
 | [Davao City profile](https://www.philatlas.com/mindanao/r11/davao-city.html)                                                                                                           | PhilAtlas                                                            | Undated                                                | Secondary (directory)                  | Land area 2,443.61 km² in `src/data/glance.yaml` (`verified: false`, hidden on the site)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 2026-11-25                                   |
 | [“Davao's Golden Time of 2021”, Facebook post](https://www.facebook.com/photo/?fbid=1777249352458452&set=pcb.1777255865791134)                                                         | Rembert Vergara Jr. (first-place entry, per the post)                | 2021                                                   | Image (third-party artwork)            | `public/images/city-of-davao-artwork.jpeg` and `-900.jpg`, shown on the home page Melting Pot section and the History page; credited by link in `src/data/artwork.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 2026-11-25 (link supplied by the maintainer) |
+| [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/)                                   | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `content/government/departments/index.yaml`: office names, `heads` and `contact` for 50 of the Directory's 51 rows (DILG Field Operations Office left out as a national office). `contact` keeps the Directory's text; `phones` splits it into dialable lines with the (082) area code. Its "City Mayor's Office" row (the Chief of Staff) is folded into Office of the City Mayor, and its three City Administrator rows into one office                                                                                                                                                                                                                                                                                                     | 2026-12-07                                   |
+| [Davao City Departments](https://davaocity.gov.ph/departments/)                                                                                                                        | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `index.yaml`: offices missing from the Directory (Business Bureau, Davao City Central 911 Emergency, Peace 911, Office for Senior Citizens Affairs, Educational Benefit System Unit, Lingap, City Information Office, and City Archives and Records Office and Records and Correspondence Division as two offices), the other names in `aliases`, and `officePage` links. Its City Veterinarian's Office link is malformed ("https:https://") and is fixed in `index.yaml`                                                                                                                                                                                                                                                                    | 2026-12-07                                   |
+| City office pages (listed below the table)                                                                                                                                             | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | What each office does, which sets its `group` in `index.yaml`; the City Information Office line (082) 227-2500 in its `phones`; and the head and phone conflicts listed under "Needs verification"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-07                                   |
+
+City office pages used for `index.yaml` (all Davao City Government, undated,
+footer © 2026; last checked 2026-12-07):
+
+- [Business Bureau](https://davaocity.gov.ph/business-bureau/)
+- [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/)
+- [Ancillary Services Unit](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/)
+- [Vices Regulation Unit](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/)
+- [City Anti-Drug Abuse Council](https://davaocity.gov.ph/departments/social-services/cmo-sports-cadac/)
+- [City Information Office](https://davaocity.gov.ph/city-information-office/)
+  and its [Public Information & Production page](https://davaocity.gov.ph/departments/public-administration/cmo-public-information-production/)
+- [Public Employment Service Office](https://davaocity.gov.ph/public-employment-and-service-office/)
+- [City Library and Information Center](https://davaocity.gov.ph/davao-city-library-information-center/)
 
 ### Needs verification
 
@@ -45,3 +61,40 @@ empty.
 - Davao artwork ("Davao's Golden Time of 2021" by Rembert Vergara Jr.):
   credited by title and artist, but permission to reuse it on this site is
   not recorded. Confirm with the artist or the contest organizer.
+- Merged offices in `content/government/departments/index.yaml`: Business
+  Bureau is taken to be the Directory's Business Permits and Licenses
+  Division, and City Information Office its Public Information & Production
+  Division. Each pair lists the same head and phone line, and the City
+  Information Office's division page sits at the slug
+  `cmo-public-information-production`, but no City page says they are one
+  office. Confirm with the offices. Both entries carry a comment pointing here.
+- Phone numbers in `index.yaml` where the Directory and the office's own City
+  page disagree; the Directory's number is shown. Public Employment Service
+  Office: Directory 225-0198, office page "(028) 233-6890" (the (028) prefix
+  may be a typo). City Library and Information Center: Directory 241-1000
+  Local 390/391, office page 082-285-5599 and 0968 440 7981.
+- Davao City Housing Office and City Planning and Development Office: the
+  Directory gives both 241-1000 Local 241/242. One may be a copy error.
+- City Accountant's Office: the Departments page links
+  https://accounting.davaocity.gov.ph/, which did not respond on 2026-12-07,
+  so `index.yaml` has no `officePage` for it. Add it back once the site loads.
+- Peace 911: neither City list gives a phone number, and the site's hotlines
+  page has no Peace 911 entry, so the office has no `link` or `phones`.
+- Office heads in `index.yaml` where the Directory and the office's own City
+  page disagree, so no head is shown: City Engineer's Office (Directory:
+  Atty. Janis Louis H. Esparcia; office page: Atty. Joseph Dominic S.
+  Felizarta), Vices Regulation Unit (Jacy Jay B. Francia; Hernando Q. Las) and
+  City Anti-Drug Abuse Council (Jaffar U. Marohomsalic at 225-1216; Michael
+  Denton P. Aportadera at 221-0031 on the office page). The City Anti-Drug
+  Abuse Council shows the Directory's 225-1216 only.
+- Davao City Muslim Affairs Office: the Directory gives "Mr. Gabriel F. Nakan,
+  Chairman-Council of 11 Tribal Deputy Mayors", which does not read as this
+  office's head, so no head is shown.
+- City Administrator's Office: the Directory's "241-1000 Local 293/308-1153"
+  is read as local 293 plus a direct line, (082) 308-1153.
+- City Archives and Records Office and Records and Correspondence Division:
+  one Directory row covers both ("Records and Correspondence Division/ City
+  Archives and Records Office"), and the Departments page lists them as two
+  offices with different emails. Both show the Directory's head and phone.
+- No phone on either City list for Office for Senior Citizens Affairs,
+  Educational Benefit System Unit and Lingap.
