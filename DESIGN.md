@@ -147,6 +147,26 @@ components:
     textColor: '{colors.hotline-red-deep}'
     rounded: '{rounded.sm}'
     padding: '4px 12px'
+  step-marker:
+    backgroundColor: '{colors.board-navy}'
+    textColor: '{colors.white}'
+    rounded: '{rounded.sm}'
+    size: '1.875rem'
+  step-marker-last:
+    backgroundColor: '{colors.golden-time}'
+    textColor: '{colors.board-navy}'
+  view-toggle-option:
+    backgroundColor: '{colors.white}'
+    textColor: '{colors.board-navy}'
+    padding: '0 12px'
+    height: '40px'
+  view-toggle-option-pressed:
+    backgroundColor: '{colors.board-navy}'
+    textColor: '{colors.white}'
+  fact-box-footer:
+    backgroundColor: '{colors.navy-wash}'
+    textColor: '{colors.navy-slate}'
+    padding: '16px 20px'
 ---
 
 # Design System: BetterDavaoCity
@@ -177,16 +197,16 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 
 ### Primary
 
-- **Royal Blue** (royal-blue): fills the lead sheet, the selected verb tab, the main button ("Report a mistake"), guide step numbers and the 3px rule over the footer. It carries white text at 6.7:1.
+- **Royal Blue** (royal-blue): fills the lead sheet, the selected verb tab, the main button ("Report a mistake") and the 3px rule over the footer. It carries white text at 6.7:1.
 - **Royal Blue Deep** (royal-blue-deep): link text ("See all services", topic guide counts) and the hover state of the main button.
 - **Royal Blue Ink** (royal-blue-ink): link hover.
-- **Royal Blue Bright** (royal-blue-bright): the 2px keyboard focus ring on light surfaces, and list bullets in guides.
+- **Royal Blue Bright** (royal-blue-bright): the 2px keyboard focus ring on light surfaces.
 - **Royal Blue Rule** and **Royal Blue Light** (royal-blue-rule, royal-blue-light): only inside the lead sheet, for the 1px rule above its slug row (at 60% opacity) and the underline on the "Try" queries.
 - **Royal Mist** and **Royal Wash** (royal-mist, royal-wash): hover fills for rows, tabs and menu items, search highlights and text selection. Royal Wash is also the quiet-sheet ground ("Spotted something wrong?").
 
 ### Secondary
 
-- **Board Navy** (board-navy): sheet bands, 1px sheet rules, the 3px rule over the lead, body text (the `body` colour), the Search button and the active text-size option.
+- **Board Navy** (board-navy): sheet bands, 1px sheet rules, the 3px rule over the lead, body text (the `body` colour), the Search button, the active text-size option, guide step squares and guide list bullets.
 - **Night Navy** (night-navy): the footer ground only.
 - **Navy Hover** (navy-hover): hover on the Search button.
 - **Navy Slate, Navy Dim, Navy Muted** (navy-slate, navy-dim, navy-muted): secondary text, from descriptions down to slugs. Navy Slate also draws the rules inside the footer. Navy Muted is the lightest navy used for text.
@@ -196,7 +216,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 
 ### Tertiary
 
-- **Golden Time** (golden-time): a 3px underline under the active nav item, a 3px inset rule on Search button hover, and the disc of the last guide step. Nowhere else.
+- **Golden Time** (golden-time): a 3px underline under the active nav item, a 3px inset rule on Search button hover, and the square of the last guide step. Nowhere else.
 - **Hotline Red** and **Hotline Red Deep** (hotline-red, hotline-red-deep): the emergency bar, the white call buttons inside it (deep red text) and "Call a hotline" links. They are never used for errors or emphasis.
 
 ### Data swatches
@@ -261,7 +281,7 @@ The board is flat. There are no box shadows and no gradients anywhere. Depth com
 
 ## Shapes
 
-Corners are square or nearly square. Sheets, bands, tabs and rows have no radius. Controls (buttons, the search field, the text-size group, the Menu button, dropdowns, hotline call buttons) use 4px. Boxes are drawn with rules: 1px Board Navy around a sheet's edges, 1px Navy Rule between its cells, a 3px navy rule over the lead, and a 3px royal-blue rule over the footer. The 10px topic swatch is a hard square. The round guide step numbers and list bullets come from before this pass and have not yet been redesigned.
+Corners are square or nearly square. Sheets, bands, tabs and rows have no radius. Controls (buttons, the search field, the text-size group, the Menu button, dropdowns, hotline call buttons) use 4px. Boxes are drawn with rules: 1px Board Navy around a sheet's edges, 1px Navy Rule between its cells, a 3px navy rule over the lead, and a 3px royal-blue rule over the footer. The 10px topic swatch is a hard square. Guide step numbers sit in 4px-radius squares, and guide list bullets are 6px hard squares.
 
 ## Components
 
@@ -286,6 +306,7 @@ The navy strip that opens every sheet (`SheetBand`, `sheet-band` utility).
 
 - **Search:** a flat white field, 52px tall, square on its left with 4px corners, a navy-muted magnifier icon at 14px from the left, and 1rem navy text. It sits on the royal-blue lead, so its focus ring is a 2px white outline.
 - **Results dropdown:** white, 1px Board Navy border, 4px corners. Rows show a swatch, the name, the topic in a slug, and the type in a blue slug. The active row is Royal Wash.
+- **Search again (results page):** on white ground, the field and its button sit in one box with a 1px Board Navy border and 4px corners, at most 36rem wide. The field is white with 1rem navy text, 48px tall, and shows a 2px Royal Blue Bright focus ring inset. The Search button is Board Navy with white bold text and turns Navy Hover on hover.
 
 ### Verb Tabs
 
@@ -294,6 +315,63 @@ A 3 × 2 grid of tabs at the head of the task sheet, ruled in Navy Rule. Unselec
 ### Ruled Rows (tasks and topics)
 
 A three-column grid: a 10px swatch, the title, then an arrow or a count slug. Below the title, topic rows show a 0.875rem Navy Slate description. Task rows show the guide's one-line description (0.875rem Navy Slate, from 640px up only) and then the mono topic slug. Rows are divided by Navy Hairline or Navy Rule. Hover fills the row with Royal Wash and turns the title Royal Blue Deep and underlined. The task arrow moves 2px to the right, but not with reduced motion.
+
+### Page Header
+
+The head of every inner page (`PageHeader`): listings, topics, government sections and nested indexes.
+
+- **Order:** breadcrumbs, then a 3px Board Navy rule across the full width, then the page's h1 with 1.25rem (1.5rem from md) of space above it.
+- **Title:** Inter 800, 1.875rem on phones and 3rem from md, line-height 1.1, -0.025em tracking, balanced, max 22ch, Board Navy.
+- **Lead (optional):** 1rem (1.125rem from md) at line-height 1.625 in Navy Slate, max 62ch.
+- **Meta (optional):** one line of measured mono slugs in Navy Muted (counts, dates), wrapping with 1rem gaps. Never a label above the title.
+
+### Ruled List
+
+Rows inside a posted sheet (`RuledList`). It sits directly under a Sheet Band and continues the sheet's 1px Board Navy sides and bottom on white.
+
+- **Row:** a grid of optional swatch, title, then an arrow or a status, with the description and a mono slug line under the title. Padding 1rem, with 1.25rem sides from 640px. Rows are divided by 1px Navy Rule lines.
+- **Swatch:** the 10px topic square, shown only when the list mixes topics. A list from a single topic has no swatch column.
+- **Title:** Inter bold 1.125rem, Board Navy. On a linked row, hover fills the row with Royal Wash and turns the title Royal Blue Deep and underlined (4px offset), and the Royal Blue arrow moves 2px right.
+- **Description:** 0.875rem at line-height 1.625 in Navy Slate, max 68ch. **Slug line:** a measured mono slug in Navy Muted.
+- **Unlinked rows:** an item that is not written yet is still listed, never linked. Its title is Navy Dim, it has no arrow and no hover, and a mono status ("Guide being written", "Being written") sits at the right in Navy Muted.
+- **Columns:** one column, or two from md with a 1px Navy Rule between the columns.
+
+### Fact Box ("At a glance")
+
+The guide's summary sheet (`GuideSummary`), placed after the guide's intro and before its first section.
+
+- **Band:** a Sheet Band titled "At a glance".
+- **Facts:** a definition list. Each fact is a row divided by 1px Navy Rule: the label is a mono slug in Navy Muted in a 9rem column (stacked above the value on phones), and the value is Inter semibold, 1rem (1.125rem from md), Board Navy.
+- **Footer:** a 1px Board Navy rule, then a Navy Wash row. On the left, a mono "Source" slug beside the source link (Royal Blue Deep, semibold, underlined). On the right, the guide's single action as a primary button (Royal Blue, white bold text, 4px corners, at least 48px tall, an up-right arrow). On phones the action stacks above the source.
+
+### Guide Layout
+
+The guide page (`Document`).
+
+- **Head:** breadcrumbs, then a 3px Board Navy rule over the whole content grid. The guide's own h1 opens the article.
+- **Grid:** one column on phones. From lg, the article (max 52rem) and an 18rem side column, with a 3rem gap.
+- **Side column:** "More in this topic", sticky from lg. A Sheet Band, then a Navy Wash row with the topic's 10px swatch and its name as a slug, then a single-topic Ruled List of the other guides (unwritten ones unlinked with "Being written").
+- **Independence notice:** at the end of the article, a banded sheet titled "This is an independent guide" with Royal Wash ground and a "Report a mistake" text link.
+- **Error state:** a banded sheet titled "We couldn't open this page" (max 52rem) with one plain sentence and text links back to the topic and the section.
+
+### Guide Text
+
+Markdown inside a guide.
+
+- **h2:** Inter bold, 1.5rem (1.875rem from md), opened by a 3px Board Navy top rule with 1rem above the text. Section breaks come from these rules, so horizontal rules in the Markdown are hidden.
+- **Steps (ordered lists):** each number sits in a 1.875rem Board Navy square with 4px corners, set in Roboto Mono 500 at 1rem in white with tabular figures. A 1px Navy Rule line joins each square to the next. The last step's square is Golden Time with Board Navy numerals.
+- **Bullets:** 6px Board Navy squares.
+- **Line length:** paragraphs, lists and blockquotes cap at 72ch. Headings, tables and the fact box use the full article width.
+- **Blockquote:** a flat sheet with a 1px Board Navy border on Royal Wash.
+- **Tables:** flat, with a 1px Board Navy border. The head row is Navy Wash with mono slug column heads in Navy Slate. Cells are 1rem dark navy text (navy-hover's shade) with tabular figures, divided by 1px Navy Rule lines, and rows fill with Royal Wash on hover. The first column sticks on horizontal scroll behind a 1px Board Navy rule: it is 12rem on phones and fits its content, up to 22rem, from 40rem up.
+
+### Table / List Toggle
+
+The view switch above every guide table (`TableWithToggle`). Phones open in list view, wider screens in table view.
+
+- **Control:** two joined options, "Table" and "List", each with a 16px icon, in a 1px Board Navy box with 4px corners and a 1px navy divider. Options are 40px tall, Inter semibold 0.875rem. They use `aria-pressed`.
+- **States:** unpressed is white with navy text and turns Royal Wash on hover. Pressed is solid Board Navy with white text.
+- **List view:** each table row becomes a definition list between 1px Navy Rule dividers inside a 1px Board Navy top and bottom rule. Column heads become mono dt slugs in Navy Muted (a third of the width from 640px), with values beside them.
 
 ### Navigation
 
@@ -328,4 +406,11 @@ A three-column grid: a 10px swatch, the title, then an arrow or a count slug. Be
 
 ## Status
 
-This system was recorded from the shell (hotline bar, masthead, info strip, footer) and the home page. Listings, guides, officials and hotlines pages use the new tokens, but their layout pass is still to come. Their current layouts, including the guides' round step numbers and the gold "Needs verification" stamp, are not yet part of this system.
+This system was recorded from the shell (hotline bar, masthead, info strip, footer) and the home page, then extended by the listing and guide layout pass: services and government listings, topic and section pages, search results, and the guide page. Those pages now use Page Header, Sheet Band and Ruled List. A government category with no pages shows a banded "Pages being written" sheet.
+
+The Officials, Hotlines and History pages use the new tokens, but their layout pass is still to come. Their current layouts are not yet part of this system. The gold "Needs verification" stamp is also not part of this system.
+
+Open items, not rules:
+
+- Guide H2s are not numbered (decided 2026-12-08; numbers removed from 14 guides). The steps list carries any order a guide needs.
+- The home lead's 2.5rem phone headline is named in the Display prose but is not a token.

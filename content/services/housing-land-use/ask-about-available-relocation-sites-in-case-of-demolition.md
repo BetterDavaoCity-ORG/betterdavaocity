@@ -4,7 +4,7 @@ When a court orders eviction and demolition, the **Task Force on Relocation and 
 
 ---
 
-## 1) How It Works
+## How It Works
 
 1. **Census tagging.** The court's sheriff sends the Housing Office a request together with the court order. The Housing Office's census team interviews the affected households and sends a **validation report** to the sheriff. No fee, about 14 days.
 2. **Dialogue and meeting.** The TFRR sends notices to the sheriff, plaintiffs, defendants and their counsels, and holds a dialogue and meeting.
@@ -14,7 +14,7 @@ The requirements for these steps are the **court order**, the **sheriff's letter
 
 ---
 
-## 2) Before a Demolition (Local Housing Board)
+## Before a Demolition (Local Housing Board)
 
 Before a demolition and eviction of illegal structures, the Local Housing Board issues a **Certificate of Compliance**. What the city must show depends on the type of demolition.
 
@@ -40,7 +40,7 @@ The summary demolition checklist does not include a relocation-site certificatio
 
 ---
 
-## 3) Relocation Sites
+## Relocation Sites
 
 The city's published pages do not list specific relocation sites. The **New Matina Sites and Services** lots in the charter are for beneficiaries who have already been awarded a lot, not an open relocation option. See [Apply for socialized housing or relocation projects](/services/housing-land-use/apply-for-socialized-housing-or-relocation-projects) for current housing projects.
 
@@ -48,7 +48,7 @@ To ask which sites are available for your community, contact the Housing Office 
 
 ---
 
-## 4) What to Do If You Receive a Court Order
+## What to Do If You Receive a Court Order
 
 - Keep your copy of the court order and the notices.
 - Join the census interview and **sign the Census Form** so your household is counted. Ask the census team for a copy.

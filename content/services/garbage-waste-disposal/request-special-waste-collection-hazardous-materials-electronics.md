@@ -4,7 +4,7 @@ Under City Ordinance No. 0361-10, household hazardous items are classed as **spe
 
 ---
 
-## 1) What Counts as Special Waste
+## What Counts as Special Waste
 
 - Busted lightings (bulbs, lamps)
 - Containers of paint thinners and other solvents, rugby, roof cement
@@ -18,7 +18,7 @@ Under City Ordinance No. 0361-10, household hazardous items are classed as **spe
 
 ---
 
-## 2) How to Dispose of It
+## How to Dispose of It
 
 1. Keep special waste in a separate container. Never mix it with biodegradable, recyclable or residual waste.
 2. Bring it to your barangay's collection point only within the collection schedule.

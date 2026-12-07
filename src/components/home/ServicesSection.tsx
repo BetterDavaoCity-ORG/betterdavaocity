@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { Heading } from '../ui/Heading';
+import PageHeader from '../ui/PageHeader';
 import SheetBand from '../ui/SheetBand';
 import { threadClass } from '../../lib/threads';
 import { cn } from '../../lib/utils';
@@ -39,17 +39,16 @@ export default function ServicesSection({
       aria-labelledby="topics-title"
       className={cn(
         'site-container',
-        headingLevel === 1 ? 'py-8 md:py-12' : 'pt-10 md:pt-14'
+        headingLevel === 1 ? 'py-6 md:py-10' : 'pt-10 md:pt-14'
       )}
     >
       {headingLevel === 1 ? (
         <>
-          <Heading level={1} className="mb-2 text-navy-900" size={2}>
-            <span id="topics-title">{title}</span>
-          </Heading>
-          <p className="text-base md:text-lg text-navy-700 mb-6 max-w-[60ch]">
-            {description}
-          </p>
+          <PageHeader
+            breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
+            title={<span id="topics-title">{title}</span>}
+            lead={description}
+          />
           <SheetBand
             level={2}
             title="Topics"

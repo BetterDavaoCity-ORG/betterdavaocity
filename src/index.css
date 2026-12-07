@@ -240,11 +240,12 @@ html[data-text-size='xl'] {
   place-items: center;
   width: 1.875rem;
   height: 1.875rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary-600);
+  border-radius: 4px;
+  background-color: var(--color-navy-900);
   color: var(--color-white);
-  font-weight: 700;
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -254,12 +255,12 @@ html[data-text-size='xl'] {
   left: calc(0.9375rem - 1px);
   top: 1.875rem;
   bottom: 0.125rem;
-  border-left: 2px solid var(--color-primary-100);
+  border-left: 1px solid var(--color-navy-200);
 }
 
 .markdown-content ol > li:last-child::before {
   background-color: var(--color-accent-500);
-  color: var(--color-primary-700);
+  color: var(--color-navy-900);
 }
 
 .markdown-content ul:not(.contains-task-list) > li {
@@ -274,8 +275,7 @@ html[data-text-size='xl'] {
   top: 0.65em;
   width: 0.375rem;
   height: 0.375rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary-500);
+  background-color: var(--color-navy-900);
 }
 
 /* "Needs verification" stays visible as a stamp, never hidden. */
@@ -310,15 +310,24 @@ html[data-text-size='xl'] {
   width: var(--first-col-width, 12rem);
   min-width: var(--first-col-width, 12rem);
   background-color: var(--color-white);
-  border-right: 2px solid var(--color-gray-400);
+  border-right: 1px solid var(--color-navy-900);
+}
+
+/* From tablet up there is room: the first column fits its content. */
+@media (width >= 40rem) {
+  .sticky-table th:first-child,
+  .sticky-table td:first-child {
+    width: auto;
+    max-width: 22rem;
+  }
 }
 
 .sticky-table thead th:first-child {
-  background-color: var(--color-gray-50);
+  background-color: var(--color-navy-50);
 }
 
 .sticky-table tbody tr:hover td:first-child {
-  background-color: var(--color-gray-100);
+  background-color: var(--color-primary-50);
 }
 
 /* ── Browser surfaces ─────────────────────────────────────── */
@@ -368,7 +377,7 @@ h3 {
 
 /* Long-form documents: keep reading lines near 70 characters.
    Tables and rules still use the full width. */
-.markdown-content :where(p, ul, ol, blockquote, h1, h2, h3, h4) {
+.markdown-content :where(p, ul, ol, blockquote) {
   max-width: 72ch;
 }
 
