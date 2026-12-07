@@ -195,7 +195,7 @@ const Government: React.FC = () => {
         ) : subcategories.length === 0 ? (
           <section aria-labelledby="empty-title">
             <SheetBand id="empty-title" title="Pages being written" />
-            <p className="px-4 sm:px-5 py-5 border-x border-b border-navy-900 text-base md:text-lg leading-relaxed text-navy-800">
+            <p className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
               No pages in this section yet. Volunteers write each one from
               official sources.{' '}
               <a
@@ -216,7 +216,7 @@ const Government: React.FC = () => {
               slug={`${subcategories.length} ${subcategories.length === 1 ? 'page' : 'pages'}`}
             />
             {categoryIndex.description && (
-              <p className="px-4 sm:px-5 py-3 border-x border-navy-900 bg-navy-50 text-base text-navy-800">
+              <p className="pb-3 text-base text-navy-800 max-w-[65ch]">
                 {categoryIndex.description}
               </p>
             )}

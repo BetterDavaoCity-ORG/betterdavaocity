@@ -234,7 +234,9 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       return (
         <a
           href={href}
-          className={theme.components.a}
+          // Long URLs and slugs wrap instead of widening the page on
+          // small phones at large text sizes.
+          className={`${theme.components.a} [overflow-wrap:anywhere]`}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
           {...props}

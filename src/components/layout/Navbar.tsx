@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Menu, ChevronDown, Phone, ArrowRight } from 'lucide-react';
+import { X, Menu, ChevronDown, Phone, ArrowRight, Search } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { mainNavigation } from '../../data/navigation';
@@ -7,6 +7,7 @@ import { NAVBAR_HOTLINES as HOTLINES } from '../../data/hotlines';
 import InfoStrip from './InfoStrip';
 import TextSizeControl from './TextSizeControl';
 import Wordmark from './Wordmark';
+import HeaderSearch from './HeaderSearch';
 
 const MOBILE_LINK =
   'flex items-center min-h-11 px-4 text-base font-semibold text-navy-900 border-b border-navy-100 hover:bg-primary-50 hover:text-primary-600';
@@ -17,6 +18,7 @@ const shortLabel = (label: string) => label.replace(/^Davao City\s+/i, '');
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { t } = useTranslation('common');
 
   const navLabel = (label: string) =>
@@ -123,7 +125,7 @@ const Navbar: React.FC = () => {
         aria-label="Main"
       >
         <div className="site-container">
-          <div className="flex items-center gap-3 lg:gap-6 h-16 lg:h-19">
+          <div className="flex items-center gap-3 lg:gap-4 xl:gap-6 h-16 lg:h-19">
             {/* Below lg the logo gets whatever the Menu button leaves. On a
                 small phone at A++ that is too little for even "BetterDavao",
                 so the name hides visually (still read out) and the eagle
@@ -154,7 +156,7 @@ const Navbar: React.FC = () => {
                     to={item.href}
                     aria-haspopup={item.children ? 'true' : undefined}
                     className={({ isActive }) =>
-                      `flex items-center px-2.5 xl:px-3.5 py-2.5 text-base font-semibold transition-colors ${
+                      `flex items-center px-2 xl:px-3.5 py-2.5 text-base font-semibold transition-colors ${
                         isActive
                           ? 'text-navy-900 shadow-[inset_0_-3px_0_var(--color-accent-500)]'
                           : 'text-navy-700 hover:text-primary-600'
@@ -189,12 +191,28 @@ const Navbar: React.FC = () => {
               ))}
             </ul>
 
-            <div className="hidden lg:flex items-center gap-5 ml-auto">
-              <p className="hidden xl:block slug text-navy-500 text-right leading-snug">
-                Independent guide
-                <br />
-                Not the City Government
-              </p>
+            {/* From lg to xl the nav and text-size control leave no room for
+                the field at larger text sizes (the header overflowed), so
+                there the field opens in its own row under the header. */}
+            <HeaderSearch className="hidden xl:flex flex-1 min-w-[9rem] max-w-[20rem] ml-auto" />
+
+            <div className="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto xl:ml-0">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(open => !open)}
+                aria-expanded={searchOpen}
+                aria-controls="header-search-row"
+                className="xl:hidden shrink-0 inline-flex items-center justify-center size-11 rounded-sm border border-navy-900 text-navy-900 hover:bg-primary-50"
+              >
+                {searchOpen ? (
+                  <X className="h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <Search className="h-5 w-5" aria-hidden="true" />
+                )}
+                <span className="sr-only">
+                  {searchOpen ? 'Close search' : 'Search the guide'}
+                </span>
+              </button>
               <TextSizeControl />
             </div>
 
@@ -216,12 +234,29 @@ const Navbar: React.FC = () => {
           </div>
         </div>
 
+        {/* lg–xl search row, opened by the search button above */}
+        {searchOpen && (
+          <div
+            id="header-search-row"
+            className="hidden lg:block xl:hidden border-t border-navy-200 bg-white"
+          >
+            <div className="site-container py-3">
+              <HeaderSearch
+                className="max-w-xl ml-auto"
+                autoFocus
+                onSearch={() => setSearchOpen(false)}
+              />
+            </div>
+          </div>
+        )}
+
         {/* Mobile menu */}
         <div
           id="mobile-menu"
           className={`lg:hidden ${isOpen ? 'block' : 'hidden'}`}
         >
-          <div className="site-container pt-1 pb-4 border-t border-navy-900 bg-white">
+          <div className="site-container pt-3 pb-4 border-t border-navy-900 bg-white">
+            <HeaderSearch className="mb-2" onSearch={closeMenu} />
             {mainNavigation.map(item =>
               item.children ? (
                 <div key={item.label}>

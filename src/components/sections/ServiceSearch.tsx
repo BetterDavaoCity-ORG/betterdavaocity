@@ -6,9 +6,6 @@ import {
   type SearchItem,
 } from '../../hooks/useServiceSearch';
 
-// Example searches that match real guide titles.
-const TRY_QUERIES = ['business permit', 'housing', 'garbage', 'senior'];
-
 function highlight(text: string, query: string) {
   if (!query.trim()) return <>{text}</>;
   const idx = text.toLowerCase().indexOf(query.toLowerCase());
@@ -112,13 +109,6 @@ export function ServiceSearch() {
     }
   };
 
-  const tryQuery = (q: string) => {
-    setQuery(q);
-    setShowDropdown(true);
-    setActiveIndex(-1);
-    inputRef.current?.focus();
-  };
-
   return (
     <div>
       <label htmlFor={inputId} className="block font-bold text-base mb-2">
@@ -187,20 +177,6 @@ export function ServiceSearch() {
               ))}
           </ul>
         </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-0.5 gap-y-1 mt-3 text-sm text-primary-50">
-        <span className="slug">Try</span>
-        {TRY_QUERIES.map(q => (
-          <button
-            key={q}
-            type="button"
-            onClick={() => tryQuery(q)}
-            className="min-h-9 px-1.5 font-semibold text-white underline decoration-primary-300 underline-offset-4 hover:decoration-white"
-          >
-            {q}
-          </button>
-        ))}
       </div>
     </div>
   );

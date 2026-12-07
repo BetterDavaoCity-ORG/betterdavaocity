@@ -18,6 +18,7 @@ import {
   getAllServicePages,
   type ServicePage,
 } from '../data/yamlLoader';
+import { searchResultsPath } from '../lib/search';
 import { threadClass } from '../lib/threads';
 
 /**
@@ -85,9 +86,10 @@ const Services: React.FC = () => {
             role="search"
             onSubmit={e => {
               e.preventDefault();
-              const next = new FormData(e.currentTarget).get('q');
-              const q = typeof next === 'string' ? next.trim() : '';
-              if (q) navigate(`/services?q=${encodeURIComponent(q)}`);
+              const path = searchResultsPath(
+                new FormData(e.currentTarget).get('q')
+              );
+              if (path) navigate(path);
             }}
             className="flex max-w-xl mb-8 border border-navy-900 rounded-sm overflow-hidden"
           >

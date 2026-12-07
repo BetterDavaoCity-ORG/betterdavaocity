@@ -22,7 +22,7 @@ export default function PageHeader({
     <header className={cn('mb-8 md:mb-10', className)}>
       <Breadcrumbs className="mb-4" items={breadcrumbs} />
       <div className="border-t-[3px] border-navy-900 pt-5 md:pt-6">
-        <h1 className="text-3xl leading-[1.1] md:text-5xl font-extrabold tracking-[-0.025em] text-navy-900 text-balance max-w-[22ch]">
+        <h1 className="text-3xl leading-[1.1] md:text-5xl font-bold tracking-[-0.025em] text-navy-900 text-balance max-w-[22ch]">
           {title}
         </h1>
         {lead && (

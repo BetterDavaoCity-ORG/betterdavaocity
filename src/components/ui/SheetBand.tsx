@@ -1,7 +1,7 @@
 import { cn } from '../../lib/utils';
 
 /**
- * The navy strip that opens a posted sheet. It holds the section's own
+ * The head of an open section: a 3px navy rule over the section's own
  * heading (never a label above it) and, optionally, one measured slug such
  * as a guide count.
  */
@@ -23,12 +23,12 @@ export default function SheetBand({
     <div className={cn('sheet-band', className)}>
       <H
         id={id}
-        className="min-w-0 break-words text-base md:text-lg font-bold leading-snug"
+        className="min-w-0 break-words text-xl md:text-2xl font-bold leading-tight tracking-[-0.015em] text-navy-900"
       >
         {title}
       </H>
       {slug != null && (
-        <span className="slug min-w-0 break-words text-navy-200">{slug}</span>
+        <span className="slug min-w-0 break-words text-navy-500">{slug}</span>
       )}
     </div>
   );

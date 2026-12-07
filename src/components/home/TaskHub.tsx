@@ -52,18 +52,19 @@ export default function TaskHub() {
     <section
       id="tasks"
       aria-labelledby={`${baseId}-title`}
-      className="flex flex-col bg-white border border-navy-900 border-t-0 lg:border-l-0 -mx-5 sm:mx-0 max-sm:border-x-0"
+      className="flex flex-col bg-white pt-8 sm:pt-6 lg:pt-0 lg:pl-10"
     >
       <SheetBand
         id={`${baseId}-title`}
         title="I want to…"
         slug={`${count} ${count === 1 ? 'guide' : 'guides'}`}
+        className="lg:border-t-0"
       />
 
       <div
         role="tablist"
         aria-label="What you want to do"
-        className="grid grid-cols-3 border-b border-navy-900"
+        className="grid grid-cols-3 border border-navy-900 rounded-sm overflow-hidden"
       >
         {verbs.map((verb, i) => {
           const selected = i === active;
@@ -103,10 +104,10 @@ export default function TaskHub() {
       >
         <ul>
           {current.tasks.map(task => (
-            <li key={task.href} className="border-b border-navy-100">
+            <li key={task.href} className="border-b border-navy-200">
               <Link
                 to={task.href}
-                className="group grid grid-cols-[0.625rem_1fr_auto] items-center gap-x-3.5 gap-y-1 min-h-16 px-4 sm:px-5 py-3.5 hover:bg-primary-50"
+                className="group grid grid-cols-[0.625rem_1fr_auto] items-center gap-x-3.5 gap-y-1 min-h-16 py-3.5"
               >
                 <span
                   className={cn('size-2.5', threadClass(task.categorySlug))}
@@ -133,16 +134,16 @@ export default function TaskHub() {
         </ul>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-navy-900">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
         <Link
           to="/services"
-          className="inline-flex items-center min-h-12 px-4 sm:px-5 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+          className="inline-flex items-center min-h-12 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
         >
           See all services
         </Link>
         <Link
           to="/hotlines"
-          className="inline-flex items-center gap-2 min-h-12 px-4 sm:px-5 font-semibold text-hotline-deep hover:underline underline-offset-4"
+          className="inline-flex items-center gap-2 min-h-12 font-semibold text-hotline-deep hover:underline underline-offset-4"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           Call a hotline

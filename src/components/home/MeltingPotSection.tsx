@@ -31,10 +31,10 @@ export default function MeltingPotSection() {
         title="Davao, the Melting Pot of the Philippines"
         slug={<span className="hidden sm:inline">1620 to today</span>}
       />
-      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] border-x border-b border-navy-900">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-10">
         {/* Hidden on phones: browsers skip lazy images that are not
             displayed, so the ~180 KB artwork never downloads there. */}
-        <figure className="hidden sm:block p-4 lg:p-5 lg:border-r border-navy-200 max-lg:border-b">
+        <figure className="hidden sm:block pt-2 pb-6 lg:pb-0">
           <img
             src={t('history.middleImageSrc')}
             alt={t('history.middleImageAlt')}
@@ -56,7 +56,7 @@ export default function MeltingPotSection() {
             by {ARTWORK_ARTIST}
           </figcaption>
         </figure>
-        <div className="px-4 py-5 sm:px-5 lg:px-8 lg:py-8 flex flex-col">
+        <div className="pt-2 flex flex-col">
           <p className="text-lg md:text-xl leading-relaxed text-navy-800 max-w-[46ch]">
             {t('history.extraInfoDesc')}
           </p>

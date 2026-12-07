@@ -39,8 +39,8 @@ export default function RuledList({
   return (
     <ul
       className={cn(
-        'grid grid-cols-1 border-x border-b border-navy-900 bg-white',
-        columns === 2 && 'md:grid-cols-2 md:[&>li:nth-child(even)]:border-l'
+        'grid grid-cols-1 border-b border-navy-200',
+        columns === 2 && 'md:grid-cols-2 md:gap-x-10'
       )}
     >
       {items.map(item => {
@@ -90,7 +90,7 @@ export default function RuledList({
           </>
         );
         const cls = cn(
-          'grid content-start items-baseline gap-x-3.5 gap-y-1 h-full px-4 sm:px-5 py-4',
+          'grid content-start items-baseline gap-x-3.5 gap-y-1 h-full py-4',
           hasSwatch
             ? 'grid-cols-[0.625rem_minmax(0,1fr)_auto]'
             : 'grid-cols-[minmax(0,1fr)_auto]'
@@ -104,10 +104,7 @@ export default function RuledList({
             )}
           >
             {item.href ? (
-              <Link
-                to={item.href}
-                className={cn(cls, 'group hover:bg-primary-50')}
-              >
+              <Link to={item.href} className={cn(cls, 'group')}>
                 {inner}
               </Link>
             ) : (

@@ -150,7 +150,7 @@ export default function Document({
         <Breadcrumbs className="mb-6" items={breadcrumbs} />
         <section aria-labelledby="not-found-title" className="max-w-[52rem]">
           <SheetBand id="not-found-title" title="We couldn't open this page" />
-          <div className="px-4 sm:px-5 py-5 border-x border-b border-navy-900 text-base md:text-lg leading-relaxed text-navy-800">
+          <div className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
             <p>
               The page may have moved, or it hasn't been written yet. If you
               followed a link from this site, check your connection and reload.
@@ -285,7 +285,7 @@ export default function Document({
                 id="independent-title"
                 title="This is an independent guide"
               />
-              <p className="px-4 sm:px-5 py-4 border-x border-b border-navy-900 bg-primary-50 text-base leading-relaxed text-navy-800">
+              <p className="px-4 sm:px-5 py-4 bg-primary-50 rounded-sm text-base leading-relaxed text-navy-800">
                 Always confirm fees and requirements with the official source
                 linked on this page. Spotted something outdated?{' '}
                 <a
@@ -308,7 +308,7 @@ export default function Document({
               className="lg:sticky lg:top-24 lg:self-start"
             >
               <SheetBand id="related-title" title="More in this topic" />
-              <p className="slug flex items-center gap-2 px-4 py-2.5 border-x border-navy-900 bg-navy-50 text-navy-600">
+              <p className="slug flex items-center gap-2 pb-1 text-navy-600">
                 <span
                   className={`size-2.5 ${threadClass(relatedTopic.slug)}`}
                   aria-hidden="true"

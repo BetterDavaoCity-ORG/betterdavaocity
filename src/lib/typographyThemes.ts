@@ -37,7 +37,7 @@ export interface TypographyTheme {
 export const defaultTheme: TypographyTheme = {
   name: 'default',
   components: {
-    h1: 'text-3xl md:text-5xl font-extrabold text-navy-900 mb-4 mt-0 leading-[1.08] tracking-[-0.025em] text-balance',
+    h1: 'text-3xl md:text-5xl font-bold text-navy-900 mb-4 mt-0 leading-[1.08] tracking-[-0.025em] text-balance',
     h2: 'text-2xl md:text-3xl font-bold text-navy-900 mb-3 mt-12 pt-4 border-t-[3px] border-navy-900 leading-snug tracking-[-0.01em]',
     h3: 'text-xl font-bold text-navy-900 mb-2 mt-8 leading-snug',
     h4: 'text-lg font-semibold text-navy-900 mb-2 mt-5',

@@ -17,7 +17,7 @@ export default function AtAGlanceSection() {
       className="site-container pt-10 md:pt-14"
     >
       <SheetBand id="glance-title" title="Davao at a glance" />
-      <dl className="grid grid-cols-2 lg:grid-cols-4 border-x border-b border-navy-900">
+      <dl className="grid grid-cols-2 lg:grid-cols-4 border-b border-navy-200">
         {figures.map((f, i) => (
           <div
             key={f.label}
