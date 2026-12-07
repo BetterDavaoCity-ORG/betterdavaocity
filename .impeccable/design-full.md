@@ -1,20 +1,25 @@
 ---
 name: BetterDavaoCity
-description: One guide for everyone who calls Davao home — BetterGov navy, gold and white, with the city's threads woven through it.
+description: An independent guide to Davao City services, posted like sheets on a ruled civic board in royal blue and navy.
 colors:
-  davao-navy: '#1e3a8a'
-  navy-ink: '#1e306e'
-  navy-strip: '#172154'
-  navy-night: '#0f172a'
-  navy-bright: '#1e40af'
-  navy-mist: '#dbeafe'
-  navy-wash: '#eff6ff'
+  royal-blue: '#1d4ed8'
+  royal-blue-deep: '#1a3fb0'
+  royal-blue-ink: '#132a6b'
+  royal-blue-bright: '#2f5fe3'
+  royal-blue-rule: '#5b82ef'
+  royal-blue-light: '#8eabf8'
+  royal-mist: '#dbe5ff'
+  royal-wash: '#eef3ff'
+  board-navy: '#0b1f4d'
+  night-navy: '#07142f'
+  navy-hover: '#142755'
+  navy-slate: '#1f3260'
+  navy-dim: '#34456e'
+  navy-muted: '#4a5a80'
+  navy-rule: '#c9d3ea'
+  navy-hairline: '#e3e9f6'
+  navy-wash: '#f3f6fc'
   golden-time: '#d4af37'
-  golden-time-light: '#debb3d'
-  gold-highlight: '#f2e099'
-  stamp-wash: '#fdf9ec'
-  stamp-rule: '#6b551a'
-  stamp-ink: '#453610'
   hotline-red: 'oklch(57.7% 0.245 27.325)'
   hotline-red-deep: 'oklch(50.5% 0.213 27.518)'
   thread-red: '#9b2d20'
@@ -24,414 +29,303 @@ colors:
   thread-teal: '#2a7f86'
   thread-indigo: '#2b3a8a'
   thread-black: '#1b1b1b'
-  ink: '#212529'
-  charcoal: '#343a40'
-  slate: '#495057'
-  muted-gray: '#6c757d'
-  field-rule: '#dee2e6'
-  hairline: '#e9ecef'
-  row-rule: '#f1f3f5'
-  surface-gray: '#f8f9fa'
+  thread-slate: '#5d6b7a'
+  thread-moss: '#2f6b45'
+  thread-rust: '#c4561c'
   white: '#ffffff'
 typography:
   display:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
-    fontSize: '3rem'
+    fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: '4rem'
     fontWeight: 800
-    lineHeight: 1.1
-    letterSpacing: '-0.025em'
-  headline:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
-    fontSize: '2.25rem'
-    fontWeight: 700
-    lineHeight: 1.25
-  section:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
-    fontSize: '1.875rem'
-    fontWeight: 700
-    lineHeight: 1.375
+    lineHeight: 1.02
+    letterSpacing: '-0.03em'
   figure:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: '1.875rem'
-    fontWeight: 800
-    lineHeight: 1.25
-    letterSpacing: '-0.025em'
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: '-0.01em'
     fontFeature: '"tnum"'
-  title:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
-    fontSize: '1rem'
-    fontWeight: 600
+  band-title:
+    fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: '1.125rem'
+    fontWeight: 700
     lineHeight: 1.375
+  title:
+    fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: '1.125rem'
+    fontWeight: 700
+    lineHeight: 1.375
+  lead:
+    fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontSize: '1.125rem'
+    fontWeight: 400
+    lineHeight: 1.625
   body:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: '1rem'
     fontWeight: 400
-    lineHeight: 1.625
-  body-small:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
-    fontSize: '0.875rem'
-    fontWeight: 400
-    lineHeight: 1.43
-  label:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    lineHeight: 1.5
+  slug:
+    fontFamily: "'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: '0.75rem'
-    fontWeight: 600
-    lineHeight: 1.33
-  mono:
-    fontFamily: 'Roboto Mono, ui-monospace, SFMono-Regular, Menlo, monospace'
-    fontSize: '0.875rem'
-    fontWeight: 400
-    lineHeight: 1.625
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: '0.04em'
+    fontFeature: '"tnum"'
 rounded:
+  none: '0px'
   sm: '4px'
-  md: '6px'
-  lg: '8px'
-  xl: '12px'
-  2xl: '16px'
-  full: '9999px'
 spacing:
+  band-y: '10px'
+  band-x: '16px'
+  row-y: '16px'
+  row-x: '20px'
+  section-gap: '56px'
+  section-gap-phone: '40px'
   gutter-phone: '20px'
   gutter-tablet: '32px'
   gutter-desktop: '48px'
-  container: '1280px'
-  tap: '44px'
-  card-phone: '16px'
-  card: '20px'
-  section-phone: '40px'
-  section: '48px'
+  container-max: '1280px'
 components:
+  sheet-band:
+    backgroundColor: '{colors.board-navy}'
+    textColor: '{colors.white}'
+    typography: '{typography.band-title}'
+    rounded: '{rounded.none}'
+    padding: '10px 16px'
   button-primary:
-    backgroundColor: '{colors.golden-time}'
-    textColor: '{colors.navy-ink}'
-    typography: '{typography.title}'
-    rounded: '{rounded.lg}'
-    padding: '0 24px'
+    backgroundColor: '{colors.royal-blue}'
+    textColor: '{colors.white}'
+    rounded: '{rounded.sm}'
+    padding: '0 20px'
     height: '48px'
   button-primary-hover:
-    backgroundColor: '{colors.golden-time-light}'
-    textColor: '{colors.navy-ink}'
+    backgroundColor: '{colors.royal-blue-deep}'
   button-secondary:
-    backgroundColor: '{colors.davao-navy}'
-    textColor: '{colors.white}'
-    typography: '{typography.title}'
-    rounded: '{rounded.lg}'
+    backgroundColor: '{colors.white}'
+    textColor: '{colors.board-navy}'
+    rounded: '{rounded.sm}'
     padding: '0 20px'
     height: '48px'
   button-secondary-hover:
-    backgroundColor: '{colors.navy-ink}'
+    backgroundColor: '{colors.royal-mist}'
+  button-search:
+    backgroundColor: '{colors.board-navy}'
     textColor: '{colors.white}'
-  button-outline:
-    backgroundColor: '{colors.white}'
-    textColor: '{colors.davao-navy}'
-    typography: '{typography.title}'
-    rounded: '{rounded.lg}'
-    padding: '0 20px'
-    height: '48px'
-  button-outline-hover:
-    backgroundColor: '{colors.navy-wash}'
+    rounded: '{rounded.sm}'
+    padding: '0 28px'
+    height: '52px'
+  button-search-hover:
+    backgroundColor: '{colors.navy-hover}'
   input-search:
     backgroundColor: '{colors.white}'
-    textColor: '{colors.ink}'
+    textColor: '{colors.board-navy}'
     typography: '{typography.body}'
-    rounded: '{rounded.lg}'
-    padding: '0 16px 0 40px'
-    height: '48px'
-  card:
-    backgroundColor: '{colors.white}'
-    rounded: '{rounded.lg}'
-    padding: '{spacing.card}'
-  icon-tile:
-    backgroundColor: '{colors.navy-mist}'
-    textColor: '{colors.davao-navy}'
-    rounded: '{rounded.md}'
-    size: '40px'
-  thread-marker:
-    rounded: '{rounded.full}'
-    width: '6px'
-    height: '28px'
-  weave-band:
-    height: '12px'
-  weave-band-thin:
-    height: '6px'
-  task-tab:
-    backgroundColor: '{colors.white}'
-    textColor: '{colors.ink}'
-    typography: '{typography.title}'
-    rounded: '{rounded.lg}'
-    padding: '0 16px'
+    rounded: '{rounded.sm}'
+    padding: '0 12px 0 40px'
     height: '52px'
-  task-tab-selected:
-    backgroundColor: '{colors.davao-navy}'
+  tab:
+    backgroundColor: '{colors.white}'
+    textColor: '{colors.board-navy}'
+    rounded: '{rounded.none}'
+    height: '48px'
+  tab-selected:
+    backgroundColor: '{colors.royal-blue}'
     textColor: '{colors.white}'
-  task-row-hover:
-    backgroundColor: '{colors.navy-wash}'
   text-size-option:
     backgroundColor: '{colors.white}'
-    textColor: '{colors.charcoal}'
-    width: '44px'
+    textColor: '{colors.board-navy}'
+    size: '44px'
     height: '40px'
-  text-size-option-selected:
-    backgroundColor: '{colors.navy-strip}'
+  text-size-option-active:
+    backgroundColor: '{colors.board-navy}'
     textColor: '{colors.white}'
-  hotline-bar:
-    backgroundColor: '{colors.hotline-red}'
-    textColor: '{colors.white}'
-    typography: '{typography.label}'
-  hotline-pill:
+  hotline-call:
     backgroundColor: '{colors.white}'
     textColor: '{colors.hotline-red-deep}'
-    rounded: '{rounded.full}'
-    padding: '4px 12px'
-  info-strip:
-    backgroundColor: '{colors.navy-strip}'
-    textColor: '{colors.white}'
-    typography: '{typography.label}'
-    height: '40px'
-  guide-step-marker:
-    backgroundColor: '{colors.davao-navy}'
-    textColor: '{colors.white}'
-    rounded: '{rounded.full}'
-    size: '30px'
-  guide-step-marker-last:
-    backgroundColor: '{colors.golden-time}'
-    textColor: '{colors.navy-night}'
-  stamp-unverified:
-    backgroundColor: '{colors.stamp-wash}'
-    textColor: '{colors.stamp-ink}'
-    typography: '{typography.label}'
     rounded: '{rounded.sm}'
-    padding: '1px 6px'
+    padding: '4px 12px'
 ---
 
 # Design System: BetterDavaoCity
 
 ## Overview
 
-**Creative North Star: "Davao, the Melting Pot"**
+**Creative North Star: "The Posted Board"**
 
-BetterDavaoCity is one guide for everyone who calls Davao home, built on the BetterGov standard. The frame is institutional and steady: a red hotline bar that never hides, a white masthead, a navy info strip, a navy hero, white content bands and a charcoal footer. Inside that frame the city's many peoples appear as threads. Seven colours sampled from the artwork "Davao's Golden Time of 2021" by Rembert Vergara Jr. are woven into one cloth: a band that closes the hero and opens the footer. Each service topic keeps one of those threads, so a resident can follow a colour from the home page to the guide.
+Every section of the site is a sheet pinned to a ruled civic board. A sheet opens with a navy band that carries the section's own heading and, when there is something to count, one measured slug on the right. Under the band the sheet is flat white (or a pale blue wash for quiet sheets) and boxed with 1px navy rules. Sheets sit in a strict grid inside one 80rem container. The lead sheet is solid royal blue and holds the page's question and its search. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.
 
-The site is task-first and dense in a calm way. The first viewport answers "What do you need to do today?" with a search panel and an "I want to…" hub, and every task is one tap from its guide. Guides read like a clear notice: a summary block (where, how long, how much, how long it lasts), one gold action to the official portal, numbered steps, sources and verification stamps. The home page shows only checked figures. Unverified home figures are hidden, not stamped.
+The board is civic, not newspaper costume. There is no serif, there are no columns of body text and there is no fake newsprint. It is also not a hero banner over a grid of tiles. The look is flat civic tech: Inter for everything people read, Roboto Mono only for things that were measured, like counts, figures, phone numbers and dates. Davao's own colour comes in as data: each service topic keeps one small swatch, taken mostly from the artwork "Davao's Golden Time of 2021".
 
-It refuses two looks: the generic BetterGov clone (navy and gold with nothing of Davao in it) and festival or tourism styling (fiesta bunting, postcard heroes, decorative ethnic patterns). The threads are the only ornament, and they always carry meaning: the city's peoples, or a topic.
+The audience is residents on cheap phones and slow data, including seniors and readers with low literacy. Density is moderate, tap targets are at least 44px, and every type size is set in rem so the A / A+ / A++ switch scales the whole page.
 
 **Key Characteristics:**
 
-- Three-band header on every page: hotline red, white masthead with the A/A+/A++ switch, navy info strip.
-- Navy carries the structure; gold marks the main action and the end of a process; red means emergency.
-- Seven artwork threads, woven into the Melting Pot band and assigned one per service topic.
-- Flat white cards with 1px hairlines and 8px corners; shadows only for hover and floating panels.
-- Inter only, sized in rem so the reader's text-size choice scales everything.
-- Built for cheap phones: 44px tap targets, one column on phones, nothing that depends on images loading.
+- A navy sheet band opens every section and holds its real heading.
+- Royal blue is the lead sheet and the only action colour.
+- Flat: no shadows, no gradients, corners of 4px or less.
+- 1px navy rules box each sheet. A 3px navy rule sits over the lead.
+- Roboto Mono slugs are for measured data only.
+- Gold appears in three places at most. Topic colours appear only as 10px squares.
+- The red hotline bar is always visible at the top.
 
 ## Colors
 
-A civic navy-and-gold palette on white, with alarm red held for emergencies and seven earthy threads from the artwork for identity and wayfinding.
+Two blues do the work. Royal blue is for acting, navy is for structure and ink. White is the ground, a gold thread is the rare highlight, and the topic swatches are data.
 
 ### Primary
 
-- **Davao Navy** (`davao-navy`, primary-600): the hero surface, secondary filled buttons ("Report a mistake"), the selected "I want to…" tab, guide step markers, and link colour on white. It is also the browser `theme-color`.
-- **Navy Ink** (`navy-ink`, primary-700): text on gold buttons and the number on the gold last guide step, the masthead wordmark, the at-a-glance figures, and link hover.
-- **Navy Strip** (`navy-strip`, primary-800): the info strip and the selected text-size option.
-- **Navy Night** (`navy-night`, primary-900): the Melting Pot band behind the artwork.
-- **Navy Bright** (`navy-bright`, primary-500): the keyboard focus ring on light surfaces, row chevrons, and guide bullet dots.
-- **Navy Mist** (`navy-mist`, primary-100): topic icon tiles and the connector line between guide steps.
-- **Navy Wash** (`navy-wash`, primary-50): hover fills on rows, tabs and tiles; the "Spotted something wrong?" band; the independent-guide note under every guide.
+- **Royal Blue** (royal-blue): fills the lead sheet, the selected verb tab, the main button ("Report a mistake"), guide step numbers and the 3px rule over the footer. It carries white text at 6.7:1.
+- **Royal Blue Deep** (royal-blue-deep): link text ("See all services", topic guide counts) and the hover state of the main button.
+- **Royal Blue Ink** (royal-blue-ink): link hover.
+- **Royal Blue Bright** (royal-blue-bright): the 2px keyboard focus ring on light surfaces, and list bullets in guides.
+- **Royal Blue Rule** and **Royal Blue Light** (royal-blue-rule, royal-blue-light): only inside the lead sheet, for the 1px rule above its slug row (at 60% opacity) and the underline on the "Try" queries.
+- **Royal Mist** and **Royal Wash** (royal-mist, royal-wash): hover fills for rows, tabs and menu items, search highlights and text selection. Royal Wash is also the quiet-sheet ground ("Spotted something wrong?").
 
 ### Secondary
 
-- **Golden Time** (`golden-time`, accent-500): the fill of the primary action (hero Search, the guide summary's portal button such as "Open the Online BPLS"), the active-nav underline, and the last numbered guide step. Text on it is Navy Ink, bold (5.86:1).
-- **Golden Time, light** (`golden-time-light`, accent-400): hover fill for gold buttons (6.62:1 with Navy Ink), and the link colour on the Navy Night Melting Pot band.
-- **Gold Highlight** (`gold-highlight`, accent-200): matched text in search results and the text selection colour.
-- **Stamp Wash / Stamp Rule / Stamp Ink** (`stamp-wash`, `stamp-rule`, `stamp-ink`): the dashed "Needs verification" stamp on guides only.
+- **Board Navy** (board-navy): sheet bands, 1px sheet rules, the 3px rule over the lead, body text (the `body` colour), the Search button and the active text-size option.
+- **Night Navy** (night-navy): the footer ground only.
+- **Navy Hover** (navy-hover): hover on the Search button.
+- **Navy Slate, Navy Dim, Navy Muted** (navy-slate, navy-dim, navy-muted): secondary text, from descriptions down to slugs. Navy Slate also draws the rules inside the footer. Navy Muted is the lightest navy used for text.
+- **Navy Rule** (navy-rule): the 1px rules inside a sheet (between figures, tab cells and topic rows), the info-strip baseline, and the slug in a band.
+- **Navy Hairline** (navy-hairline): row dividers in lists and menus.
+- **Navy Wash** (navy-wash): the open submenu in the mobile menu.
 
 ### Tertiary
 
-- **Hotline Red** (`hotline-red`, Tailwind red-600): the hotline bar background.
-- **Hotline Red, deep** (`hotline-red-deep`, red-700): text on the white 911 pill and the "Call a hotline" link in the task hub.
+- **Golden Time** (golden-time): a 3px underline under the active nav item, a 3px inset rule on Search button hover, and the disc of the last guide step. Nowhere else.
+- **Hotline Red** and **Hotline Red Deep** (hotline-red, hotline-red-deep): the emergency bar, the white call buttons inside it (deep red text) and "Call a hotline" links. They are never used for errors or emphasis.
 
-### Threads
+### Data swatches
 
-Sampled from the artwork, defined as `--color-thread-*` in `src/index.css`.
-
-- **Thread Red** (`thread-red`): health services, disaster preparedness; the Lumad chip.
-- **Thread Amber** (`thread-amber`): education; the Visayan chip. Appears twice in the weave.
-- **Thread Green** (`thread-green`): agriculture and fisheries, environment, garbage and waste.
-- **Thread Orchid** (`thread-orchid`): housing and land use.
-- **Thread Teal** (`thread-teal`): social welfare.
-- **Thread Indigo** (`thread-indigo`): business, and the fallback for any new topic.
-- **Thread Black** (`thread-black`): infrastructure and public works.
-
-The mapping lives in `src/lib/threads.ts`; add a topic there, never inline.
+- **Thread colours** (thread-red, thread-amber, thread-green, thread-orchid, thread-teal, thread-indigo, thread-black, thread-slate, thread-moss, thread-rust): one per service topic, mapped in `src/lib/threads.ts`. The first seven come from the artwork. Slate, moss and rust were added so that every topic has a colour of its own, and they were not sampled from the artwork. A new topic gets a new entry; the fallback is indigo.
 
 ### Neutral
 
-- **Ink** (`ink`, gray-900): headings, primary text, and the footer surface.
-- **Charcoal** (`charcoal`, gray-800): long-form guide text and control labels.
-- **Slate** (`slate`, gray-700): descriptions under headings and on cards.
-- **Muted Gray** (`muted-gray`, gray-600): the lightest gray allowed for text (4.7:1 on white): task categories, placeholders, counts.
-- **Field Rule** (`field-rule`, gray-300): input and control borders.
-- **Hairline** (`hairline`, gray-200): card and panel borders.
-- **Row Rule** (`row-rule`, gray-100): dividers between rows inside a card.
-- **Surface Gray** (`surface-gray`, gray-50): the guide summary's action footer and table heads.
-- **White** (`white`): the page and every card.
-
-The `success-*`, `warning-*`, `error-*` and brown `secondary-*` ramps in `@theme` are reserved for status messages; they are not part of the visual identity.
+- **White** (white): the board's ground, the text inside bands and the blue lead sheet, and the search field.
 
 ### Named Rules
 
-**The Gold Means Go Rule.** Golden Time fills the one main action on a surface (hero Search, the guide's portal button), with Navy Ink text at bold weight. Never white text on gold, never near-black text on gold, never more than one gold button in view. Everything else that acts is navy.
+**The One Action Colour Rule.** Anything that you can press and that leads somewhere is royal blue, or navy on blue ground. Gold, red and the topic swatches never mark an action, apart from hotline calls.
 
-**The Red Is for Emergencies Rule.** Hotline Red belongs to the hotline bar, the 911 pill and hotline links. Validation and errors use the `error-*` ramp.
+**The Three Golds Rule.** Gold appears in the active nav underline, the Search button's hover rule and the last guide step. A fourth use needs a design decision first.
 
-**The Thread Carries Meaning Rule.** A thread colour appears only in the woven band, on a topic marker, or on a people chip. It is never a background for text, a button fill, or decoration without a topic behind it.
+**The Swatch Is Data Rule.** A topic colour is only ever a 10px square beside the topic's name or its mono topic label. It is never a fill, a band, a border or a text colour.
+
+**The Red Means Call Rule.** Hotline red is only for the hotline bar and hotline actions.
 
 ## Typography
 
-**Display Font:** Inter (via kapwa's `--font-kapwa-sans`, loaded from Google Fonts at 400–800)
+**Display Font:** Inter (with ui-sans-serif, system-ui)
 **Body Font:** Inter
-**Label/Mono Font:** Roboto Mono for code only
+**Label/Mono Font:** Roboto Mono (with ui-monospace, Menlo), through the `slug` utility only
 
-**Character:** One sturdy, neutral sans does everything. Hierarchy comes from weight (600/700/800) and size, which suits a civic guide read on small, cheap screens.
+**Character:** Heavy, tightly tracked Inter carries the voice. Small uppercase Roboto Mono reads like figures on a data desk: it marks what was counted, never what something is called.
 
 ### Hierarchy
 
-- **Display** (800, 1.875rem → 2.25rem at md → 3rem at lg, 1.1, -0.025em): the hero question only, capped at 15ch.
-- **Headline** (700, 1.875rem → 2.25rem, 1.25): page titles on listings and guides (the guide h1 uses 800).
-- **Section** (700, 1.25rem → 1.5rem → 1.875rem, 1.375): home section headings such as "I want to…" and "Browse by topic". `Heading` takes a separate `size` so the outline level and the look can differ.
-- **Figure** (800, 1.5rem → 1.875rem, tabular numerals): at-a-glance values in Navy Ink.
-- **Title** (600, 1rem, 1.375): topic tile names, task rows, tab labels, buttons (700 on buttons).
-- **Body** (400, 1rem, 1.625): guide text and leads; prose capped at 72ch, hero lead at 46ch. Paragraphs wrap `pretty`, h1–h3 wrap `balance`.
-- **Body small** (400, 0.875rem): card descriptions, footer links, "Try:" queries.
-- **Label** (600–700, 0.75rem): the hotline bar and info strip only.
+- **Display** (800, 2.5rem on phones, 3.75rem, then 4rem from lg; line-height 1.02; -0.03em; max 11ch, widening to 14ch from lg): the lead sheet's question only.
+- **Figure** (700, 1.5rem on phones, 1.875rem from lg; line-height 1; tabular figures): "Davao at a glance" values, with the label in 1rem semibold below.
+- **Band title** (700, 1rem on phones, 1.125rem from md): the section heading inside a sheet band.
+- **Title** (700, 1.125rem): topic names in the index. Task rows use the same size at 600.
+- **Lead** (400, 1.125rem to 1.25rem, line-height 1.625, max 46 to 60ch): the opening paragraph of a sheet.
+- **Body** (400, 1rem, line-height 1.5): descriptions are 0.875rem at line-height 1.625. Guides cap lines at 72ch.
+- **Slug** (Roboto Mono 500, 0.75rem, 0.04em tracking, uppercase, tabular figures): counts ("4 GUIDES"), figures, topic names under tasks, phone numbers, datelines, exchange rate and time, the column headings in the footer, and short inline tags ("Hotlines", "Try", a search result's type). Sentence case without tracking is used for the artwork credit. Figure notes are Inter 0.875rem, not mono, so older readers can read them.
 
 ### Named Rules
 
-**The One Typeface Rule.** Inter carries everything. No serif or display face for character, even though `--font-serif` is still defined.
+**The Measured Slug Rule.** Mono is for what was measured (counts, figures, numbers and dates) and for short inline tags that sit beside what they label ("Hotlines", "Try", a topic name under a task, a search result's type). It never sits above a heading as a label or kicker. A band's title is the heading itself, set in Inter.
 
-**The Rem Rule.** Type and spacing are set in rem so the A / A+ / A++ switch (100%, 112.5%, 125% on `html`) scales the whole page. Never set text in px.
+**The Rem Rule.** Every type size is in rem, because the text-size switch changes the root size to 112.5% (A+) or 125% (A++). Pixel font sizes break the switch.
+
+**The Scale Not Colour Rule.** Hierarchy comes from size and weight. Headings and body share Board Navy, so blue stays free for actions.
 
 ## Layout
 
-- **Container:** the `site-container` utility on every band: max-width 80rem (1280px), side padding 1.25rem, 2rem from 640px, 3rem from 1024px. Full-bleed pieces inside it escape with `-mx-5 sm:-mx-8`.
-- **Section rhythm:** bands are 40px tall-padded on phones and 48px from md (`Section`). Listings and guides use 24px → 40px.
-- **Hero:** two columns at lg (1.05fr / 0.95fr): question, lead and greeting chips on the left, the white search panel on the right. Stacked on phones, search below.
-- **Task hub:** at lg a 17.5rem verb column of tabs beside the task panel; on phones the verbs become a horizontal scroll of pills above the panel.
-- **Grids:** topic tiles 1 → 2 (sm) → 4 (lg) columns with 12–16px gaps. Figures 2 → 4 columns in one bordered strip. Footer 1 → 2 → 4 columns.
-- **Header:** hotline bar restacks on phones into a full-width "Call 911" button, three city numbers and "View all hotlines". The masthead is sticky, 64px → 76px tall. Desktop nav appears at lg; below it a "Menu" button opens an accordion with the text-size switch at the bottom.
-- **Breakpoints:** 640, 768 and 1024px carry the layout changes.
+One container for the whole site: full width up to 80rem (1280px), centred, with 1.25rem side padding on phones, 2rem from 640px and 3rem from 1024px. On phones, full-bleed sheets escape it with negative margins.
+
+The home page has a two-column lead from lg (1.15fr / 1fr) under a 3px navy top rule: the royal-blue lead sheet on the left, the bordered task sheet on the right. Below, each section is one sheet stacked with 2.5rem gaps on phones and 3.5rem from md. Inside sheets the grid is ruled, not spaced. "Davao at a glance" is 2 columns on phones and 4 from lg, the topic index is 1 column and then 2 from md, and the verb tabs are a fixed 3 × 2 grid. Cells are separated by 1px Navy Rule lines. Rows use 1rem to 1.25rem of padding and are at least 64px tall when they are tappable.
+
+On phones, the hotline bar becomes a full-width white 911 button over three city numbers, the masthead keeps the wordmark and a Menu button, and the lead sheet stacks above the task sheet.
 
 ## Elevation & Depth
 
-Flat by default. Surfaces separate by hairline borders and tonal bands (white, Navy Wash, navy, charcoal), not by shadow. Shadows appear only on hover or on things that float above the page.
-
-### Shadow Vocabulary
-
-- **Masthead** (`shadow-sm`): the sticky navigation over scrolling content.
-- **Tile hover** (`shadow-md`, with the border shifting to primary-200): clickable topic and office tiles. No lift; reduced motion strips any translate.
-- **Results float** (`shadow-lg`): search results.
-- **Menu float** (`shadow-xl`): desktop nav dropdowns.
-- **Search panel** (`shadow-2xl`): the hero search panel on navy. Nothing else.
-
-The woven band has its own inner shading, which is texture, not elevation: a black 0.12 weft line on every other pixel row (`rgb(0 0 0 / 0.12)`), on the 12px band only. This value belongs to the weave and is sanctioned only there.
+The board is flat. There are no box shadows and no gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead, navy for bands and the footer), 1px and 3px navy rules, and the pale Royal Wash ground for quiet sheets. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth.
 
 ### Named Rules
 
-**The Float Earns Shadow Rule.** A surface gets a resting shadow only if it sits above other content: the masthead, a menu, the results list, or the hero search panel. Static cards use a 1px border.
+**The Pinned Flat Rule.** A sheet is pinned flat to the board. If something needs to stand out, give it a band, a rule or a solid field. Never lift it.
 
 ## Shapes
 
-Gently rounded and consistent.
-
-- **Cards, panels, buttons, inputs, desktop tabs:** 8px.
-- **Icon tiles, "Try:" chips, greeting chips:** 6px.
-- **Stamps and tags:** 4px, squarer so they read as labels.
-- **Floating menus and the artwork:** 12px. **Hero search panel:** 16px.
-- **Fully round:** the 911 pill, phone verb pills, people chips, step markers, and thread markers.
-- **Thread marker:** a 6 × 28px rounded bar inside a row, before the text; on topic tiles a 4px rounded bar along the bottom edge of the icon tile. Both are inset marks, not edges of the card.
-- **The weave:** a 12px band (6px in the footer) of stepped abaca-ikat lozenges, 20px apart, with square pixel edges.
+Corners are square or nearly square. Sheets, bands, tabs and rows have no radius. Controls (buttons, the search field, the text-size group, the Menu button, dropdowns, hotline call buttons) use 4px. Boxes are drawn with rules: 1px Board Navy around a sheet's edges, 1px Navy Rule between its cells, a 3px navy rule over the lead, and a 3px royal-blue rule over the footer. The 10px topic swatch is a hard square. The round guide step numbers and list bullets come from before this pass and have not yet been redesigned.
 
 ## Components
 
-Every component is sturdy and plain, sized for one thumb.
+### Sheet Band (signature)
+
+The navy strip that opens every sheet (`SheetBand`, `sheet-band` utility).
+
+- **Shape:** full width of the sheet, square corners, padding 0.625rem 1rem.
+- **Content:** the section's own h2 or h3 on the left in white Inter bold. Optionally, one measured slug on the right in Navy Rule (for example "10 TOPICS · 16 GUIDES" or "1620 TO TODAY"), baseline-aligned.
+- **Below:** the sheet continues with 1px Board Navy rules on its sides and bottom (no top rule, because the band is the top).
+- **Never:** a label above the band, a second slug, or a section number. The §01 / §02 numbers in the original direction were dropped on purpose, because section numbers and eyebrows are banned by the craft floor. A band carries only its heading and a measured slug.
 
 ### Buttons
 
-- **Shape:** 8px corners, 48px tall.
-- **Primary (gold):** Golden Time fill, Navy Ink text, bold, 24px side padding. Hover to Golden Time, light. Used for the hero Search and the guide summary's portal action (with an external-link arrow).
-- **Secondary (navy):** Davao Navy fill, white bold text, hover Navy Ink. Used for "Report a mistake" and other filled actions.
-- **Outline:** white with a primary-200 border and Davao Navy text, hover Navy Wash ("Help write a guide").
-- **Focus:** one 2px Navy Bright outline at 2px offset everywhere; white on the hotline bar and on navy or charcoal surfaces (`data-dark-surface`).
-
-### Chips
-
-- **"Try:" queries:** 36px tall, 6px corners, hairline border, Davao Navy semibold text, Navy Wash hover. They fill the search.
-- **Greeting chips:** on navy, a translucent primary-300 border, the greeting with its `lang` set, then the language name in primary-200.
-- **People chips:** on Navy Night, round, a 14px thread dot then the people's name.
-- **Type tags in results:** "service" in primary-100 / Navy Ink, "office" in accent-100 / accent-800.
-
-### Cards / Containers
-
-- **Corner Style:** 8px.
-- **Background:** white.
-- **Border:** 1px Hairline; rows inside divided by Row Rule.
-- **Shadow Strategy:** none at rest; tiles take `shadow-md` and a primary-200 border on hover.
-- **Internal Padding:** 16px on phones, 20px from sm.
-- **Topic tile:** icon tile with its thread bar, title, plain description, and a guide count in Davao Navy (or "Guides being written" in Muted Gray). The whole tile is the link.
-- **Listing:** one bordered panel of rows; each row has a thread marker, title, description and chevron, and Navy Wash on hover.
+- **Shape:** 4px corners, at least 48px tall, Inter bold.
+- **Primary:** Royal Blue with white text, padding 0 1.25rem. Hover turns it Royal Blue Deep.
+- **Secondary:** white with a 1px Board Navy border and navy text. Hover fills it with Royal Mist.
+- **Search:** Board Navy with white text, joined to the right edge of the field (4px only on its outer corners), 52px tall. Hover turns it Navy Hover and adds a 3px gold inset rule at the bottom.
+- **Text links as actions:** Royal Blue Deep, semibold, always underlined with a 4px offset, at least 44px tall, often ending in an arrow icon.
 
 ### Inputs / Fields
 
-- **Style:** white, 1px Field Rule border, 8px corners, 48px tall, an 18px search icon inset left, 1rem text, Muted Gray placeholder.
-- **Focus:** border goes transparent and a 2px Navy Bright ring appears.
-- **Results:** a combobox listbox: white panel, hairline border, 8px corners, `shadow-lg`; rows carry the topic thread, the matched text in Gold Highlight, and Navy Wash when active.
+- **Search:** a flat white field, 52px tall, square on its left with 4px corners, a navy-muted magnifier icon at 14px from the left, and 1rem navy text. It sits on the royal-blue lead, so its focus ring is a 2px white outline.
+- **Results dropdown:** white, 1px Board Navy border, 4px corners. Rows show a swatch, the name, the topic in a slug, and the type in a blue slug. The active row is Royal Wash.
+
+### Verb Tabs
+
+A 3 × 2 grid of tabs at the head of the task sheet, ruled in Navy Rule. Unselected tabs are white with navy semibold text and turn Royal Wash on hover. The selected tab is solid Royal Blue with white text. They follow WAI-ARIA tabs (arrow keys, Home and End).
+
+### Ruled Rows (tasks and topics)
+
+A three-column grid: a 10px swatch, the title, then an arrow or a count slug. Below the title, topic rows show a 0.875rem Navy Slate description. Task rows show the guide's one-line description (0.875rem Navy Slate, from 640px up only) and then the mono topic slug. Rows are divided by Navy Hairline or Navy Rule. Hover fills the row with Royal Wash and turns the title Royal Blue Deep and underlined. The task arrow moves 2px to the right, but not with reduced motion.
 
 ### Navigation
 
-- **Masthead:** white, sticky, logo and the site name in Navy Ink at left, links, then the text-size switch at right.
-- **Desktop links:** Slate 1rem medium, hover Davao Navy. The active link is Davao Navy with a 2px Golden Time underline. Dropdowns open on hover or focus-within in a 12px panel; rows are 44px with Navy Wash on hover.
-- **Mobile:** a bordered "Menu" button (44px) toggles an accordion with `aria-expanded`; submenus indent over Surface Gray with "All …" first.
-- **Text-size switch:** a bordered group of three 44 × 40px buttons (A, A+, A++) with `aria-pressed`; the selected one is Navy Strip with white text. Saved in `localStorage` under `bd_text_size` and applied in `index.html` before first paint.
-
-### Davao Weave (signature)
-
-An abaca ikat band after the Bagobo _inabal_ and Mandaya _dagmay_ cloths of the Davao region. Stepped lozenges in abaca cream (#e6d8b8) and Thread Red, with a cream core, sit on a Thread Black ground between 1px red edges. They repeat every 20px and are crossed by the weft shading described in Elevation. It closes the hero and, at 6px, opens the footer, where the pattern scales down and drops the weft line. It is `aria-hidden` and never carries text.
-
-### "I want to…" Hub (signature)
-
-ARIA tabs: verbs as tabs (arrow keys, Home and End), the selected verb in Davao Navy with white text, and its count in primary-200. The panel lists that verb's tasks as 64px rows, each with its topic's thread marker. A "Call a hotline" link in Hotline Red, deep sits under the verbs on desktop.
-
-### Guide Summary and Steps
-
-The summary is a bordered card of fact rows (label column 10rem from sm) with a Surface Gray footer holding the source link and the gold portal button. Ordered lists in guides become steps: 30px round Davao Navy numerals joined by a 2px Navy Mist line, the last numeral in Golden Time so the end of the process is visible. Unverified facts carry the dashed "Needs verification" stamp; guides keep it, the home page never shows it.
-
-### Hotline Bar and Info Strip
-
-The hotline bar is Hotline Red with white text; the featured 911 is a white pill in Hotline Red, deep; every number is a `tel:` link. It never hides at any breakpoint. The info strip below the masthead is Navy Strip with small white text (exchange rate, Davao temperature, Philippine time) and a 32px pause control for the rotating rate, which starts paused under reduced motion.
+- **Hotline bar:** solid Hotline Red across the top on every page. White call chips use deep red text and 4px corners. City numbers are set as slugs. Focus rings inside it are white.
+- **Masthead:** white, sticky, with a 1px Board Navy rule below. It holds the wordmark at 800 weight, Inter semibold links in Navy Slate that turn Royal Blue on hover, a gold 3px underline on the active link, and dropdowns with a 1px navy border and 4px corners. On the right sit a two-line mono dateline ("Independent guide / Not the City Government") and the text-size control.
+- **Text-size control:** three joined 44 × 40px options (A, A+, A++) in a 1px navy box with 4px corners. The active option is solid Board Navy.
+- **Info strip:** a white row of slugs under a 1px Navy Rule line: the exchange rate (rotating, with a pause button), the temperature and Philippine time.
+- **Footer:** Night Navy with a 3px Royal Blue top rule. Column headings are white slugs over a 1px Navy Slate rule. Links are Navy Rule colour, turn white on hover, and are at least 44px tall.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep the three-band header (hotline red, white masthead with the text-size switch, navy info strip) on every page.
-- **Do** wrap every band in `site-container` (80rem max, 1.25rem / 2rem / 3rem side padding).
-- **Do** give the main action a Golden Time fill with bold Navy Ink text (#1e306e), hovering to #debb3d; make every other filled action Davao Navy with white text, hovering to Navy Ink.
-- **Do** mark every service topic with its thread from `src/lib/threads.ts` on task rows, topic tiles, listings and search results.
-- **Do** keep the weave's palette to abaca cream, Thread Red and Thread Black, and its weft line at `rgb(0 0 0 / 0.12)`. They are part of the woven band.
-- **Do** put content on white cards with a 1px Hairline border and 8px corners, with shadow only on hover or for floating panels.
-- **Do** keep text at Muted Gray (#6c757d) or darker on white, and tap targets at least 44px.
-- **Do** keep sources, the summary block and verification stamps on guides.
-- **Do** size type in rem so the A / A+ / A++ switch scales it, and drop movement under `prefers-reduced-motion`.
-- **Do** meet WCAG 2.2 AA, with the WAI-ARIA tabs pattern on the "I want to…" hub.
+- **Do** open every home section with a sheet band that holds the section's real heading, and add a measured slug only when there is a count.
+- **Do** box sheets with 1px Board Navy rules and divide cells with 1px Navy Rule lines.
+- **Do** use Royal Blue for every action and Board Navy for structure and text.
+- **Do** set mono slugs only for measured data: counts, figures, offices, numbers, dates and footer column headings.
+- **Do** give each topic exactly one thread colour, shown as a 10px square, and add new topics to `src/lib/threads.ts`.
+- **Do** set every font size in rem and keep tap targets at least 44px.
+- **Do** keep the red hotline bar visible on every page and breakpoint.
+- **Do** add new colour tokens to `@theme` in `src/index.css`. There is no `tailwind.config.js`.
 
 ### Don't:
 
-- **Don't** set gold buttons with white or near-black text; Navy Ink is the only text colour on gold.
-- **Don't** use Hotline Red outside the hotline bar and hotline actions.
-- **Don't** use a thread colour without a topic or a people behind it, or as a text background.
-- **Don't** add festival or tourism styling (bunting, postcard heroes, decorative ethnic patterns), or strip Davao out into a generic BetterGov clone.
-- **Don't** put an eyebrow label (small tracked uppercase text) above a heading.
-- **Don't** put a coloured side-stripe on a card or nest cards inside cards.
-- **Don't** show sources, "Needs verification" stamps, unverified figures, an A–Z index, or a language switcher on the home page.
-- **Don't** add a second typeface or set text in px.
-- **Don't** recreate `tailwind.config.js`; tokens live in `@theme` in `src/index.css`.
+- **Don't** use box shadows, gradients or corners larger than 4px.
+- **Don't** put a mono label, kicker or eyebrow above a heading, and don't number sections (§01, §02).
+- **Don't** use gold outside its three places, and don't make a gold button.
+- **Don't** use a thread colour as a fill, band, border or text colour, and don't bring back the woven band.
+- **Don't** use hotline red for errors, alerts or emphasis.
+- **Don't** add a serif, columns of body text or newsprint texture.
+- **Don't** add to the home page an A–Z index, a language switcher, sources or "Needs verification" stamps, or a Latest updates list.
+
+## Status
+
+This system was recorded from the shell (hotline bar, masthead, info strip, footer) and the home page. Listings, guides, officials and hotlines pages use the new tokens, but their layout pass is still to come. Their current layouts, including the guides' round step numbers and the gold "Needs verification" stamp, are not yet part of this system.

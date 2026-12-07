@@ -14,12 +14,18 @@ const Home: React.FC = () => {
         description="An independent, community-run guide to Davao City government services: what you need, where to go, and how much it costs, with links to official sources."
         keywords="Davao City, government services, permits, hotlines, community guide"
       />
-      <div className="grow">
-        <Hero />
-        <TaskHub />
-        <MeltingPotSection />
+      <div className="grow bg-white">
+        {/* The lead: the question and search on the blue sheet, the task
+            sheet beside it. */}
+        <div className="site-container sm:pt-6 lg:pt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] sm:border-t-[3px] sm:border-navy-900">
+            <Hero />
+            <TaskHub />
+          </div>
+        </div>
         <AtAGlanceSection />
         <ServicesSection />
+        <MeltingPotSection />
         <TrustSection />
       </div>
     </>

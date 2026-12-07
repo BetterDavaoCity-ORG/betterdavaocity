@@ -143,14 +143,11 @@ export default function InfoStrip() {
   }, [paused]);
 
   return (
-    <div className="bg-primary-800" data-dark-surface>
-      <div className="site-container flex justify-end items-center min-h-10 py-1">
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-0.5 text-xs text-white">
+    <div className="bg-white border-b border-navy-200">
+      <div className="site-container flex justify-end items-center min-h-9 py-0.5">
+        <div className="slug flex flex-wrap items-center justify-end gap-x-5 gap-y-0.5 text-navy-600">
           <span className="flex items-center gap-1">
-            <span
-              key={activeCurrency}
-              className="font-semibold tabular-nums motion-safe:animate-fade-in"
-            >
+            <span key={activeCurrency} className="motion-safe:animate-fade-in">
               {forexDisplay}
             </span>
             <button
@@ -161,7 +158,7 @@ export default function InfoStrip() {
                   ? 'Resume rotating exchange rates'
                   : 'Pause rotating exchange rates'
               }
-              className="inline-flex items-center justify-center h-8 w-8 rounded-md text-primary-100 hover:text-white hover:bg-primary-700 transition-colors"
+              className="inline-flex items-center justify-center h-8 w-8 rounded-sm text-navy-500 hover:text-navy-900 hover:bg-primary-50 transition-colors"
             >
               {paused ? (
                 <Play className="h-3 w-3" aria-hidden="true" />
@@ -171,16 +168,13 @@ export default function InfoStrip() {
             </button>
           </span>
           <span className="flex items-center gap-1.5">
-            <Thermometer
-              className="h-3 w-3 text-primary-200"
-              aria-hidden="true"
-            />
+            <Thermometer className="h-3 w-3 text-navy-400" aria-hidden="true" />
             <span>Davao</span>
-            <span className="font-semibold tabular-nums">{temp}</span>
+            <span>{temp}</span>
           </span>
           <span className="hidden md:flex items-center gap-1.5">
-            <Clock className="h-3 w-3 text-primary-200" aria-hidden="true" />
-            <span className="font-semibold tabular-nums">{datetime}</span>
+            <Clock className="h-3 w-3 text-navy-400" aria-hidden="true" />
+            <span>{datetime}</span>
           </span>
         </div>
       </div>

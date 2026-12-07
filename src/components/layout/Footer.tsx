@@ -6,14 +6,16 @@ import { useTranslation } from 'react-i18next';
 import Wordmark from './Wordmark';
 
 const FOOTER_LINK =
-  'inline-flex items-center min-h-11 text-gray-300 hover:text-white text-sm transition-colors';
+  'inline-flex items-center min-h-11 text-navy-200 hover:text-white hover:underline underline-offset-4 text-sm transition-colors';
 
 const Footer: React.FC = () => {
   const { t } = useTranslation('common');
 
   return (
-    <footer className="bg-gray-900 text-white" data-dark-surface>
-      <div className="weave weave-thin" aria-hidden="true" />
+    <footer
+      className="bg-navy-950 text-white border-t-[3px] border-primary-600"
+      data-dark-surface
+    >
       <div className="site-container pt-12 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
@@ -24,14 +26,13 @@ const Footer: React.FC = () => {
                 width="214"
                 height="160"
                 decoding="async"
-                loading="lazy"
                 className="h-12 w-auto"
               />
               <span className="min-w-0 break-words font-bold tracking-tight text-white text-lg leading-tight">
                 <Wordmark name={import.meta.env.VITE_WEBSITE_URL} />
               </span>
             </div>
-            <p className="text-gray-300 text-sm max-w-xs">
+            <p className="text-navy-200 text-sm max-w-xs">
               An independent, community-run guide to Davao City government
               services. Not affiliated with the City Government of Davao.
             </p>
@@ -39,7 +40,9 @@ const Footer: React.FC = () => {
 
           {footerNavigation.mainSections.map(section => (
             <div key={section.title}>
-              <h2 className="text-base font-semibold mb-2">{section.title}</h2>
+              <h2 className="slug text-white pb-2 mb-1 border-b border-navy-700">
+                {section.title}
+              </h2>
               <ul>
                 {section.links.map(link => (
                   <li key={link.label}>
@@ -64,7 +67,7 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-6 flex flex-col md:flex-row justify-between gap-4 text-gray-300 text-sm">
+        <div className="border-t border-navy-700 mt-10 pt-6 flex flex-col md:flex-row justify-between gap-4 text-navy-200 text-sm">
           <div>
             <p>{t('footer.copyright')}</p>
             <p className="mt-1 text-xs">

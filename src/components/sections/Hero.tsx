@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import { ServiceSearch } from './ServiceSearch';
+import { getAllServicePages, serviceCategories } from '../../data/yamlLoader';
 
 /**
  * Greetings in the languages of the people who call Davao home.
@@ -12,47 +14,59 @@ const GREETINGS = [
   { text: 'Assalamu alaikum', lang: 'Arabic', code: 'ar' },
 ];
 
+/** The lead sheet: the page's question, its search and what the guide holds. */
 export default function Hero() {
+  const { topics, guides } = useMemo(
+    () => ({
+      topics: serviceCategories.categories.length,
+      guides: getAllServicePages().filter(p => p.hasGuide).length,
+    }),
+    []
+  );
+
   return (
-    <section id="hero" className="bg-primary-600 text-white" data-dark-surface>
-      <div className="site-container py-8 md:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-12 items-center">
-        <div>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-tight text-balance max-w-[15ch]">
-            What do you need to do today?
-          </h1>
-          <p className="mt-3 md:mt-4 text-base md:text-lg leading-relaxed text-primary-100 max-w-[46ch]">
-            Lumad, Visayan, Tagalog, Ilocano, Muslim and many more call Davao
-            home. This guide is for all of us: city services in plain language,
-            linked to the official source.
-          </p>
-          <ul
-            className="flex flex-wrap gap-2 mt-5"
-            aria-label="Greetings in Davao's languages"
-          >
-            {GREETINGS.map(g => (
-              <li
-                key={g.code}
-                className="rounded-md border border-primary-300/40 px-2.5 py-1.5 text-sm font-semibold"
-              >
-                <span lang={g.code}>{g.text}</span>
-                <span className="ml-1.5 font-normal text-primary-200 hidden sm:inline">
-                  {g.lang}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="hidden lg:block mt-5 text-sm text-primary-100">
-            Independent community guide · Not the City Government of Davao
-          </p>
-        </div>
-        <div>
+    <section
+      id="hero"
+      aria-labelledby="hero-title"
+      className="flex flex-col bg-primary-600 text-white -mx-5 sm:mx-0"
+      data-dark-surface
+    >
+      <div className="flex-1 px-5 sm:px-8 lg:px-10 pt-7 pb-8 md:pt-10 md:pb-10">
+        <h1
+          id="hero-title"
+          className="text-[2.5rem] leading-[1.02] md:text-6xl lg:text-[4rem] font-extrabold tracking-[-0.03em] text-balance max-w-[11ch] lg:max-w-[14ch]"
+        >
+          What do you need to do today?
+        </h1>
+        <p className="mt-4 md:mt-5 text-base md:text-lg leading-relaxed text-primary-50 max-w-[46ch]">
+          Lumad, Visayan, Tagalog, Ilocano, Muslim and many more call Davao
+          home. This guide is for all of us: city services in plain language,
+          linked to the official source.
+        </p>
+        <ul
+          className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-sm text-primary-100"
+          aria-label="Greetings in Davao's languages"
+        >
+          {GREETINGS.map(g => (
+            <li key={g.code}>
+              <span lang={g.code} className="font-semibold text-white">
+                {g.text}
+              </span>
+              <span className="sr-only"> ({g.lang})</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-7">
           <ServiceSearch />
-          <p className="lg:hidden mt-4 text-sm text-primary-100">
-            Independent guide · Not the City Government
-          </p>
         </div>
       </div>
-      <div className="weave" aria-hidden="true" />
+      <p className="slug flex flex-wrap gap-x-4 gap-y-1 px-5 sm:px-8 lg:px-10 py-3 border-t border-primary-400/60 text-primary-50">
+        <span>{topics} topics</span>
+        <span>{guides} guides</span>
+        <span className="xl:hidden">
+          Independent guide · Not the City Government
+        </span>
+      </p>
     </section>
   );
 }

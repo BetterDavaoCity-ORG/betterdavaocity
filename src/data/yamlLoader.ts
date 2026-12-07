@@ -164,6 +164,7 @@ export interface TaskVerb {
     href: string;
     categorySlug: string;
     categoryName: string;
+    description?: string;
   }[];
 }
 
@@ -194,6 +195,7 @@ export function getTaskVerbs(): TaskVerb[] {
             href: `/services/${task.category}/${task.slug}`,
             categorySlug: task.category,
             categoryName: page.categoryName,
+            description: page.description,
           },
         ];
       }),
