@@ -57,7 +57,14 @@ When adding a new government category, you must:
 - Create `content/government/{slug}/index.yaml`
 - Add the static import and mapping entry to `src/data/yamlLoader.ts` (`govCategoryIndexMap`)
 
-Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. The title is extracted from the first `# Heading` and the description from the first paragraph.
+#### Specialized government pages
+
+`officials` and `departments` render their own page components at `/government/{slug}` (`SPECIALIZED_CATEGORIES` in `src/pages/Government.tsx`) instead of the generic listing. Their `{slug}.md` supplies only the title and intro.
+
+- **Departments** (`DepartmentsPage.tsx`): offices come from `content/government/departments/index.yaml`, read by `getOffices()` and typed as `OfficeEntry` in `yamlLoader.ts`. Its header comment lists the field rules (`group`, `phones`, `contact`, `aliases`, `topic`, `link`, `hidden`, `descriptionVerified`, `phoneCaveat`). `group` must be an id in `OFFICE_GROUPS`; an unknown one logs a dev warning and lands under "Other offices". Every office is also searchable from the home search.
+- **Officials** (`OfficialsPage.tsx`): data in `officials.json`.
+
+Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. The title is extracted from the first `# Heading` and the description from the first prose paragraph after it, with inline Markdown stripped.
 
 #### Home page data
 
@@ -89,7 +96,7 @@ The app uses `VITE_GOVERNMENT_NAME` (referenced in `Services.tsx`) for branding.
 
 ### UI Components
 
-Reusable primitives live in `src/components/ui/`: `Section`, `Heading`, `Text`, `Card`, `ListItem`, `Breadcrumbs`, `ScrollToTop`. Use these instead of raw HTML elements for consistency.
+Reusable primitives live in `src/components/ui/`: `Section`, `Heading`, `Text`, `Card`, `ListItem`, `Breadcrumbs`, `ScrollToTop`, `PhoneLines` (tappable `tel:` lists of `PhoneLine`s; pass `label` so screen readers can tell links apart). Use these instead of raw HTML elements for consistency.
 
 ### Code Style
 

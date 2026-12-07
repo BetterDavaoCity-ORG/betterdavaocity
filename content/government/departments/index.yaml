@@ -19,9 +19,12 @@
 # - `link` sends the row somewhere other than an office page.
 # - No `description` yet: each is added with its own source when the office
 #   page is written.
+# - `phoneCaveat` is shown to residents under the phones while a number is in
+#   doubt (listed under "Needs verification" in docs/data-sources.md). Remove
+#   it once the office confirms.
 
 title: 'Departments and offices'
-description: 'Every City Government office, with its phone number.'
+description: 'Every City Government office, with the phone numbers the City publishes.'
 asOf: '2026-12-07'
 sources:
   - label: 'Directory of Davao City Government Department Heads'
@@ -153,6 +156,7 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 241 or 242'
+    phoneCaveat: "The City's Directory gives the City Planning and Development Office the same locals. Ask the operator for the Housing Office."
 
   - name: 'Davao City Treatment and Rehabilitation Center for Drug Dependents'
     slug: 'davao-city-treatment-and-rehabilitation-center'
@@ -190,6 +194,7 @@ pages:
     phones:
       - display: '(082) 225-1216'
         tel: '+63822251216'
+    phoneCaveat: "The office's own City page lists (082) 221-0031 instead."
 
   - name: 'Office for Senior Citizens Affairs'
     slug: 'office-for-senior-citizens-affairs'
@@ -416,6 +421,7 @@ pages:
     phones:
       - display: '(082) 225-0198'
         tel: '+63822250198'
+    phoneCaveat: "The office's own City page lists a different number. If this one doesn't connect, call City Hall at (082) 241-1000 and ask for PESO."
 
   # -------------------------------------------------------------- community
   - name: 'City College of Davao'
@@ -444,6 +450,7 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 390 or 391'
+    phoneCaveat: "The library's own City page lists (082) 285-5599 and 0968 440 7981 instead."
 
   - name: 'Educational Benefit System Unit'
     slug: 'educational-benefit-system-unit'
@@ -678,6 +685,7 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 241 or 242'
+    phoneCaveat: "The City's Directory gives the Davao City Housing Office the same locals. Ask the operator for the City Planning and Development Office."
 
   - name: 'City Information Technology Center'
     slug: 'city-information-technology-center'
@@ -720,9 +728,13 @@ pages:
       # From the office's City page, not the Directory.
       - display: '(082) 227-2500'
         tel: '+63822272500'
+      # Local 219 is on the office's City page. The Directory's "219/264" is
+      # from its Public Information & Production Division row, so 264 waits
+      # for the merge to be confirmed.
       - display: '(082) 241-1000'
         tel: '+63822411000'
-        note: 'local 219 or 264'
+        note: 'local 219'
+    phoneCaveat: "The City's Directory also lists local 264, for its Public Information & Production Division."
 
   - name: 'City Archives and Records Office'
     slug: 'city-archives-and-records-office'

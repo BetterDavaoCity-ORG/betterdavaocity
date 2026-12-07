@@ -8,8 +8,9 @@ import { type MarkdownContent } from '../lib/markdownLoader';
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import { Heading } from '../components/ui/Heading';
-import { Phone } from 'lucide-react';
 import SEO from '../components/SEO';
+import PhoneLines from '../components/ui/PhoneLines';
+import type { PhoneLine } from '../data/yamlLoader';
 import { Banner } from '@bettergov/kapwa/banner';
 import BarangayFinder, {
   type DistrictArea,
@@ -19,14 +20,6 @@ interface OfficialsPageProps {
   markdownContent: MarkdownContent;
   breadcrumbs: { label: string; href: string }[];
   documentSlug: string;
-}
-
-/** One office phone line: what to show, what to dial, and any local. */
-interface PhoneLine {
-  display: string;
-  /** E.164 number for the tel: link, e.g. +63822411000. */
-  tel: string;
-  note?: string;
 }
 
 interface CongressionalRep {
@@ -234,27 +227,11 @@ function PersonRow({
         <h3 className="text-lg font-bold text-gray-900 leading-snug text-balance break-words">
           {name}
         </h3>
-        {phones.length > 0 && (
-          <ul className="mt-2 space-y-1 text-sm text-gray-700">
-            {phones.map(line => (
-              <li key={line.tel} className="flex items-start gap-1.5">
-                <Phone
-                  className="h-[1em] w-[1em] mt-[0.2em] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>
-                  <a
-                    href={`tel:${line.tel}`}
-                    className="inline-block py-1 font-semibold tabular-nums text-primary-600 underline underline-offset-2 hover:text-primary-800"
-                  >
-                    {line.display}
-                  </a>
-                  {line.note && `, ${line.note}`}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+        <PhoneLines
+          phones={phones}
+          label={`${role}, ${name}`}
+          className="mt-1"
+        />
       </div>
     </div>
   );

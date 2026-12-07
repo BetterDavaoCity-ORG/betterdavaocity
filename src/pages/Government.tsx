@@ -20,18 +20,27 @@ import {
   type MarkdownContent,
 } from '../lib/markdownLoader';
 import OfficialsPage from './OfficialsPage';
+import DepartmentsPage from './DepartmentsPage';
 
-// Maps government category slugs to specialized page components, rendered
-// directly at the category route instead of the generic sub-page listing.
-const SPECIALIZED_CATEGORIES: Record<
-  string,
-  React.ComponentType<{
+interface SpecializedCategoryConfig {
+  Component: React.ComponentType<{
     markdownContent: MarkdownContent;
     breadcrumbs: { label: string; href: string }[];
     documentSlug: string;
-  }>
-> = {
-  officials: OfficialsPage,
+  }>;
+  /**
+   * The page's data is bundled and the Markdown only adds the title and
+   * intro, so a failed load renders the page without them instead of an
+   * error.
+   */
+  contentOptional?: boolean;
+}
+
+// Maps government category slugs to specialized page components, rendered
+// directly at the category route instead of the generic sub-page listing.
+const SPECIALIZED_CATEGORIES: Record<string, SpecializedCategoryConfig> = {
+  officials: { Component: OfficialsPage },
+  departments: { Component: DepartmentsPage, contentOptional: true },
 };
 
 const Government: React.FC = () => {
@@ -43,13 +52,18 @@ const Government: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const subcategories: Subcategory[] = categoryIndex.pages;
 
-  const [specializedContent, setSpecializedContent] =
-    useState<MarkdownContent | null>(null);
+  // Tagged with its category: one Government instance serves every
+  // /government/:category route, so after a switch the old category's
+  // content must not render for a frame under the new one.
+  const [specialized, setSpecialized] = useState<{
+    category: string;
+    content: MarkdownContent;
+  } | null>(null);
   // A failed load (often a dropped connection) must not leave the page on
   // "Loading..." forever; the resident gets a message and a reload button.
   // A full reload is used because some browsers cache a failed dynamic
   // import, so calling it again would keep failing without a network retry.
-  const [loadFailed, setLoadFailed] = useState(false);
+  const [failedCategory, setFailedCategory] = useState<string | null>(null);
 
   const getCategory = () => {
     return governmentCategories.categories.find(c => c.slug === category);
@@ -58,19 +72,25 @@ const Government: React.FC = () => {
   const categoryData = getCategory();
   const Icon = getIcon(categoryData?.icon);
 
-  const SpecializedCategory = category
+  const specializedConfig = category
     ? SPECIALIZED_CATEGORIES[category]
     : undefined;
+  const SpecializedCategory = specializedConfig?.Component;
+  const contentOptional = specializedConfig?.contentOptional ?? false;
 
   useEffect(() => {
     if (category && categoryData && SpecializedCategory) {
       setLoading(true);
-      setLoadFailed(false);
+      setFailedCategory(null);
       loadMarkdownContent(category, category, 'government')
-        .then(setSpecializedContent)
+        .then(content => setSpecialized({ category, content }))
         .catch(error => {
           console.error(error);
-          setLoadFailed(true);
+          if (contentOptional) {
+            setSpecialized({ category, content: { content: '' } });
+          } else {
+            setFailedCategory(category);
+          }
         })
         .finally(() => setLoading(false));
     } else if (category && categoryData) {
@@ -80,10 +100,10 @@ const Government: React.FC = () => {
         .catch(console.error)
         .finally(() => setLoading(false));
     }
-  }, [category, categoryData, SpecializedCategory]);
+  }, [category, categoryData, SpecializedCategory, contentOptional]);
 
   if (SpecializedCategory && categoryData) {
-    if (loadFailed && !loading) {
+    if (failedCategory === category && !loading) {
       return (
         <Section className="py-6 md:py-10">
           <Breadcrumbs className="mb-8" />
@@ -103,6 +123,11 @@ const Government: React.FC = () => {
         </Section>
       );
     }
+
+    const specializedContent =
+      specialized && specialized.category === category
+        ? specialized.content
+        : null;
 
     if (loading || !specializedContent) {
       return (

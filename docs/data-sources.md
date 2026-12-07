@@ -68,13 +68,18 @@ empty.
   Information Office's division page sits at the slug
   `cmo-public-information-production`, but no City page says they are one
   office. Confirm with the offices. Both entries carry a comment pointing here.
+  Until then the City Information Office shows only local 219 (from its own
+  page), with a `phoneCaveat` naming the Directory's local 264; the division
+  names stay as search `aliases`.
 - Phone numbers in `index.yaml` where the Directory and the office's own City
   page disagree; the Directory's number is shown. Public Employment Service
   Office: Directory 225-0198, office page "(028) 233-6890" (the (028) prefix
   may be a typo). City Library and Information Center: Directory 241-1000
-  Local 390/391, office page 082-285-5599 and 0968 440 7981.
+  Local 390/391, office page 082-285-5599 and 0968 440 7981. Each shows a
+  `phoneCaveat` to residents; remove it once the office confirms.
 - Davao City Housing Office and City Planning and Development Office: the
-  Directory gives both 241-1000 Local 241/242. One may be a copy error.
+  Directory gives both 241-1000 Local 241/242. One may be a copy error. Both
+  show a `phoneCaveat`.
 - City Accountant's Office: the Departments page links
   https://accounting.davaocity.gov.ph/, which did not respond on 2026-12-07,
   so `index.yaml` has no `officePage` for it. Add it back once the site loads.
@@ -86,7 +91,8 @@ empty.
   Felizarta), Vices Regulation Unit (Jacy Jay B. Francia; Hernando Q. Las) and
   City Anti-Drug Abuse Council (Jaffar U. Marohomsalic at 225-1216; Michael
   Denton P. Aportadera at 221-0031 on the office page). The City Anti-Drug
-  Abuse Council shows the Directory's 225-1216 only.
+  Abuse Council shows the Directory's 225-1216, with a `phoneCaveat` naming
+  221-0031.
 - Davao City Muslim Affairs Office: the Directory gives "Mr. Gabriel F. Nakan,
   Chairman-Council of 11 Tribal Deputy Mayors", which does not read as this
   office's head, so no head is shown.
