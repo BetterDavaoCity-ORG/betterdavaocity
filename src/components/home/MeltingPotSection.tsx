@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import SheetBand from '../ui/SheetBand';
 import {
   ARTWORK_ARTIST,
   ARTWORK_SOURCE,
@@ -8,12 +9,12 @@ import {
 } from '../../data/artwork';
 
 const PEOPLES = [
-  { name: 'Lumad', thread: 'bg-thread-red' },
-  { name: 'Visayan', thread: 'bg-thread-amber' },
-  { name: 'Tagalog', thread: 'bg-thread-indigo' },
-  { name: 'Ilocano', thread: 'bg-thread-teal' },
-  { name: 'Muslim', thread: 'bg-thread-green' },
-  { name: 'and more', thread: 'bg-thread-orchid' },
+  'Lumad',
+  'Visayan',
+  'Tagalog',
+  'Ilocano',
+  'Muslim',
+  'and more',
 ];
 
 /** The city's people, in the words of its history, beside its artwork. */
@@ -21,11 +22,19 @@ export default function MeltingPotSection() {
   const { t } = useTranslation('common');
 
   return (
-    <section className="bg-primary-900 text-white" data-dark-surface>
-      <div className="site-container py-10 md:py-14 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-6 lg:gap-10 items-center">
+    <section
+      aria-labelledby="melting-pot-title"
+      className="site-container pt-10 md:pt-14"
+    >
+      <SheetBand
+        id="melting-pot-title"
+        title="Davao, the Melting Pot of the Philippines"
+        slug={<span className="hidden sm:inline">1620 to today</span>}
+      />
+      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-10">
         {/* Hidden on phones: browsers skip lazy images that are not
             displayed, so the ~180 KB artwork never downloads there. */}
-        <figure className="hidden sm:block">
+        <figure className="hidden sm:block pt-2 pb-6 lg:pb-0">
           <img
             src={t('history.middleImageSrc')}
             alt={t('history.middleImageAlt')}
@@ -33,47 +42,40 @@ export default function MeltingPotSection() {
             height="636"
             loading="lazy"
             decoding="async"
-            className="w-full h-auto rounded-xl"
+            className="w-full h-auto"
           />
-          <figcaption className="mt-2 text-xs text-gray-300">
+          <figcaption className="mt-2.5 slug normal-case tracking-normal text-navy-500">
             <a
               href={ARTWORK_SOURCE}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-white"
+              className="underline underline-offset-2 hover:text-navy-900"
             >
               “{ARTWORK_TITLE}”
             </a>{' '}
             by {ARTWORK_ARTIST}
           </figcaption>
         </figure>
-        <div>
-          <h2 className="text-2xl md:text-3xl font-extrabold leading-tight tracking-tight text-balance">
-            Davao, the Melting Pot of the Philippines
-          </h2>
-          <p className="mt-3 text-base md:text-lg leading-relaxed text-gray-200 max-w-[46ch]">
+        <div className="pt-2 flex flex-col">
+          <p className="text-lg md:text-xl leading-relaxed text-navy-800 max-w-[46ch]">
             {t('history.extraInfoDesc')}
           </p>
           <ul
-            className="flex flex-wrap gap-2 mt-5"
+            className="grid grid-cols-2 sm:grid-cols-3 mt-6 border-t border-navy-200"
             aria-label="Peoples of Davao"
           >
             {PEOPLES.map(p => (
               <li
-                key={p.name}
-                className="flex items-center gap-2 rounded-full border border-white/20 pl-2 pr-3 py-1.5 text-sm font-semibold"
+                key={p}
+                className="py-2.5 border-b border-navy-200 text-base font-semibold text-navy-900"
               >
-                <span
-                  className={`h-3.5 w-3.5 rounded-full ${p.thread}`}
-                  aria-hidden="true"
-                />
-                {p.name}
+                {p}
               </li>
             ))}
           </ul>
           <Link
             to="/history"
-            className="inline-flex items-center min-h-11 mt-4 font-semibold text-accent-400 underline underline-offset-4 hover:text-accent-300"
+            className="inline-flex items-center self-start min-h-11 mt-4 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
           >
             Read the city's history, 1620 to today
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />

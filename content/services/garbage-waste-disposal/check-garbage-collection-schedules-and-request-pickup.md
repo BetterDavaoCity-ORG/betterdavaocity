@@ -4,7 +4,7 @@ The **City Environment and Natural Resources Office (CENRO)** provides **solid w
 
 ---
 
-## 1) Regular Collection
+## Regular Collection
 
 - Segregate your waste first. **Non-segregation is a prohibited act** under City Ordinance 0361-10, and collecting unsorted waste is also prohibited.
 - Bring residual and special waste to your barangay's **designated collection point**, and **only within the prescribed time schedule**. Throwing waste at a collection point outside the schedule is prohibited.
@@ -19,13 +19,13 @@ Collection may be disrupted at times. Check [CENRO's official Facebook page](htt
 
 ---
 
-## 2) Special Collection
+## Special Collection
 
 CENRO issues an **Order of Payment for Special Collection and Tipping Fees**. The fee amounts are not published. Ask CENRO's Environmental and Waste Management Division what special collection covers and how much it costs.
 
 ---
 
-## 3) Businesses
+## Businesses
 
 - Every establishment must secure a **Solid Waste Management Certificate** each year, as part of the business permit requirements.
 - Certificate fee: **₱500** (low-risk and high-risk business permits); **₱1,000** for PALC (Preliminary Approval of Locational Clearance) applications. High-risk and PALC applications require a site inspection first.

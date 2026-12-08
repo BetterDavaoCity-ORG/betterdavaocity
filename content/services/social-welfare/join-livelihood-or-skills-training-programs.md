@@ -4,7 +4,7 @@ The City Government of Davao offers livelihood and skills programs through the *
 
 ---
 
-## 1) CSWDO Livelihood Programs
+## CSWDO Livelihood Programs
 
 The CSWDO lists these among its services:
 
@@ -33,7 +33,7 @@ Schedules for the BBMT are not published, so ask your district office.
 
 ---
 
-## 2) Technical and Vocational Training Assistance
+## Technical and Vocational Training Assistance
 
 The EBSU's **Technical and Vocational Assistance Program** gives qualified Davao City residents up to **₱15,000** for tuition and other school requirements when they enroll in a technical-vocational school accredited by TESDA (the Technical Education and Skills Development Authority). No grantee can benefit from more than one EBSU program, and the 2024 Citizen's Charter lists April/June as the acceptance period. Courses include Carpentry NC II, Masonry NC II, Automotive Servicing NC II, Welding NC II, Bread and Pastry Production NC II, Computer Hardware Servicing NC II and others. NC II is a TESDA National Certificate (Level II).
 

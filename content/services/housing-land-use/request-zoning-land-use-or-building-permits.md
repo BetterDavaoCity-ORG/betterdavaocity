@@ -4,7 +4,7 @@ Three offices are involved: the **City Planning and Development Office (CPDO)** 
 
 ---
 
-## 1) Zoning Certification (CPDO Zoning Enforcement Division)
+## Zoning Certification (CPDO Zoning Enforcement Division)
 
 A certification based on the Integrated Zoning Ordinance (2019-2028). It can be requested by the property owner or an authorized representative.
 
@@ -22,7 +22,7 @@ A certification based on the Integrated Zoning Ordinance (2019-2028). It can be 
 
 ---
 
-## 2) Locational Clearance for a Building (CPDO)
+## Locational Clearance for a Building (CPDO)
 
 A written authority from the CPDO, required before you apply for a building permit. The documents for a building of **2 storeys or below** include:
 
@@ -57,7 +57,7 @@ The CPDO issues the Order of Payment with the final amount.
 
 ---
 
-## 3) Building Permit (Office of the City Building Official)
+## Building Permit (Office of the City Building Official)
 
 A building permit is required before any building or structure is **erected, constructed, altered, repaired, moved, converted or demolished**. The charter lists:
 

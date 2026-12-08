@@ -35,7 +35,7 @@ Content is stored as YAML and Markdown files under `content/`. Two parallel cont
 
 #### Services (`content/services/`)
 
-1. **`src/data/services.yaml`** — Top-level service categories (name, slug, icon, description). The `icon` field must be a Lucide React icon name that is registered in `src/lib/icons.ts` (icons are imported explicitly there to keep the bundle small; add new ones to that map).
+1. **`src/data/services.yaml`** — Top-level service categories (name, slug, icon, description). The `icon` field (a Lucide icon name) is not shown since the civic-blue redesign, which marks topics with their thread colour instead. If icons return, import each Lucide icon by name (never `import * as`, which bundles the whole set); the old name-to-icon map is `src/lib/icons.ts` in git history.
 2. **`content/services/{category-slug}/index.yaml`** — Lists pages under each category (`pages:` array with `name`, `slug`, `description`).
 3. **`content/services/{category-slug}/{page-slug}.md`** — Actual markdown content for each service page.
 
@@ -57,7 +57,9 @@ When adding a new government category, you must:
 - Create `content/government/{slug}/index.yaml`
 - Add the static import and mapping entry to `src/data/yamlLoader.ts` (`govCategoryIndexMap`)
 
-Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. The title is extracted from the first `# Heading` and the description from the first paragraph.
+YAML files are parsed at build time (`yamlAsData` in `vite.config.ts`): import them without `?raw` and use the data directly; `js-yaml` never ships to the browser.
+
+Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. `rehype-raw` (a large HTML parser) is fetched only for Markdown that contains HTML tags. The title is extracted from the first `# Heading` and the description from the first paragraph.
 
 #### Home page data
 
@@ -76,12 +78,10 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 
 ### Internationalization
 
-- i18next with `HttpBackend` loads translation files from `public/locales/{lang}/common.json`
-- Language detection order: `localStorage` → `navigator` → `htmlTag`
-- Fallback language: `en`
+- i18next with the English strings bundled from `src/locales/en/common.json` (no network fetch, no language detector)
+- Language is fixed to `en`
 - Supported languages are defined in `src/types/index.ts` (`LanguageType`)
-- Currently only `public/locales/en/common.json` exists
-- **English-only for now (decided 2026-11-28):** the site redesign hard-codes English UI copy in components and removed the language switcher. Older strings still go through `t()`. If Bisaya or Filipino is planned, move component copy into `common.json` keys first.
+- **English-only for now (decided 2026-11-28):** the site redesign hard-codes English UI copy in components and removed the language switcher. Older strings still go through `t()`. If Bisaya or Filipino is planned, move component copy into `common.json` keys first, then import the new language's file and add a detector back in `src/i18n.ts`.
 
 ### Environment Variables
 

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAllServicePages, loadCategoryIndex } from '../data/yamlLoader';
+import { searchResultsPath } from '../lib/search';
 
 export interface SearchItem {
   id: string;
@@ -96,9 +97,10 @@ export function useServiceSearch() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (query.trim()) {
+    const path = searchResultsPath(query);
+    if (path) {
       setShowDropdown(false);
-      navigate(`/services?q=${encodeURIComponent(query.trim())}`);
+      navigate(path);
     }
   };
 

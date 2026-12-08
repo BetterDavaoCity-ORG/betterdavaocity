@@ -1,5 +1,3 @@
-import yaml from 'js-yaml';
-
 // Type definitions for the services data
 export interface Subcategory {
   name: string;
@@ -27,12 +25,12 @@ export interface CategoryIndexData {
   pages: Subcategory[];
 }
 
-// Import the YAML file as raw text
-import servicesYamlContent from './services.yaml?raw';
-import governmentActivitiesYamlContent from './government.yaml?raw';
-import tasksYamlContent from './tasks.yaml?raw';
-import glanceYamlContent from './glance.yaml?raw';
-import updatesYamlContent from './updates.yaml?raw';
+// YAML files arrive already parsed (yamlAsData in vite.config.ts)
+import servicesYamlContent from './services.yaml';
+import governmentActivitiesYamlContent from './government.yaml';
+import tasksYamlContent from './tasks.yaml';
+import glanceYamlContent from './glance.yaml';
+import updatesYamlContent from './updates.yaml';
 
 export interface GlanceFigure {
   value: string;
@@ -47,7 +45,7 @@ export interface GlanceData {
   figures: GlanceFigure[];
 }
 
-export const glance = yaml.load(glanceYamlContent) as GlanceData;
+export const glance = glanceYamlContent as GlanceData;
 
 export interface SiteUpdate {
   date: string;
@@ -59,27 +57,27 @@ export interface SiteUpdate {
 
 /** Newest first, as many as asked for. */
 export function getLatestUpdates(limit = 5): SiteUpdate[] {
-  const data = yaml.load(updatesYamlContent) as { updates: SiteUpdate[] };
+  const data = updatesYamlContent as { updates: SiteUpdate[] };
   return [...(data.updates ?? [])]
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
     .slice(0, limit);
 }
 
 // Import all category index files statically
-import healthServicesIndex from '../../content/services/health-services/index.yaml?raw';
-import educationIndex from '../../content/services/education/index.yaml?raw';
-import businessIndex from '../../content/services/business/index.yaml?raw';
-import socialWelfareIndex from '../../content/services/social-welfare/index.yaml?raw';
-import agricultureFisheriesIndex from '../../content/services/agriculture-fisheries/index.yaml?raw';
-import infrastructurePublicWorksIndex from '../../content/services/infrastructure-public-works/index.yaml?raw';
-import garbageWasteDisposalIndex from '../../content/services/garbage-waste-disposal/index.yaml?raw';
-import environmentIndex from '../../content/services/environment/index.yaml?raw';
-import disasterPreparednessIndex from '../../content/services/disaster-preparedness/index.yaml?raw';
-import housingLandUseIndex from '../../content/services/housing-land-use/index.yaml?raw';
-import governmentDepartmentsIndex from '../../content/government/departments/index.yaml?raw';
+import healthServicesIndex from '../../content/services/health-services/index.yaml';
+import educationIndex from '../../content/services/education/index.yaml';
+import businessIndex from '../../content/services/business/index.yaml';
+import socialWelfareIndex from '../../content/services/social-welfare/index.yaml';
+import agricultureFisheriesIndex from '../../content/services/agriculture-fisheries/index.yaml';
+import infrastructurePublicWorksIndex from '../../content/services/infrastructure-public-works/index.yaml';
+import garbageWasteDisposalIndex from '../../content/services/garbage-waste-disposal/index.yaml';
+import environmentIndex from '../../content/services/environment/index.yaml';
+import disasterPreparednessIndex from '../../content/services/disaster-preparedness/index.yaml';
+import housingLandUseIndex from '../../content/services/housing-land-use/index.yaml';
+import governmentDepartmentsIndex from '../../content/government/departments/index.yaml';
 
-// Create a mapping of category slugs to their YAML content
-const categoryIndexMap: { [key: string]: string } = {
+// Category slugs to their parsed index files
+const categoryIndexMap: Record<string, unknown> = {
   'health-services': healthServicesIndex,
   education: educationIndex,
   business: businessIndex,
@@ -94,13 +92,11 @@ const categoryIndexMap: { [key: string]: string } = {
 };
 
 // Parse the YAML content
-export const serviceCategories: CategoryData = yaml.load(
-  servicesYamlContent
-) as CategoryData;
+export const serviceCategories: CategoryData =
+  servicesYamlContent as CategoryData;
 
-export const governmentCategories: CategoryData = yaml.load(
-  governmentActivitiesYamlContent
-) as CategoryData;
+export const governmentCategories: CategoryData =
+  governmentActivitiesYamlContent as CategoryData;
 
 // Which service guides exist as Markdown. Globbing without loading keeps the
 // files out of the bundle; we only need the paths.
@@ -141,10 +137,11 @@ export interface ServicePage extends Subcategory {
 export function getAllServicePages(): ServicePage[] {
   const pages: ServicePage[] = [];
   for (const category of serviceCategories.categories) {
-    const raw = categoryIndexMap[category.slug];
-    if (!raw) continue;
-    const index = yaml.load(raw) as CategoryIndexData | undefined;
-    for (const page of index?.pages ?? []) {
+    const index = categoryIndexMap[category.slug] as
+      | CategoryIndexData
+      | undefined;
+    if (!index) continue;
+    for (const page of index.pages ?? []) {
       pages.push({
         ...page,
         categorySlug: category.slug,
@@ -164,6 +161,7 @@ export interface TaskVerb {
     href: string;
     categorySlug: string;
     categoryName: string;
+    description?: string;
   }[];
 }
 
@@ -177,7 +175,7 @@ interface TasksYaml {
 
 /** Home hub verbs, keeping only tasks whose guide has been written. */
 export function getTaskVerbs(): TaskVerb[] {
-  const data = yaml.load(tasksYamlContent) as TasksYaml;
+  const data = tasksYamlContent as TasksYaml;
   const pages = getAllServicePages();
   return data.verbs
     .map(verb => ({
@@ -194,6 +192,7 @@ export function getTaskVerbs(): TaskVerb[] {
             href: `/services/${task.category}/${task.slug}`,
             categorySlug: task.category,
             categoryName: page.categoryName,
+            description: page.description,
           },
         ];
       }),
@@ -217,9 +216,7 @@ export async function loadCategoryIndex(
     return { layout: 'list', pages: [] };
   }
   try {
-    const indexData: CategoryIndexData = yaml.load(
-      yamlContent
-    ) as CategoryIndexData;
+    const indexData: CategoryIndexData = yamlContent as CategoryIndexData;
     return {
       title: indexData.title,
       description: indexData.description,

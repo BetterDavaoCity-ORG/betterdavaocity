@@ -4,7 +4,7 @@ When floods, fires or other disasters hit, **barangays respond first**. The **Ci
 
 ---
 
-## 1) What Happens After a Disaster
+## What Happens After a Disaster
 
 1. **The barangay responds** and helps families move to evacuation centers.
 2. **CSWDO social workers master-list and profile** the evacuees and affected families at the evacuation sites, and validate the damage to their homes.
@@ -13,13 +13,13 @@ When floods, fires or other disasters hit, **barangays respond first**. The **Ci
 
 ---
 
-## 2) Food and Non-Food Relief
+## Food and Non-Food Relief
 
 The 2022 Citizen's Charter lists **Emergency Relief Assistance (food and non-food items)** for disaster victims at the evacuation center. It has **no requirements**.
 
 ---
 
-## 3) Emergency Shelter Assistance (damaged houses)
+## Emergency Shelter Assistance (damaged houses)
 
 The 2022 Citizen's Charter lists **Emergency Shelter Assistance**: financial assistance for "victims of natural and human-induced disasters whose houses are totally, and or partially damaged". The city has repeated this in its disaster updates: "Only those with partially and totally damaged structures or houses are eligible for financial assistance" (CSWDO, after the January floods and landslides). Damaged appliances or furniture do not count.
 
@@ -29,7 +29,7 @@ The 2022 Citizen's Charter lists **Emergency Shelter Assistance**: financial ass
 
 ---
 
-## 4) What to Do
+## What to Do
 
 - Stay in contact with your **Barangay Hall** and follow evacuation instructions.
 - Make sure the barangay or social worker records your family during the master-listing.

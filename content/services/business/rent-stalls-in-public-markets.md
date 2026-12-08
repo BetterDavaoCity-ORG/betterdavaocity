@@ -4,7 +4,7 @@ The city-owned public markets are operated by the **City Economic Enterprise** u
 
 ---
 
-## 1) How to Get a Stall
+## How to Get a Stall
 
 Vacant stalls are leased through a **raffle**, per the 2024 Citizen's Charter (City Economic Enterprise, "Leasing of Market Stalls to the Public through Raffling"). It is open to **residents of Davao City**.
 
@@ -29,7 +29,7 @@ The charter puts the total processing time at about 3 hours 55 minutes, not coun
 
 ---
 
-## 2) Market Classes
+## Market Classes
 
 Fees depend on the class of the market, which is based on the average monthly income of the market during the preceding six months:
 
@@ -46,7 +46,7 @@ Ask the Market Master which class your market is.
 
 > **These are base rates.** The figures below are the base rates in the 2017 Revenue Code (Sec. 348). The ordinance adds an automatic 15% increase effective 2018 and every four years after that, so the current amounts are higher. Get the exact figure from your Market Master or the City Economic Enterprise.
 
-## 3) Occupancy Fee for Awardees (one-time, per stall or booth)
+## Occupancy Fee for Awardees (one-time, per stall or booth)
 
 | Section                                                                                                | Class A | Class B | Class C | Class D |
 | ------------------------------------------------------------------------------------------------------ | ------- | ------- | ------- | ------- |
@@ -56,7 +56,7 @@ Ask the Market Master which class your market is.
 
 ---
 
-## 4) Stall Rental (per square meter, per day; billed monthly)
+## Stall Rental (per square meter, per day; billed monthly)
 
 | Section                                                                                                                          | Class A | Class B | Class C | Class D |
 | -------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ------- | ------- |
@@ -73,7 +73,7 @@ Better-located stalls pay an **added percentage**: front corner stalls 20%, fron
 
 ---
 
-## 5) How and When to Pay
+## How and When to Pay
 
 1. Get the **Tax Order of Payment** from the Economic Enterprise Unit of the Market Master.
 2. Get a priority number from the Officer of the Day at the City Treasurer's Office collection unit, then pay at window 2 of the CTO District Office or the market's collection unit. The 2024 Citizen's Charter puts processing at about 13 minutes.

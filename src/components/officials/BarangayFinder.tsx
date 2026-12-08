@@ -93,12 +93,15 @@ export default function BarangayFinder({
 
   return (
     <div className="mt-6">
-      <label htmlFor={inputId} className="block font-bold text-gray-900 mb-2">
+      <label
+        htmlFor={inputId}
+        className="block text-lg font-bold text-navy-900 mb-2"
+      >
         Not sure? Type your barangay
       </label>
       <div className="relative max-w-md">
         <Search
-          className="pointer-events-none absolute left-3.5 top-1/2 h-[1.125rem] w-[1.125rem] -translate-y-1/2 text-gray-600"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-[1.125rem] w-[1.125rem] -translate-y-1/2 text-navy-500"
           aria-hidden="true"
         />
         <input
@@ -110,7 +113,7 @@ export default function BarangayFinder({
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="e.g. Mintal or 23-C"
-          className="h-12 w-full rounded-lg border border-gray-300 bg-white pl-10 pr-4 text-base text-gray-900 placeholder:text-gray-600 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary-500"
+          className="h-12 w-full rounded-sm border border-navy-900 bg-white pl-10 pr-4 text-base text-navy-900 placeholder:text-navy-500 focus:outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
         />
       </div>
 
@@ -118,14 +121,14 @@ export default function BarangayFinder({
         id={statusId}
         role="status"
         className={
-          status ? 'mt-2 max-w-md text-sm text-gray-700 break-words' : 'sr-only'
+          status ? 'mt-2 max-w-md text-sm text-navy-700 break-words' : 'sr-only'
         }
       >
         {status}
       </p>
 
       {shown.length > 0 && (
-        <ul className="mt-2 max-w-md divide-y divide-gray-200 overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <ul className="mt-2 max-w-md divide-y divide-navy-200 border border-navy-900 bg-white">
           {shown.map(m => (
             <li key={`${m.area}-${m.barangay}`}>
               <a
@@ -133,10 +136,10 @@ export default function BarangayFinder({
                 className="flex min-h-12 items-center justify-between gap-3 px-4 py-2.5 hover:bg-primary-50"
               >
                 <span className="min-w-0">
-                  <span className="block font-semibold text-gray-900">
+                  <span className="block font-semibold text-navy-900">
                     {displayName(m.barangay)}
                   </span>
-                  <span className="block text-sm text-gray-700">
+                  <span className="block text-sm text-navy-700">
                     {m.area} area
                   </span>
                 </span>
