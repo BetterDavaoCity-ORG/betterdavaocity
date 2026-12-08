@@ -5,6 +5,7 @@
 import { type TypographyTheme } from './typographyThemes';
 import { type ReactNode, type HTMLAttributes } from 'react';
 import { TableWithToggle } from './TableWithToggle';
+import { stripCitySuffix } from './utils';
 
 // Extended theme type to include dynamic component keys
 type ExtendedTheme = TypographyTheme & {
@@ -24,7 +25,7 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       ...props
     }: { children?: ReactNode } & HTMLAttributes<HTMLHeadingElement>) => (
       <h1 className={theme.components.h1} {...props}>
-        {children}
+        {typeof children === 'string' ? stripCitySuffix(children) : children}
       </h1>
     ),
     h2: ({

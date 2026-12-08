@@ -8,7 +8,8 @@ import { cn } from '../../lib/utils';
  * - `blue` (default): a full-bleed royal-blue band, for pages people browse
  *   (listings, topics, Officials).
  * - `plain`: white under a 3px navy rule, for pages where another colour
- *   field must stay the focus (Hotlines, whose red 911 block comes next).
+ *   field must stay the focus (Hotlines, whose red 911 block comes next), and
+ *   for History.
  */
 export default function PageHeader({
   title,
@@ -29,14 +30,16 @@ export default function PageHeader({
   return (
     <header className={cn('mb-8 md:mb-10', className)}>
       <Breadcrumbs className="mb-4" items={breadcrumbs} />
-      {/* The blue band is painted out to both screen edges by its
-          box-shadow, so it goes full-bleed without widening the page (no
-          sideways scroll), and the text stays aligned with the container. */}
+      {/* The blue band is painted out to both screen edges by a border
+          image with a 100vmax outset. Outset paint never widens the page (no
+          sideways scroll), and unlike a clipped box-shadow it leaves no
+          anti-aliased hairline under the band. In forced colours the image is
+          dropped so the system colours apply. */}
       <div
         data-dark-surface={blue || undefined}
         className={
           blue
-            ? 'bg-primary-600 text-white py-8 md:py-12 shadow-[0_0_0_100vmax_var(--color-primary-600)] [clip-path:inset(0_-100vmax)]'
+            ? 'bg-primary-600 text-white py-8 md:py-12 [border-image:conic-gradient(var(--color-primary-600)_0_0)_fill_0//0_100vmax] forced-colors:[border-image-source:none]'
             : 'border-t-[3px] border-navy-900 pt-5 md:pt-6'
         }
       >

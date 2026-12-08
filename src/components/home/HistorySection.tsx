@@ -38,6 +38,7 @@ export default function HistorySection() {
           { label: 'History of Davao City' },
         ]}
         title={t('history.title')}
+        tone="plain"
         lead="How Davao grew from a river settlement into the Melting Pot of the Philippines."
       />
 

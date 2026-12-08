@@ -13,6 +13,7 @@ import {
   type MarkdownContent,
 } from '../lib/markdownLoader';
 import { createMarkdownComponents } from '../lib/markdownComponents';
+import { stripCitySuffix } from '../lib/utils';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import {
   serviceCategories,
@@ -118,7 +119,9 @@ export default function Document({
             href: `${sectionHref}/${category}`,
           },
           {
-            label: content.title ?? documentSlug,
+            label: content.title
+              ? stripCitySuffix(content.title)
+              : documentSlug,
             href: `${sectionHref}/${category}/${documentSlug}`,
           },
         ]);
@@ -248,7 +251,7 @@ export default function Document({
         keywords={`${documentSlug}, government services, public services, local government`}
       />
       <div className="site-container py-6 md:py-10">
-        <Breadcrumbs className="mb-4" items={breadcrumbs} />
+        <Breadcrumbs className="mb-4" items={breadcrumbs} collapseOnPhone />
         {/* --guide-w is the article's measure: it caps the grid column on lg
             and the article itself on smaller screens. */}
         <div className="[--guide-w:52rem] grid grid-cols-1 lg:grid-cols-[minmax(0,var(--guide-w))_18rem] gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6">

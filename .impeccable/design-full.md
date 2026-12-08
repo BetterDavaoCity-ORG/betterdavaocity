@@ -333,7 +333,7 @@ On phones, the hotline bar becomes a full-width red 911 button over three city n
 
 ## Elevation & Depth
 
-The board is flat. There are no box shadows and no gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead and page heads, hotline red for the 911 block, night navy for the hotline bar and the footer), 1px and 3px navy rules, and pale full-bleed tints for whole sections. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth. The page head's wide blue box-shadow, clipped to its own height, only paints the band out to the screen edges without widening the page; it is a fill, not depth. The eagle silhouette on the home band is a flat white mark, not depth either.
+The board is flat. There are no drop shadows and no colour gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead and page heads, hotline red for the 911 block, night navy for the hotline bar and the footer), 1px and 3px navy rules, and pale full-bleed tints for whole sections. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth. The page head's blue band is painted out to the screen edges by a border image whose `conic-gradient` has a single solid stop, so it never widens the page; it is a flat fill, not a gradient and not depth. The eagle silhouette on the home band is a flat white mark, not depth either.
 
 ### Named Rules
 
@@ -399,14 +399,14 @@ A three-column grid under the tabs: a 10px swatch, the task title (Figtree semib
 
 ### Page Header
 
-The head of every inner page (`PageHeader`): listings, topics, government sections, nested indexes, Hotlines and Officials. It has two tones: blue (the default) for pages people browse, and plain for Hotlines.
+The head of every inner page (`PageHeader`): listings, topics, government sections, nested indexes, History, Hotlines and Officials. It has two tones: blue (the default) for pages people browse, and plain for Hotlines and History.
 
-- **Order (blue tone):** breadcrumbs on white, then a full-bleed Royal Blue band holding the page's h1, with 2rem of padding above and below (3rem from md). The band's text lines up with the container. It has no navy rule above it.
+- **Order (blue tone):** breadcrumbs on white, then a full-bleed Royal Blue band holding the page's h1, with 2rem of padding above and below (3rem from md). The band's text lines up with the container. It has no navy rule above it. The band is painted to the screen edges with a border image (`conic-gradient` fill, 0 100vmax outset), which adds no sideways scroll and, unlike a clipped box-shadow, leaves no hairline under the band.
 - **Title:** the Headline style in white, balanced, max 22ch.
 - **Lead (optional):** 1rem (1.125rem from md) at line-height 1.625 in Royal Wash (primary-50), max 62ch.
 - **Meta (optional):** one line of measured mono slugs in primary-100 (counts, dates), wrapping with 1rem gaps. Never a label above the title.
-- **Plain tone (Hotlines):** no band. A 3px Board Navy rule, then the h1 in Board Navy, the lead in Navy Slate and the meta in Navy Muted, with 1.25rem (1.5rem from md) above the title. Hotlines uses it so the red 911 block below stays the page's only colour field.
-- **Guide pages** keep their own white head under a 3px Board Navy rule (see Guide Layout). The rule: blue heads for pages people browse (Home, listings, topics, Officials), white for pages people read or act on (guides, Hotlines).
+- **Plain tone (Hotlines, History):** no band. A 3px Board Navy rule, then the h1 in Board Navy, the lead in Navy Slate and the meta in Navy Muted, with 1.25rem (1.5rem from md) above the title. Hotlines uses it so the red 911 block below stays the page's only colour field.
+- **Guide pages** keep their own white head under a 3px Board Navy rule (see Guide Layout). The rule: blue heads for pages people browse (Home, listings, topics, Officials), white for pages people read or act on (guides, Hotlines, History).
 
 ### Ruled List
 
@@ -437,6 +437,8 @@ The guide's summary section (`GuideSummary`), placed after the guide's intro and
 The guide page (`Document`).
 
 - **Head:** breadcrumbs, then a 3px Board Navy rule over the whole content grid. The guide's own h1 (Headline style) opens the article.
+- **Title:** a guide's Markdown title ends in " — Davao City" for search results. The `<title>` and meta keep it; the visible h1 and the breadcrumb drop it (`stripCitySuffix` in `src/lib/utils.ts`), since the whole site is about Davao City.
+- **Breadcrumbs:** below sm, the trail collapses to one link back to the topic ("← Business and Livelihood"), so a phone does not show the long title twice. The full trail stays for screen readers (`collapseOnPhone` on `Breadcrumbs`).
 - **Grid:** one column on phones. From lg, the article (up to 52rem) and an 18rem side column, with a 3rem gap. The two columns sit together at the left; any space left in the 88rem container falls to the right of the side column, never between the two.
 - **Side column:** "More in this topic", sticky from lg. A Section Head, then the topic's 10px swatch and its name as a Navy Dim slug, then a single-topic Ruled List of the other guides (unwritten ones unlinked with "Being written").
 - **Independence notice:** at the end of the article, a Section Head titled "This is an independent guide" over a Royal Wash panel with 4px corners and 1rem by 1.25rem padding, holding one paragraph and a "Report a mistake" text link.
