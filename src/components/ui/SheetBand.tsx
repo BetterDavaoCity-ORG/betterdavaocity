@@ -10,12 +10,15 @@ export default function SheetBand({
   level = 2,
   id,
   slug,
+  dense = false,
   className,
 }: {
   title: React.ReactNode;
   level?: 2 | 3;
   id?: string;
   slug?: React.ReactNode;
+  /** A smaller heading, for a side column. */
+  dense?: boolean;
   className?: string;
 }) {
   const H = level === 2 ? 'h2' : 'h3';
@@ -23,7 +26,10 @@ export default function SheetBand({
     <div className={cn('sheet-band', className)}>
       <H
         id={id}
-        className="min-w-0 break-words text-xl md:text-2xl font-bold leading-tight tracking-[-0.015em] text-navy-900"
+        className={cn(
+          'min-w-0 break-words font-bold leading-tight tracking-[-0.015em] text-navy-900',
+          dense ? 'text-lg' : 'text-xl md:text-2xl'
+        )}
       >
         {title}
       </H>

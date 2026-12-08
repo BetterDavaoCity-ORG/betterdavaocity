@@ -2,10 +2,9 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { Link } from 'react-router-dom';
-import { Banner } from '@bettergov/kapwa/banner';
-import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
-import { Heading } from '../components/ui/Heading';
+import SheetBand from '../components/ui/SheetBand';
+import RuledList from '../components/ui/RuledList';
 import SEO from '../components/SEO';
 import GuideSummary from '../components/GuideSummary';
 import ServiceList from '../components/ServiceList';
@@ -15,8 +14,11 @@ import { getTypographyTheme } from '../lib/typographyThemes';
 import { type MarkdownContent } from '../lib/markdownLoader';
 import type { GuideSummaryData } from '../lib/guideSummary';
 import {
+  OFFICE_GROUPS,
   getAllServicePages,
   getOffice,
+  getOffices,
+  officeHref,
   type OfficeEntry,
   type ServicePage,
 } from '../data/yamlLoader';
@@ -35,7 +37,7 @@ interface OfficePageData {
 }
 
 const linkClass =
-  'font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-800';
+  'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900';
 
 /**
  * The summary card: phone and head from the directory (index.yaml) first,
@@ -98,22 +100,35 @@ export default function OfficePage({
 
   if (!office) {
     return (
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs className="mb-6" items={breadcrumbs} />
-        <Banner
-          type="error"
-          title="Office not found"
-          description="This office is not in the directory."
-          icon
-        />
-        <p className="mt-4 text-base text-gray-800">
-          <Link to="/government/departments" className={linkClass}>
-            See all departments and offices
-          </Link>
-        </p>
-      </Section>
+      <div className="site-container py-6 md:py-10">
+        <Breadcrumbs className="mb-4" items={breadcrumbs} />
+        <section aria-labelledby="office-not-found" className="max-w-[52rem]">
+          <SheetBand
+            id="office-not-found"
+            title="We couldn't find this office"
+          />
+          <div className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
+            <p>
+              This office is not in our directory. The link may be old, or the
+              office may go by another name.
+            </p>
+            <p className="mt-3">
+              <Link to="/government/departments" className={linkClass}>
+                See all departments and offices
+              </Link>
+            </p>
+          </div>
+        </section>
+      </div>
     );
   }
+
+  // The office's directory group and the other offices in it, for the side
+  // column.
+  const group = OFFICE_GROUPS.find(g => g.id === office.group);
+  const groupOffices = getOffices().pages.filter(
+    other => other.group === office.group && other.slug !== office.slug
+  );
 
   const data = (markdownContent.data ?? {}) as OfficePageData;
   const summary = buildSummary(office, data);
@@ -174,50 +189,86 @@ export default function OfficePage({
           .filter(Boolean)
           .join(', ')}
       />
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs className="mb-6" items={crumbs} />
-        <article>
-          <Heading level={1} size={2}>
-            {office.name}
-            {office.acronym && (
-              <span className="font-normal text-gray-700">
-                {' '}
-                ({office.acronym})
-              </span>
-            )}
-          </Heading>
-          {intro.trim() && md(intro)}
-
-          {summary.facts.length > 0 && (
-            <GuideSummary
-              summary={summary}
-              label="Office details"
-              phoneLabel={office.name}
-            />
-          )}
-
-          {services.length > 0 && (
-            <section
-              aria-labelledby="office-services-heading"
-              className="not-prose my-8 max-w-[72ch]"
-            >
-              <Heading level={2} size={4} className="mb-3">
-                <span id="office-services-heading">
-                  Step-by-step guides for this office
+      <div className="site-container py-6 md:py-10">
+        <Breadcrumbs className="mb-4" items={crumbs} collapseOnPhone />
+        {/* The guide layout: a 3px navy rule over the article and, from lg,
+            a side column (25%, at least 18rem) with the other offices in the
+            group. With no known group there is no side column, and the
+            article takes the full width. */}
+        <div
+          className={`grid grid-cols-1 gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6 ${
+            group ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,25%)]' : ''
+          }`}
+        >
+          <article className="min-w-0 max-w-[52rem] lg:max-w-none">
+            <h1 className="mb-4 text-3xl md:text-5xl font-bold leading-[1.08] tracking-[-0.025em] text-balance text-navy-900">
+              {office.name}
+              {office.acronym && (
+                <span className="font-normal text-navy-600">
+                  {' '}
+                  ({office.acronym})
                 </span>
-              </Heading>
-              <ServiceList pages={services} />
-            </section>
+              )}
+            </h1>
+            {intro.trim() && md(intro)}
+
+            {summary.facts.length > 0 && (
+              <GuideSummary
+                summary={summary}
+                label="Office details"
+                phoneLabel={office.name}
+              />
+            )}
+
+            {services.length > 0 && (
+              <section
+                aria-labelledby="office-services-heading"
+                className="my-8"
+              >
+                <SheetBand
+                  id="office-services-heading"
+                  title="Step-by-step guides for this office"
+                  slug={`${services.length} ${services.length === 1 ? 'guide' : 'guides'}`}
+                />
+                <ServiceList pages={services} />
+              </section>
+            )}
+
+            {body.trim() && md(body)}
+
+            <IndependentGuideNote
+              pageTitle={office.name}
+              confirmWhat="office hours and contact details"
+            />
+          </article>
+
+          {group && (
+            <aside
+              aria-labelledby="group-offices-title"
+              className="lg:sticky lg:top-24 lg:self-start"
+            >
+              <SheetBand id="group-offices-title" title="More offices" dense />
+              <p className="slug pb-1 text-navy-600">{group.heading}</p>
+              {groupOffices.length > 0 && (
+                <RuledList
+                  dense
+                  items={groupOffices.map(other => ({
+                    key: other.slug,
+                    title: other.name,
+                    href: officeHref(other),
+                    status: 'Being written',
+                  }))}
+                />
+              )}
+              <p className="py-3 text-sm">
+                <Link to="/government/departments" className={linkClass}>
+                  All departments and offices
+                </Link>
+              </p>
+            </aside>
           )}
-
-          {body.trim() && md(body)}
-
-          <IndependentGuideNote
-            pageTitle={office.name}
-            confirmWhat="office hours and contact details"
-          />
-        </article>
-      </Section>
+        </div>
+      </div>
     </>
   );
 }

@@ -1,9 +1,8 @@
 import { useId, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight, Search } from 'lucide-react';
-import Section from '../components/ui/Section';
-import Breadcrumbs from '../components/ui/Breadcrumbs';
-import { Heading } from '../components/ui/Heading';
+import { ArrowRight, Search } from 'lucide-react';
+import PageHeader from '../components/ui/PageHeader';
+import SheetBand from '../components/ui/SheetBand';
 import PhoneLines from '../components/ui/PhoneLines';
 import SEO from '../components/SEO';
 import { type MarkdownContent } from '../lib/markdownLoader';
@@ -13,6 +12,7 @@ import {
   normalizeForSearch,
   officeHref,
   officeSearchText,
+  serviceCategories,
   type OfficeEntry,
 } from '../data/yamlLoader';
 import { threadClass } from '../lib/threads';
@@ -25,6 +25,8 @@ interface DepartmentsPageProps {
 }
 
 const groupAnchor = (id: string) => `group-${id}`;
+
+const countLabel = (n: number) => `${n} ${n === 1 ? 'office' : 'offices'}`;
 
 /** ISO date to "December 7, 2026", or null when missing or malformed. */
 function formatDate(iso?: string): string | null {
@@ -39,75 +41,98 @@ function formatDate(iso?: string): string | null {
 }
 
 const linkClass =
-  'font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-800';
+  'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900';
+
+// "Call a hotline" links are the one place hotline red marks a link.
+const hotlineLinkClass =
+  'font-semibold text-hotline-deep underline underline-offset-4';
+
+const topicNames = new Map(
+  serviceCategories.categories.map(c => [c.slug, c.category])
+);
 
 /**
- * One office row: thread, name, description, phone lines, chevron. The whole
- * row is a tap target through an overlay on the name link; the phone links
- * sit above that overlay, so no link is nested in another.
+ * One office as a ruled row: name and arrow (or status), then the
+ * description, the topic's swatch and name and, from md, the phone lines in
+ * a right column. A linked row is one tap target through an overlay on the
+ * name link; the phone links sit above the overlay, so no link is nested in
+ * another.
  */
 function OfficeRow({ office }: { office: OfficeEntry }) {
   const href = officeHref(office);
   // A description waits for its source before it is shown in the list.
   const description =
     office.descriptionVerified === false ? undefined : office.description;
-  // A topic thread only marks an office that has somewhere to go.
-  const thread =
-    href && office.topic ? threadClass(office.topic) : 'bg-gray-300';
+  // A topic swatch only marks an office that has a page to go to.
+  const topicName = href && office.topic ? topicNames.get(office.topic) : null;
+  const hasPhones = Boolean(office.phones?.length || office.phoneCaveat);
 
   return (
     <li
       id={`office-${office.slug}`}
       className={cn(
-        'relative flex items-start gap-3.5 px-4 sm:px-5 py-4 border-t border-gray-100 first:border-t-0 scroll-mt-24',
-        href && 'group hover:bg-primary-50'
+        'relative grid grid-cols-1 py-4 border-t border-navy-200 first:border-t-0 scroll-mt-24',
+        hasPhones &&
+          'md:grid-cols-[minmax(0,1fr)_minmax(16rem,26rem)] md:gap-x-10',
+        href && 'group'
       )}
     >
-      <span
-        className={cn('mt-1 w-1.5 h-7 rounded-full shrink-0', thread)}
-        aria-hidden="true"
-      />
-      <div className="flex-1 min-w-0">
-        <h3 className="text-base font-semibold leading-snug text-balance">
+      <div className="min-w-0">
+        <div className="flex items-baseline justify-between gap-x-3">
+          <h3
+            className={cn(
+              'min-w-0 break-words text-lg font-bold leading-snug text-balance',
+              href
+                ? 'text-navy-900 group-hover:text-primary-700 group-hover:underline underline-offset-4'
+                : 'text-navy-600'
+            )}
+          >
+            {href ? (
+              <Link to={href} className="after:absolute after:inset-0">
+                {office.name}
+              </Link>
+            ) : (
+              office.name
+            )}
+          </h3>
           {href ? (
-            <Link
-              to={href}
-              className="text-gray-900 group-hover:text-primary-700 after:absolute after:inset-0"
-            >
-              {office.name}
-            </Link>
+            <ArrowRight
+              className="h-5 w-5 shrink-0 self-center text-primary-600 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+              aria-hidden="true"
+            />
           ) : (
-            <span className="text-gray-900">{office.name}</span>
+            <span className="slug shrink-0 text-right text-navy-500">
+              Page being written
+            </span>
           )}
-        </h3>
+        </div>
         {description && (
-          <p className="mt-1 text-sm leading-relaxed text-gray-700">
+          <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-navy-700">
             {description}
           </p>
         )}
-        {office.phones && office.phones.length > 0 && (
-          <PhoneLines
-            phones={office.phones}
-            label={office.name}
-            className="mt-1"
-          />
-        )}
-        {office.phoneCaveat && (
-          <p className="text-sm leading-relaxed text-gray-700">
-            <span className="font-semibold">Note:</span> {office.phoneCaveat}
+        {topicName && office.topic && (
+          <p className="slug mt-1.5 flex items-center gap-2 text-navy-500">
+            <span
+              className={cn('size-2.5 shrink-0', threadClass(office.topic))}
+              aria-hidden="true"
+            />
+            {topicName}
           </p>
         )}
-        {!href && (
-          <span className="inline-block mt-2 text-xs font-semibold rounded-sm border border-dashed border-gray-400 text-gray-700 px-2 py-0.5">
-            Page being written
-          </span>
-        )}
       </div>
-      {href && (
-        <ChevronRight
-          className="mt-1 h-5 w-5 shrink-0 text-primary-500"
-          aria-hidden="true"
-        />
+      {hasPhones && (
+        <div className="min-w-0 md:-mt-3">
+          {office.phones && office.phones.length > 0 && (
+            <PhoneLines phones={office.phones} label={office.name} />
+          )}
+          {office.phoneCaveat && (
+            <p className="text-sm leading-relaxed text-navy-700">
+              <span className="font-semibold text-navy-900">Note:</span>{' '}
+              {office.phoneCaveat}
+            </p>
+          )}
+        </div>
       )}
     </li>
   );
@@ -172,6 +197,10 @@ export default function DepartmentsPage({
     .map(office => office.acronym)
     .filter(Boolean)
     .join(', ');
+  const typed = query.trim();
+  // Echo at most 40 characters, so a pasted paragraph cannot push the
+  // message off the screen.
+  const echo = typed.length > 40 ? `${typed.slice(0, 40)}…` : typed;
 
   return (
     <>
@@ -180,60 +209,29 @@ export default function DepartmentsPage({
         description={markdownContent.description}
         keywords={`Davao City offices, departments, phone numbers, ${acronyms}`}
       />
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs className="mb-6" items={breadcrumbs} />
-        <Heading level={1} size={2}>
-          {title}
-        </Heading>
-        {markdownContent.description && (
-          <p className="max-w-[72ch] text-base leading-relaxed text-gray-700 text-pretty">
-            {markdownContent.description}
-          </p>
-        )}
-        {checked && directory.sources.length > 0 && (
-          <p className="mt-2 max-w-[72ch] text-sm text-gray-700">
-            Offices and phone numbers checked on {checked} against the City's{' '}
-            {directory.sources.map((source, i) => (
-              <span key={source.url}>
-                {i > 0 && (i === directory.sources.length - 1 ? ' and ' : ', ')}
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  {source.label}
-                </a>
-              </span>
-            ))}
-            , and the offices' own City pages.
-          </p>
-        )}
-        <p className="mt-2 max-w-[72ch] text-base text-gray-800">
-          In an emergency,{' '}
-          <a
-            href="tel:911"
-            className="font-semibold text-red-700 underline underline-offset-2"
-          >
-            call 911
-          </a>{' '}
-          or{' '}
-          <Link
-            to="/hotlines"
-            className="font-semibold text-red-700 underline underline-offset-2"
-          >
-            see all hotlines
-          </Link>
-          .
-        </p>
+      <div className="site-container py-6 md:py-10">
+        <PageHeader
+          breadcrumbs={breadcrumbs}
+          title={title}
+          lead={markdownContent.description}
+          meta={
+            <>
+              <span>{countLabel(directory.pages.length)}</span>
+              {checked && <span>Checked {checked}</span>}
+            </>
+          }
+        />
 
-        <div className="mt-8 max-w-4xl" role="search">
-          <label htmlFor={filterId} className="block font-bold text-base mb-2">
+        <div role="search" className="max-w-xl">
+          <label
+            htmlFor={filterId}
+            className="block text-lg font-bold text-navy-900 mb-2"
+          >
             Find an office
           </label>
           <div className="relative">
             <Search
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[1.125rem] w-[1.125rem] text-gray-600 pointer-events-none"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-[1.125rem] w-[1.125rem] -translate-y-1/2 text-navy-500"
               aria-hidden="true"
             />
             <input
@@ -243,39 +241,87 @@ export default function DepartmentsPage({
               onChange={e => setQuery(e.target.value)}
               aria-describedby={countId}
               autoComplete="off"
-              placeholder="Try: treasurer, civil registry, CHO"
-              className="w-full h-12 border border-gray-300 rounded-lg pl-10 pr-4 text-base text-gray-900 placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              spellCheck={false}
+              placeholder="e.g. treasurer, civil registry, CHO"
+              className="h-12 w-full rounded-sm border border-navy-900 bg-white pl-10 pr-4 text-base text-navy-900 placeholder:text-navy-500 focus:outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
             />
           </div>
           <p
             id={countId}
             role="status"
-            className={cn(
-              'mt-2 text-sm text-gray-700',
-              !filtering && 'sr-only'
-            )}
+            className={
+              filtering && matches.length > 0
+                ? 'mt-2 text-sm text-navy-700'
+                : 'sr-only'
+            }
           >
             {filtering
-              ? `${matches.length} ${matches.length === 1 ? 'office matches' : 'offices match'}.`
-              : `${directory.pages.length} offices.`}
+              ? matches.length > 0
+                ? `${matches.length} ${matches.length === 1 ? 'office matches' : 'offices match'}.`
+                : `No office matches “${echo}”.`
+              : `${countLabel(directory.pages.length)}.`}
           </p>
         </div>
 
+        <div className="mt-4 max-w-[72ch] space-y-1 text-sm leading-relaxed text-navy-700">
+          <p className="text-base text-navy-800">
+            In an emergency,{' '}
+            <a href="tel:911" className={hotlineLinkClass}>
+              call 911
+            </a>{' '}
+            or{' '}
+            <Link to="/hotlines" className={hotlineLinkClass}>
+              see all hotlines
+            </Link>
+            .
+          </p>
+          {checked && directory.sources.length > 0 && (
+            <p>
+              Offices and phone numbers checked on {checked} against the City's{' '}
+              {directory.sources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 &&
+                    (i === directory.sources.length - 1 ? ' and ' : ', ')}
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {source.label}
+                  </a>
+                </span>
+              ))}
+              , and the offices' own City pages.
+            </p>
+          )}
+        </div>
+
         {!filtering && (
-          // Phones scroll the pills sideways (as in the task hub) instead
-          // of stacking eight rows above the list.
-          <nav
-            aria-label="Office groups"
-            className="mt-6 max-w-4xl -mx-5 sm:mx-0"
-          >
-            <ul className="flex gap-2 overflow-x-auto px-5 pb-1 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          <nav aria-labelledby="office-groups-heading" className="mt-10">
+            <SheetBand
+              id="office-groups-heading"
+              title="Offices by what they do"
+            />
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-10 border-b border-navy-200">
               {groups.map(group => (
-                <li key={group.id} className="shrink-0">
+                <li
+                  key={group.id}
+                  className="border-t border-navy-200 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 lg:[&:nth-child(-n+4)]:border-t-0"
+                >
                   <a
                     href={`#${groupAnchor(group.id)}`}
-                    className="inline-flex min-h-11 items-center whitespace-nowrap px-3 rounded-md border border-gray-200 bg-white text-sm font-semibold text-primary-600 hover:bg-primary-50 hover:border-primary-200"
+                    className="group grid min-h-11 h-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 py-3"
                   >
-                    {group.heading}
+                    <span className="font-semibold leading-snug text-navy-900 group-hover:text-primary-700 group-hover:underline underline-offset-4">
+                      {group.heading}
+                    </span>
+                    <span className="slug text-navy-500">
+                      {group.offices.length}
+                      <span className="sr-only">
+                        {group.offices.length === 1 ? ' office' : ' offices'}
+                      </span>
+                    </span>
                   </a>
                 </li>
               ))}
@@ -284,24 +330,28 @@ export default function DepartmentsPage({
         )}
 
         {filtering && matches.length === 0 && (
-          <p className="mt-6 max-w-[72ch] text-base text-gray-800">
-            No office matches “{query.trim()}”.{' '}
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              className={cn(linkClass, 'min-h-11')}
-            >
-              Clear the search
-            </button>
-            , or{' '}
-            <Link
-              to="/hotlines"
-              className="font-semibold text-red-700 underline underline-offset-2"
-            >
-              see all hotlines
-            </Link>
-            .
-          </p>
+          <section aria-labelledby="no-office-heading" className="mt-10">
+            <SheetBand
+              id="no-office-heading"
+              title={`No office matches “${echo}”`}
+            />
+            <p className="max-w-[72ch] pb-2 text-base leading-relaxed text-navy-800">
+              Check the spelling, or try part of the office&rsquo;s name, such
+              as “treasurer” or “permit”.{' '}
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className={cn(linkClass, 'min-h-11')}
+              >
+                Show all offices
+              </button>
+              , or{' '}
+              <Link to="/hotlines" className={hotlineLinkClass}>
+                see all hotlines
+              </Link>
+              .
+            </p>
+          </section>
         )}
 
         {groups.map(group => (
@@ -309,21 +359,21 @@ export default function DepartmentsPage({
             key={group.id}
             id={groupAnchor(group.id)}
             aria-labelledby={`${groupAnchor(group.id)}-heading`}
-            className="mt-10 max-w-4xl scroll-mt-24"
+            className="mt-10 md:mt-14 scroll-mt-24"
           >
-            <Heading level={2} size={4} className="mb-3">
-              <span id={`${groupAnchor(group.id)}-heading`}>
-                {group.heading}
-              </span>
-            </Heading>
-            <ul className="bg-white border border-gray-200 rounded-lg">
+            <SheetBand
+              id={`${groupAnchor(group.id)}-heading`}
+              title={group.heading}
+              slug={countLabel(group.offices.length)}
+            />
+            <ul className="border-b border-navy-200">
               {group.offices.map(office => (
                 <OfficeRow key={office.slug} office={office} />
               ))}
             </ul>
           </section>
         ))}
-      </Section>
+      </div>
     </>
   );
 }

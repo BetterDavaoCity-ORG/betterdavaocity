@@ -327,7 +327,7 @@ The home page opens on a full-bleed Royal Blue band (2rem of padding above and b
 
 The band carries one mark: the logo mark (eagle, mountain and people, `public/BetterDavaoCity-mark.svg`, used as a CSS mask) as a silhouette in white at 10%. It is anchored to the bottom edge of the band at the right of the left column, 17rem tall on phones, 24rem from md and 32rem from lg, and sits behind the text. White text over it stays above 4.5:1. It is the only image on the band: no textures, patterns or contour lines. Below, sections are stacked with 2.5rem gaps on phones and 3.5rem from md. A tinted band adds the same 2.5rem / 3.5rem of padding above and below its content. On the home page "Browse by topic" sits on a Navy Wash band and "Spotted something wrong?" on a Royal Wash band; the sections between stay white, so the page alternates.
 
-Inside a section the rows are ruled, not boxed. Rows run to the section's edges with no side padding, use 0.875rem to 1rem of vertical padding, and are at least 64px tall when they are tappable. "Davao at a glance" is 2 columns on phones and 4 from lg, and the verb tabs are a fixed 3 × 2 grid. Two-column ruled lists (from md) are separated by a 2.5rem column gap, not a rule. Topic cards are a grid of 1 column, 2 from 640px and 3 from lg, with 0.75rem gaps (1rem from md). On the Hotlines page each row has the office in an 18rem left column (from md) and its numbers wrapping across the rest of the row.
+Inside a section the rows are ruled, not boxed. Rows run to the section's edges with no side padding, use 0.875rem to 1rem of vertical padding, and are at least 64px tall when they are tappable (dense rows in side columns: at least 44px; see Ruled List). "Davao at a glance" is 2 columns on phones and 4 from lg, and the verb tabs are a fixed 3 × 2 grid. Two-column ruled lists (from md) are separated by a 2.5rem column gap, not a rule. Topic cards are a grid of 1 column, 2 from 640px and 3 from lg, with 0.75rem gaps (1rem from md). On the Hotlines page each row has the office in an 18rem left column (from md) and its numbers wrapping across the rest of the row.
 
 On phones, the hotline bar becomes a full-width red 911 button over three city numbers in white, with "View all hotlines" under them (three columns while the bar is at least 19rem wide, so a 360px phone at default size keeps them in a row; narrower, as at A++, each number gets its own row with the label on the left), the masthead keeps the logo and a Menu button, the header search moves to the top of the mobile menu, and the white task panel stacks under the search, still on the blue band.
 
@@ -418,6 +418,7 @@ Rows in an open section (`RuledList`). It sits directly under a Section Head.
 - **Description:** 0.875rem at line-height 1.625 in Navy Slate, max 68ch. **Slug line:** a measured mono slug in Navy Muted.
 - **Unlinked rows:** an item that is not written yet is still listed, never linked. Its title is Navy Dim, it has no arrow and no hover, and a mono status ("Guide being written", "Being written") sits at the right in Navy Muted.
 - **Columns:** one column, or two from md with a 2.5rem column gap and no rule between them.
+- **Dense (side columns):** in the side columns (25% wide, at least 18rem; "More in this topic" on guides, "More offices" on office pages), titles drop to Figtree semibold 1rem and rows to 0.625rem of vertical padding (still at least 44px tall), under a Section Head whose heading is 1.125rem (`dense` on `RuledList` and `SheetBand`).
 
 ### Fact Box ("At a glance")
 
@@ -432,6 +433,16 @@ The guide's summary section (`GuideSummary`), placed after the guide's intro and
 - **911 block:** a full-width tap-to-call block in Hotline Red with 4px corners and white text, padding 1.25rem (2rem by 1.5rem from md). The label and description sit on the left; a phone icon and the number in Figtree 800 at 3rem (3.75rem from md) sit on the right. Hover turns it Hotline Red Deep. Focus rings inside it are white.
 - **Categories:** each is an open section with a Section Head. Rows put the office (title and a Navy Slate description) in an 18rem left column from md. The numbers wrap across the rest of the row as `tel:` links: a small Hotline Red phone icon, then the number in JetBrains Mono 500 at 1rem (1.125rem from md), Board Navy, with a Navy Rule underline that turns Royal Blue Deep on hover. Each link is at least 44px tall.
 
+### Departments Page
+
+The office directory (`DepartmentsPage`).
+
+- **Head:** a blue Page Header with the office count and the "Checked" date as meta slugs.
+- **Search:** a "Find an office" field (48px tall, 1px Board Navy border, 4px corners, magnifier icon) that filters the list as you type and keeps the query in the URL. Below it, one line linking 911 and all hotlines in Hotline Red Deep, then the sources line.
+- **Groups index:** when not filtering, a Section Head "Offices by what they do" over a ruled grid of group links (1 column, 2 from sm, 4 from lg), each with its office count as a mono slug.
+- **Office rows:** one Section Head per group with an "N OFFICES" slug, then ruled rows: the office name (Figtree bold 1.125rem) with a Royal Blue arrow, or a "Page being written" status when unlinked; the description; the topic's 10px swatch and name as a slug. From md the phone lines sit in a right column (16rem to 26rem). A linked row is one tap target; its phone links sit above it.
+- **No match:** a Section Head echoing the query (at most 40 characters), one sentence of hints, and links to show all offices or see all hotlines.
+
 ### Guide Layout
 
 The guide page (`Document`).
@@ -439,7 +450,7 @@ The guide page (`Document`).
 - **Head:** breadcrumbs, then a 3px Board Navy rule over the whole content grid. The guide's own h1 (Headline style) opens the article.
 - **Title:** a guide's Markdown title ends in " — Davao City" for search results. The `<title>` and meta keep it; the visible h1 and the breadcrumb drop it (`stripCitySuffix` in `src/lib/utils.ts`), since the whole site is about Davao City.
 - **Breadcrumbs:** below sm, the trail collapses to one link back to the topic ("← Business and Livelihood"), so a phone does not show the long title twice. The full trail stays for screen readers (`collapseOnPhone` on `Breadcrumbs`).
-- **Grid:** one column on phones. From lg, the article (up to 52rem) and an 18rem side column, with a 3rem gap. The two columns sit together at the left; any space left in the 88rem container falls to the right of the side column, never between the two.
+- **Grid:** one column on phones. From lg, the side column takes 25% of the content width (at least 18rem; 328px at the full 88rem container) and the article takes the rest, with a 3rem gap. Both run edge to edge under the 3px rule, so no empty strip is left at the right. Prose inside the article still caps at 72ch; headings, tables and the fact box use the article's full width. Below lg the article caps at 52rem. Office pages use the same grid. A page with nothing for the side column (no other guides in the topic, or an office with no known group) drops to one column and the article takes the full width, so no empty quarter is left.
 - **Side column:** "More in this topic", sticky from lg. A Section Head, then the topic's 10px swatch and its name as a Navy Dim slug, then a single-topic Ruled List of the other guides (unwritten ones unlinked with "Being written").
 - **Independence notice:** at the end of the article, a Section Head titled "This is an independent guide" over a Royal Wash panel with 4px corners and 1rem by 1.25rem padding, holding one paragraph and a "Report a mistake" text link.
 - **Error state:** a Section Head titled "We couldn't open this page" (max 52rem) with one plain sentence and text links back to the topic and the section.

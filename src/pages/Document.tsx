@@ -278,6 +278,9 @@ export default function Document({
         p => p.categorySlug === relatedTopic.slug && p.slug !== documentSlug
       )
     : [];
+  // Without related guides there is no side column, so the article takes
+  // the full width rather than leaving an empty quarter.
+  const hasSide = related.length > 0;
 
   const SpecializedPage =
     SPECIALIZED_PAGES[documentSlug ?? ''] ??
@@ -306,10 +309,15 @@ export default function Document({
       />
       <div className="site-container py-6 md:py-10">
         <Breadcrumbs className="mb-4" items={breadcrumbs} collapseOnPhone />
-        {/* --guide-w is the article's measure: it caps the grid column on lg
-            and the article itself on smaller screens. */}
-        <div className="[--guide-w:52rem] grid grid-cols-1 lg:grid-cols-[minmax(0,var(--guide-w))_18rem] gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6">
-          <article className="markdown-content min-w-0 max-w-[var(--guide-w)]">
+        {/* From lg the side column takes a quarter of the width (at least
+            18rem) and the article the rest; prose lines stay capped at 72ch
+            by .markdown-content. Below lg the article caps at 52rem. */}
+        <div
+          className={`grid grid-cols-1 gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6 ${
+            hasSide ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,25%)]' : ''
+          }`}
+        >
+          <article className="markdown-content min-w-0 max-w-[52rem] lg:max-w-none">
             {(() => {
               const summary = getGuideSummary(markdownContent.data);
               const md = (text: string) => (
@@ -343,12 +351,12 @@ export default function Document({
               pageTitle={markdownContent.title ?? documentSlug ?? ''}
             />
           </article>
-          {related.length > 0 && relatedTopic && (
+          {hasSide && relatedTopic && (
             <aside
               aria-labelledby="related-title"
               className="lg:sticky lg:top-24 lg:self-start"
             >
-              <SheetBand id="related-title" title="More in this topic" />
+              <SheetBand id="related-title" title="More in this topic" dense />
               <p className="slug flex items-center gap-2 pb-1 text-navy-600">
                 <span
                   className={`size-2.5 ${threadClass(relatedTopic.slug)}`}
@@ -357,6 +365,7 @@ export default function Document({
                 {relatedTopic.category}
               </p>
               <RuledList
+                dense
                 items={related.map(page => ({
                   key: page.slug,
                   title: page.name,
