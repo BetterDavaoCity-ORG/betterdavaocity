@@ -1,10 +1,17 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
+import { HOTLINE_CATEGORIES } from '../../data/hotlines';
 import SheetBand from '../ui/SheetBand';
 import { getTaskVerbs } from '../../data/yamlLoader';
 import { threadClass } from '../../lib/threads';
 import { cn } from '../../lib/utils';
+
+// The Report verb has one guide, so its panel would leave a hole under the
+// shared height. The city's reports line fills it with something useful.
+const REPORTS_HOTLINE = HOTLINE_CATEGORIES.flatMap(c => c.hotlines).find(
+  h => h.id === 'reports'
+);
 
 /**
  * "I want to…": the task sheet beside the lead. Verbs are tabs in a 3 × 2
@@ -140,6 +147,31 @@ export default function TaskHub() {
                 </li>
               ))}
             </ul>
+            {verb.id === 'report' && REPORTS_HOTLINE && (
+              <div className="pt-4">
+                <p className="text-sm leading-snug text-navy-700">
+                  Or call or text {REPORTS_HOTLINE.label}:
+                </p>
+                <ul className="mt-1 flex flex-wrap gap-x-7">
+                  {REPORTS_HOTLINE.numbers.map(n => (
+                    <li key={n.tel}>
+                      <a
+                        href={`tel:${n.tel}`}
+                        className="group inline-flex min-h-11 items-center gap-2 font-mono text-base font-medium tabular-nums text-navy-900 hover:text-primary-700"
+                      >
+                        <Phone
+                          className="h-4 w-4 shrink-0 text-hotline"
+                          aria-hidden="true"
+                        />
+                        <span className="underline decoration-navy-200 underline-offset-4 group-hover:decoration-primary-700">
+                          {n.number}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         ))}
       </div>

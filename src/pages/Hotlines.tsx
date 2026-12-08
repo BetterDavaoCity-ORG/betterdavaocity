@@ -31,6 +31,7 @@ const Hotlines: React.FC = () => {
         <PageHeader
           breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Hotlines' }]}
           title="Emergency hotlines"
+          tone="plain"
           lead="Official numbers for Davao City emergency services and city offices. Tap a number to call it, or save the ones you need."
         />
 

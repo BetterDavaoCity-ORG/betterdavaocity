@@ -405,7 +405,7 @@ html {
   outline-offset: 2px;
 }
 
-/* On the red hotline band a blue ring disappears; use white. */
+/* On the dark hotline bar a blue ring disappears; use white. */
 [data-hotline-bar] :focus-visible {
   outline-color: var(--color-white);
 }

@@ -5,6 +5,8 @@ export interface HotlineNumber {
 }
 
 export interface Hotline {
+  /** Stable key for code that looks a hotline up, so labels can change. */
+  id?: string;
   label: string;
   numbers: HotlineNumber[];
   description?: string;
@@ -82,11 +84,15 @@ export const HOTLINE_CATEGORIES: HotlineCategory[] = [
         ],
       },
       {
+        id: 'reports',
         label: 'Davao City Reports',
         numbers: [
           { number: '0917 131 2333', tel: '09171312333', navbar: true },
           { number: '0919 072 2222', tel: '09190722222' },
         ],
+        // The city asks residents to report through text (davaocity.gov.ph,
+        // 2026-04-08); calls are listed as one way to report (2024).
+        description: 'Call or text to report a concern to the city.',
       },
       {
         label: 'Davao City Disaster Radio',

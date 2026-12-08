@@ -238,7 +238,7 @@ The audience is residents on cheap phones and slow data, including seniors and r
 - Section tints are full-bleed bands for whole sections, used sparingly.
 - JetBrains Mono slugs are for measured data only.
 - Gold appears in three places at most. Topic colours appear only as 10px squares.
-- The red hotline bar is always visible at the top.
+- The hotline bar is always visible at the top: Night Navy, with the 911 call in red.
 
 ## Colors
 
@@ -256,7 +256,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 ### Secondary
 
 - **Board Navy** (board-navy): the 3px rule that opens every section, page header and guide, body text (the `body` colour), headings, the Search buttons, the border of the header search and other controls, the active text-size option, guide step squares and guide list bullets, and the border of a hovered topic card.
-- **Night Navy** (night-navy): the footer ground only.
+- **Night Navy** (night-navy): the hotline bar and the footer ground only.
 - **Navy Hover** (navy-hover): hover on the Search buttons, and the text colour of notices, blockquotes and table cells.
 - **Navy Slate, Navy Dim, Navy Muted** (navy-slate, navy-dim, navy-muted): secondary text, from descriptions down to slugs. Navy Slate also draws the rules inside the footer. Navy Muted is the lightest navy used for text and is the colour of a section head's slug.
 - **Navy Rule** (navy-rule): the 1px rules between rows, at the end of every list, inside tab grids and figure grids, the info-strip baseline, and the resting border of a topic card.
@@ -266,7 +266,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 ### Tertiary
 
 - **Golden Time** (golden-time): a 3px underline under the active nav item, a 3px inset rule on the hero Search button's hover, and the square of the last guide step. Nowhere else.
-- **Hotline Red** and **Hotline Red Deep** (hotline-red, hotline-red-deep): the emergency bar, the white call buttons inside it (deep red text), the 911 block on the Hotlines page, the small phone icon beside each hotline number and "Call a hotline" links. They are never used for errors or emphasis.
+- **Hotline Red** and **Hotline Red Deep** (hotline-red, hotline-red-deep): the 911 call button and chip in the hotline bar (white text, Hotline Red Deep on hover), the 911 block on the Hotlines page, the small phone icon beside each hotline number and "Call a hotline" links. They are never used for errors or emphasis.
 
 ### Data swatches
 
@@ -284,7 +284,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 
 **The Swatch Is Data Rule.** A topic colour is only ever a 10px square beside the topic's name or its mono topic label. It is never a fill, a band, a border or a text colour.
 
-**The Red Means Call Rule.** Hotline red is only for the hotline bar and hotline actions.
+**The Red Means Call Rule.** Hotline red is only for hotline actions: the 911 button in the hotline bar, the 911 block, phone icons and "Call a hotline" links. It is never a whole band, so the 911 call is the one red thing at the top of every page.
 
 **The Tint Is A Band Rule.** A tinted ground (Navy Wash or Royal Wash) behind a whole section runs full-bleed, edge to edge, as a band. It is used sparingly, so that the page alternates white and tinted sections, and it is never drawn as a box around a section. The same holds for the one strong band, Royal Blue: the home lead and every inner page head run full-bleed, never as a contained box. A small aside inside a section may sit on Royal Wash with a 1px Navy Rule border and 4px corners: the "Can't find your topic?" tile at the end of the topic grid, and the guide's independence notice.
 
@@ -329,11 +329,11 @@ The band carries one mark: the logo mark (eagle, mountain and people, `public/Be
 
 Inside a section the rows are ruled, not boxed. Rows run to the section's edges with no side padding, use 0.875rem to 1rem of vertical padding, and are at least 64px tall when they are tappable. "Davao at a glance" is 2 columns on phones and 4 from lg, and the verb tabs are a fixed 3 × 2 grid. Two-column ruled lists (from md) are separated by a 2.5rem column gap, not a rule. Topic cards are a grid of 1 column, 2 from 640px and 3 from lg, with 0.75rem gaps (1rem from md). On the Hotlines page each row has the office in an 18rem left column (from md) and its numbers wrapping across the rest of the row.
 
-On phones, the hotline bar becomes a full-width white 911 button over three city numbers, the masthead keeps the logo and a Menu button, the header search moves to the top of the mobile menu, and the white task panel stacks under the search, still on the blue band.
+On phones, the hotline bar becomes a full-width red 911 button over three city numbers in white, with "View all hotlines" under them (three columns while the bar is at least 19rem wide, so a 360px phone at default size keeps them in a row; narrower, as at A++, each number gets its own row with the label on the left), the masthead keeps the logo and a Menu button, the header search moves to the top of the mobile menu, and the white task panel stacks under the search, still on the blue band.
 
 ## Elevation & Depth
 
-The board is flat. There are no box shadows and no gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead and page heads, hotline red for the 911 block, night navy for the footer), 1px and 3px navy rules, and pale full-bleed tints for whole sections. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth. The page head's wide blue box-shadow, clipped to its own height, only paints the band out to the screen edges without widening the page; it is a fill, not depth. The eagle silhouette on the home band is a flat white mark, not depth either.
+The board is flat. There are no box shadows and no gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead and page heads, hotline red for the 911 block, night navy for the hotline bar and the footer), 1px and 3px navy rules, and pale full-bleed tints for whole sections. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth. The page head's wide blue box-shadow, clipped to its own height, only paints the band out to the screen edges without widening the page; it is a fill, not depth. The eagle silhouette on the home band is a flat white mark, not depth either.
 
 ### Named Rules
 
@@ -391,7 +391,7 @@ The topic index on the home page and on /services (`ServicesSection`).
 
 ### Verb Tabs
 
-A 3 × 2 grid of tabs under the "I want to…" head, which sits in the white task panel on the blue band without its own 3px rule, in a 1px Board Navy box with 4px corners and ruled inside in Navy Rule. Unselected tabs are white with navy semibold text and turn Royal Wash on hover. The selected tab is solid Royal Blue with white text. They follow WAI-ARIA tabs (arrow keys, Home and End). Every verb's panel is laid out in the same grid cell and only the selected one is visible (the others are `visibility: hidden`, so they are out of the tab order and the accessibility tree). The panel therefore always takes the height of the tallest verb, and the lead band keeps one height whichever tab is picked; a verb with fewer tasks leaves white space under its rows.
+A 3 × 2 grid of tabs under the "I want to…" head, which sits in the white task panel on the blue band without its own 3px rule, in a 1px Board Navy box with 4px corners and ruled inside in Navy Rule. Unselected tabs are white with navy semibold text and turn Royal Wash on hover. The selected tab is solid Royal Blue with white text. They follow WAI-ARIA tabs (arrow keys, Home and End). Every verb's panel is laid out in the same grid cell and only the selected one is visible (the others are `visibility: hidden`, so they are out of the tab order and the accessibility tree). The panel therefore always takes the height of the tallest verb, and the lead band keeps one height whichever tab is picked; a verb with fewer tasks leaves white space under its rows. The Report verb fills that space with the Davao City Reports numbers as `tel:` links (from `src/data/hotlines.ts`), under the line "Or call or text Davao City Reports:". The block is found by the hotline's `id: 'reports'`, not its label.
 
 ### Task Rows
 
@@ -399,13 +399,14 @@ A three-column grid under the tabs: a 10px swatch, the task title (Figtree semib
 
 ### Page Header
 
-The head of every inner page (`PageHeader`): listings, topics, government sections, nested indexes, Hotlines and Officials.
+The head of every inner page (`PageHeader`): listings, topics, government sections, nested indexes, Hotlines and Officials. It has two tones: blue (the default) for pages people browse, and plain for Hotlines.
 
-- **Order:** breadcrumbs on white, then a full-bleed Royal Blue band holding the page's h1, with 2rem of padding above and below (3rem from md). The band's text lines up with the container. It has no navy rule above it.
+- **Order (blue tone):** breadcrumbs on white, then a full-bleed Royal Blue band holding the page's h1, with 2rem of padding above and below (3rem from md). The band's text lines up with the container. It has no navy rule above it.
 - **Title:** the Headline style in white, balanced, max 22ch.
 - **Lead (optional):** 1rem (1.125rem from md) at line-height 1.625 in Royal Wash (primary-50), max 62ch.
 - **Meta (optional):** one line of measured mono slugs in primary-100 (counts, dates), wrapping with 1rem gaps. Never a label above the title.
-- **Guide pages** keep their own white head under a 3px Board Navy rule (see Guide Layout).
+- **Plain tone (Hotlines):** no band. A 3px Board Navy rule, then the h1 in Board Navy, the lead in Navy Slate and the meta in Navy Muted, with 1.25rem (1.5rem from md) above the title. Hotlines uses it so the red 911 block below stays the page's only colour field.
+- **Guide pages** keep their own white head under a 3px Board Navy rule (see Guide Layout). The rule: blue heads for pages people browse (Home, listings, topics, Officials), white for pages people read or act on (guides, Hotlines).
 
 ### Ruled List
 
@@ -436,7 +437,7 @@ The guide's summary section (`GuideSummary`), placed after the guide's intro and
 The guide page (`Document`).
 
 - **Head:** breadcrumbs, then a 3px Board Navy rule over the whole content grid. The guide's own h1 (Headline style) opens the article.
-- **Grid:** one column on phones. From lg, the article (max 52rem) and an 18rem side column, with a 3rem gap.
+- **Grid:** one column on phones. From lg, the article (up to 52rem) and an 18rem side column, with a 3rem gap. The two columns sit together at the left; any space left in the 88rem container falls to the right of the side column, never between the two.
 - **Side column:** "More in this topic", sticky from lg. A Section Head, then the topic's 10px swatch and its name as a Navy Dim slug, then a single-topic Ruled List of the other guides (unwritten ones unlinked with "Being written").
 - **Independence notice:** at the end of the article, a Section Head titled "This is an independent guide" over a Royal Wash panel with 4px corners and 1rem by 1.25rem padding, holding one paragraph and a "Report a mistake" text link.
 - **Error state:** a Section Head titled "We couldn't open this page" (max 52rem) with one plain sentence and text links back to the topic and the section.
@@ -462,7 +463,7 @@ The view switch above every guide table (`TableWithToggle`). Phones open in list
 
 ### Navigation
 
-- **Hotline bar:** solid Hotline Red across the top on every page. White call chips use deep red text and 4px corners. City numbers are set as slugs. Focus rings inside it are white.
+- **Hotline bar:** solid Night Navy across the top on every page, matching the footer. The 911 call is the only red in it: a Hotline Red chip (a full-width button on phones) with white Figtree 800 text and 4px corners, turning Hotline Red Deep on hover. City numbers are white, with labels in bold and numbers set as slugs. Focus rings inside it are white. (It was a solid red band until 2026-12-08; the user chose navy so the 911 call stands alone as the red.)
 - **Masthead:** white, sticky, with a 1px Board Navy rule below. It holds the logo (`BetterDavaoCity-logo-stacked.svg`, 3.5rem tall, 4rem from lg; where the space left by the Menu button is under 9.5rem, the same image cropped to the mark alone at 3rem), Figtree semibold links in Navy Slate that turn Royal Blue on hover, a gold 3px underline on the active link, and dropdowns with a 1px navy border and 4px corners. From lg the header search and the text-size control sit on the right. The "Independent guide / Not the City Government" line lives in the hero's bottom slug row at every width, not in the masthead.
 - **Text-size control:** three joined 44 × 40px options (A, A+, A++) in a 1px navy box with 4px corners. The active option is solid Board Navy.
 - **Info strip:** a white row of slugs under a 1px Navy Rule line: the exchange rate (rotating, with a pause button), the temperature and Philippine time.
@@ -479,7 +480,7 @@ The view switch above every guide table (`TableWithToggle`). Phones open in list
 - **Do** set mono slugs only for measured data: counts, figures, offices, numbers, dates and footer column headings.
 - **Do** give each topic exactly one thread colour, shown as a 10px square, and add new topics to `src/lib/threads.ts`.
 - **Do** set every font size in rem and keep tap targets at least 44px.
-- **Do** keep the red hotline bar visible on every page and breakpoint.
+- **Do** keep the hotline bar, with its red 911 call, visible on every page and breakpoint.
 - **Do** add new colour tokens to `@theme` in `src/index.css`. There is no `tailwind.config.js`.
 
 ### Don't:

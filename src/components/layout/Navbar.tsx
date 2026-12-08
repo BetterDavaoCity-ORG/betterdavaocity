@@ -39,14 +39,15 @@ const Navbar: React.FC = () => {
   return (
     <>
       {/* ── Emergency hotlines: always visible, every breakpoint ── */}
-      <div className="bg-hotline text-white" data-hotline-bar>
-        {/* Mobile: one big 911 button, three city numbers, then all */}
+      <div className="bg-navy-950 text-white" data-hotline-bar>
+        {/* Mobile: the red 911 button, the three city numbers, then a link
+            to every hotline. */}
         <div className="@container sm:hidden px-3 pt-2 pb-1">
           {featured.map(h => (
             <a
               key={h.number.tel}
               href={`tel:${h.number.tel}`}
-              className="flex items-center justify-center gap-2 min-h-11 bg-white text-hotline-deep rounded-sm font-extrabold text-base hover:bg-red-50 transition-colors"
+              className="flex items-center justify-center gap-2 min-h-11 bg-hotline text-white rounded-sm font-extrabold text-base hover:bg-hotline-deep transition-colors"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               Call {h.number.number} · Emergency
@@ -54,13 +55,13 @@ const Navbar: React.FC = () => {
           ))}
           {/* Three columns while they fit; at large text sizes the numbers
               stack one per line instead of breaking mid-number. */}
-          <ul className="grid grid-cols-1 @[22rem]:grid-cols-3 gap-x-2 mt-1">
+          <ul className="grid grid-cols-1 @[19rem]:grid-cols-3 gap-x-2 mt-1">
             {others.map(h => (
               <li key={h.number.tel}>
                 <a
                   href={`tel:${h.number.tel}`}
                   aria-label={`Call ${h.label}, ${h.number.number}`}
-                  className="flex items-center justify-between gap-3 @[22rem]:flex-col @[22rem]:justify-center @[22rem]:gap-0 min-h-11 py-1 text-center text-xs leading-tight hover:underline"
+                  className="flex items-center justify-between gap-3 @[19rem]:flex-col @[19rem]:justify-center @[19rem]:gap-0 min-h-11 py-1 text-center text-xs leading-tight hover:underline"
                 >
                   <span className="font-bold">{shortLabel(h.label)}</span>
                   <span className="slug whitespace-nowrap tracking-normal">
@@ -89,7 +90,7 @@ const Navbar: React.FC = () => {
                 key={h.number.tel}
                 href={`tel:${h.number.tel}`}
                 aria-label={`Call ${h.number.number}, ${h.label}`}
-                className="inline-flex items-center gap-1.5 bg-white text-hotline-deep font-extrabold px-3 py-1 rounded-sm hover:bg-red-50 transition-colors mx-1"
+                className="inline-flex items-center gap-1.5 bg-hotline text-white font-extrabold px-3 py-1 rounded-sm hover:bg-hotline-deep transition-colors mx-1"
               >
                 {h.number.number} Emergency
               </a>

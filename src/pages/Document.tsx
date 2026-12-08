@@ -249,8 +249,10 @@ export default function Document({
       />
       <div className="site-container py-6 md:py-10">
         <Breadcrumbs className="mb-4" items={breadcrumbs} />
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6">
-          <article className="markdown-content min-w-0 max-w-[52rem]">
+        {/* --guide-w is the article's measure: it caps the grid column on lg
+            and the article itself on smaller screens. */}
+        <div className="[--guide-w:52rem] grid grid-cols-1 lg:grid-cols-[minmax(0,var(--guide-w))_18rem] gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6">
+          <article className="markdown-content min-w-0 max-w-[var(--guide-w)]">
             {(() => {
               const summary = getGuideSummary(markdownContent.data);
               const md = (text: string) => (

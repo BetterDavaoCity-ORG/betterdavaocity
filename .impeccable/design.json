@@ -614,7 +614,7 @@
       "name": "Verb Tabs",
       "kind": "custom",
       "refersTo": "tab",
-      "description": "3 x 2 ruled grid of verbs in a navy box with 4px corners; the selected tab is solid royal blue.",
+      "description": "3 x 2 ruled grid of verbs in a navy box with 4px corners; the selected tab is solid royal blue. The Report verb's panel ends with the Davao City Reports numbers as tel: links under \"Or call or text Davao City Reports:\".",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Apply</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Pay and renew</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Request</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Report</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Get care and aid</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Learn how</button></div>",
       "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; } .ds-tab { min-height: 48px; padding: 0.5rem 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 600 1rem/1.25 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-tab:not(:nth-child(3n+1)) { border-left: 1px solid var(--color-navy-200, #c9d3ea); } .ds-tab:nth-child(n+4) { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-tab:hover { background: var(--color-primary-50, #eef3ff); } .ds-tab[aria-selected=\"true\"] { background: var(--color-primary-600, #1d4ed8); color: #fff; } .ds-tab:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
     },
@@ -644,9 +644,9 @@
       "name": "Hotline Bar",
       "kind": "custom",
       "refersTo": "hotline-call",
-      "description": "Always-visible red bar; white call chip, numbers in mono.",
+      "description": "Always-visible Night Navy bar; the 911 call is a red chip with white text, city numbers in white mono.",
       "html": "<div class=\"ds-hotline\"><a class=\"ds-hotline-chip\" href=\"tel:911\">911 Emergency</a><a class=\"ds-hotline-link\" href=\"#\"><b>Contact Center</b> <span class=\"ds-hotline-num\">0918 981 9991</span></a></div>",
-      "css": ".ds-hotline { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.375rem 1rem; background: var(--color-hotline, oklch(57.7% 0.245 27.325)); color: #fff; font: 0.75rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-hotline-chip { padding: 0.25rem 0.75rem; border-radius: 4px; background: #fff; color: var(--color-hotline-deep, oklch(50.5% 0.213 27.518)); font-weight: 800; text-decoration: none; } .ds-hotline-link { padding: 0.375rem 0.625rem; color: #fff; text-decoration: none; } .ds-hotline-link:hover { text-decoration: underline; } .ds-hotline-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; } .ds-hotline a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+      "css": ".ds-hotline { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.375rem 1rem; background: var(--color-navy-950, #07142f); color: #fff; font: 0.75rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-hotline-chip { padding: 0.25rem 0.75rem; border-radius: 4px; background: var(--color-hotline, oklch(57.7% 0.245 27.325)); color: #fff; font-weight: 800; text-decoration: none; } .ds-hotline-chip:hover { background: var(--color-hotline-deep, oklch(50.5% 0.213 27.518)); } .ds-hotline-link { padding: 0.375rem 0.625rem; color: #fff; text-decoration: none; } .ds-hotline-link:hover { text-decoration: underline; } .ds-hotline-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; } .ds-hotline a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
     },
     {
       "name": "911 Hotline Block",
@@ -659,7 +659,7 @@
     {
       "name": "Page Header",
       "kind": "custom",
-      "description": "Inner-page head: breadcrumbs on white, then a full-bleed Royal Blue band holding a white bold h1 (1.875rem, 3rem from md), an optional lead in primary-50 and an optional measured mono meta line in primary-100. Guide pages keep their own white head under a 3px navy rule.",
+      "description": "Inner-page head: breadcrumbs on white, then a full-bleed Royal Blue band holding a white bold h1 (1.875rem, 3rem from md), an optional lead in primary-50 and an optional measured mono meta line in primary-100. A plain tone (Hotlines) drops the band for a 3px Board Navy rule with the h1 in Board Navy, lead in Navy Slate and meta in Navy Muted. Guide pages keep their own white head under a 3px navy rule.",
       "html": "<header class=\"ds-ph\"><nav class=\"ds-ph-crumbs\" aria-label=\"Breadcrumb\"><a href=\"#\">Home</a> / <a href=\"#\">Services</a></nav><div class=\"ds-ph-rule\"><h1 class=\"ds-ph-title\">Business and Livelihood</h1><p class=\"ds-ph-lead\">What permits and clearances you need, and where to pay taxes or renew permits.</p><p class=\"ds-ph-meta\">4 guides · 2 being written</p></div></header>",
       "css": ".ds-ph { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-ph-crumbs { margin-bottom: 1rem; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-ph-crumbs a { color: var(--color-primary-700, #1a3fb0); text-underline-offset: 4px; } .ds-ph-crumbs a:hover { color: var(--color-primary-900, #132a6b); } .ds-ph-crumbs a:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-ph-rule { background: var(--color-primary-600, #1d4ed8); color: #fff; padding: 2rem 1.25rem; } .ds-ph-title { margin: 0; max-width: 22ch; font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; } .ds-ph-lead { margin: 0.75rem 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.625; color: var(--color-primary-50, #eef3ff); } .ds-ph-meta { margin: 1.25rem 0 0; color: var(--color-primary-100, #dbe5ff); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (min-width: 768px) { .ds-ph-rule { padding: 3rem 1.25rem; } .ds-ph-title { font-size: 3rem; } .ds-ph-lead { margin-top: 1rem; font-size: 1.125rem; } }"
     },
@@ -704,7 +704,7 @@
       "Section tints are full-bleed bands for whole sections, used sparingly.",
       "JetBrains Mono slugs are for measured data only.",
       "Gold appears in three places at most. Topic colours appear only as 10px squares.",
-      "The red hotline bar is always visible at the top."
+      "The hotline bar is always visible at the top: Night Navy, with the 911 call in red."
     ],
     "rules": [
       {
@@ -724,7 +724,7 @@
       },
       {
         "name": "The Red Means Call Rule",
-        "body": "Hotline red is only for the hotline bar and hotline actions.",
+        "body": "Hotline red is only for hotline actions: the 911 button in the hotline bar, the 911 block, phone icons and Call a hotline links. It is never a whole band.",
         "section": "colors"
       },
       {
@@ -771,7 +771,7 @@
       "Do set mono slugs only for measured data: counts, figures, offices, numbers, dates and footer column headings.",
       "Do give each topic exactly one thread colour, shown as a 10px square, and add new topics to `src/lib/threads.ts`.",
       "Do set every font size in rem and keep tap targets at least 44px.",
-      "Do keep the red hotline bar visible on every page and breakpoint.",
+      "Do keep the hotline bar, with its red 911 call, visible on every page and breakpoint.",
       "Do add new colour tokens to `@theme` in `src/index.css`. There is no `tailwind.config.js`."
     ],
     "donts": [
