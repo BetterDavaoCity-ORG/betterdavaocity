@@ -5,9 +5,8 @@ import SheetBand from '../components/ui/SheetBand';
 import RuledList from '../components/ui/RuledList';
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import {
   loadMarkdownContent,
   type MarkdownContent,
@@ -55,6 +54,12 @@ export default function Document({
     useState<MarkdownContent | null>(null);
   const [nestedIndex, setNestedIndex] = useState<CategoryIndex | null>(null);
   const [loading, setLoading] = useState(true);
+  // HTML inside Markdown needs rehype-raw, which brings a full HTML parser
+  // (about 45KB gzipped). Only a few guides use HTML (lists inside table
+  // cells), so the parser is fetched only for those.
+  const [rehypePlugins, setRehypePlugins] = useState<Options['rehypePlugins']>(
+    []
+  );
   const [error, setError] = useState<string | null>(null);
 
   const markdownComponents = createMarkdownComponents(
@@ -72,6 +77,9 @@ export default function Document({
       return;
     }
 
+    // A slower, older load must not overwrite the page navigated to since
+    let cancelled = false;
+
     const loadContent = async () => {
       try {
         setLoading(true);
@@ -88,6 +96,7 @@ export default function Document({
         // If the slug maps to its own index, render it as a nested listing
         if (isNestedCategory(documentSlug)) {
           const index = await getCategorySubcategories(documentSlug);
+          if (cancelled) return;
           setNestedIndex(index);
           setBreadcrumbs([
             { label: 'Home', href: '/' },
@@ -109,6 +118,19 @@ export default function Document({
           category,
           categoryType
         );
+        // Any tag, closing tag, comment or doctype. Matching too much only
+        // costs a download; missing one shows raw HTML as text.
+        let plugins: Options['rehypePlugins'] = [];
+        if (/<(?:[a-z]|!|\/)/i.test(content.content)) {
+          try {
+            const { default: rehypeRaw } = await import('rehype-raw');
+            plugins = [rehypeRaw];
+          } catch {
+            // Still show the guide's text if the HTML parser fails to load
+          }
+        }
+        if (cancelled) return;
+        setRehypePlugins(plugins);
         setMarkdownContent(content);
 
         setBreadcrumbs([
@@ -126,15 +148,19 @@ export default function Document({
           },
         ]);
       } catch (err) {
+        if (cancelled) return;
         setError(
           err instanceof Error ? err.message : 'Failed to load document'
         );
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     loadContent();
+    return () => {
+      cancelled = true;
+    };
   }, [documentSlug, category, categoryType]);
 
   if (loading) {
@@ -261,7 +287,7 @@ export default function Document({
               const md = (text: string) => (
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
-                  rehypePlugins={[rehypeRaw]}
+                  rehypePlugins={rehypePlugins}
                   components={markdownComponents}
                 >
                   {text}

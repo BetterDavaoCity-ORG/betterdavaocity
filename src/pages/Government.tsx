@@ -13,13 +13,16 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
 import SEO from '../components/SEO';
 import { Banner } from '@bettergov/kapwa/banner';
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import {
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
-import OfficialsPage from './OfficialsPage';
 import { REPO_URL } from '../data/repo';
+
+// Officials is the only page here that renders Markdown, so it loads on its
+// own and the Government listings never download the Markdown parser.
+const OfficialsPage = lazy(() => import('./OfficialsPage'));
 
 // Maps government category slugs to specialized page components, rendered
 // directly at the category route instead of the generic sub-page listing.
@@ -103,30 +106,32 @@ const Government: React.FC = () => {
       );
     }
 
-    if (loading || !specializedContent) {
-      return (
-        <Section className="py-6 md:py-10">
-          <Breadcrumbs className="mb-8" />
-          <p className="slug text-navy-500" role="status">
-            Loading…
-          </p>
-        </Section>
-      );
-    }
+    const loadingView = (
+      <Section className="py-6 md:py-10">
+        <Breadcrumbs className="mb-8" />
+        <p className="slug text-navy-500" role="status">
+          Loading…
+        </p>
+      </Section>
+    );
+
+    if (loading || !specializedContent) return loadingView;
 
     return (
-      <SpecializedCategory
-        markdownContent={specializedContent}
-        breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Government', href: '/government' },
-          {
-            label: specializedContent.title ?? categoryData.category,
-            href: `/government/${category}`,
-          },
-        ]}
-        documentSlug={category as string}
-      />
+      <Suspense fallback={loadingView}>
+        <SpecializedCategory
+          markdownContent={specializedContent}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Government', href: '/government' },
+            {
+              label: specializedContent.title ?? categoryData.category,
+              href: `/government/${category}`,
+            },
+          ]}
+          documentSlug={category as string}
+        />
+      </Suspense>
     );
   }
 
