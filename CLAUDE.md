@@ -79,7 +79,7 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 ### Internationalization
 
 - i18next with the English strings bundled from `src/locales/en/common.json` (no network fetch, no language detector)
-- Language is fixed to `en`; `src/i18n/` is an unused starter-kit leftover
+- Language is fixed to `en`
 - Supported languages are defined in `src/types/index.ts` (`LanguageType`)
 - **English-only for now (decided 2026-11-28):** the site redesign hard-codes English UI copy in components and removed the language switcher. Older strings still go through `t()`. If Bisaya or Filipino is planned, move component copy into `common.json` keys first, then import the new language's file and add a detector back in `src/i18n.ts`.
 
