@@ -1,4 +1,4 @@
-# Free Health Services
+# Check-ups, Medicines and Vaccines — Davao City
 
 The Davao City Government offers free **check-ups, medicines, and vaccines** through the City Health Office (CHO), barangay health centers, and partner programs.
 
@@ -22,17 +22,30 @@ The Davao City Government offers free **check-ups, medicines, and vaccines** thr
 
 ## 3. Free Vaccines & Immunization
 
-| Beneficiary                                  | Vaccine/Service                                          | Where                                                                                                                                                                                                                                                                               | Schedule                        | Requirements                                             | More Info                                                        |
-| -------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
-| Children                                     | BCG, Pentavalent, OPV/IPV, MMR, Hepatitis B, PCV13 (EPI) | Barangay Health Centers                                                                                                                                                                                                                                                             | Typically Wednesdays, 8 AM–4 PM | ECCD card (first-timers can get one onsite)              |
-| Pregnant women (The Safe Motherhood Program) | Tetanus and Diphtheria vaccine + supplements             | Barangay Health Centers                                                                                                                                                                                                                                                             | During prenatal services        | Proof of pregnancy, ECCD/record                          |
-| Animal bite cases                            | Anti-rabies vaccine                                      | <ul><li>Animal Bite Treatment Center<ul><li>Main Center: City Health Office (CHO)</li><li>Satellite Centers: Toril, Mintal-Tugbok, Sasa, Calinan Talomo River, Marilog Dist. Hospital, <br> Tibungco-Bunawan, and Paquibato Dist. Hospital, Cabantian-Buhangin.</li></ul></li></ul> | Clinic hours                    | Valid ID or Birth Certificate , Philhealth ID (Optional) | [Learn more](https://www.facebook.com/AnimalBiteTreatmentCenter) |
-
-> **Anti-rabies treatment has fees.** The 2024 Citizen's Charter lists, for animal bite cases: anti-rabies vaccination **₱100.00 per session** (3 sessions, ₱300.00), tetanus toxoid **₱50.00**, and ERIG infiltration **₱100.00** (optional, for category III/ERIG patients), for a **total of ₱450.00**, paid at the City Treasurer's Office.
+| Beneficiary                                  | Vaccine/Service                                          | Where                   | Schedule                                                                                   | Requirements                                     | More Info                                                                                                                                                                                                                                                               |
+| -------------------------------------------- | -------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Children (6 weeks to 59 months)              | BCG, Pentavalent, OPV/IPV, MMR, Hepatitis B, PCV13 (EPI) | Barangay Health Centers | Wednesdays (routine immunization at health centers). Ask your health center for the hours. | Your child's immunization card, if they have one | [Jan 2023](https://davaocity.gov.ph/health/parents-urged-to-immunize-kids-in-health-centers/), [Oct 2024](https://davaocity.gov.ph/health/school-based-immunization-program-kicks-off/), [Apr 2025](https://davaocity.gov.ph/health/cho-joins-world-immunization-week/) |
+| Pregnant women (The Safe Motherhood Program) | Tetanus and Diphtheria vaccine + supplements             | Barangay Health Centers | During prenatal services                                                                   | Proof of pregnancy                               |                                                                                                                                                                                                                                                                         |
 
 ---
 
-## 4. Services the CHO Offers
+## 4. Animal Bite Treatment (has fees)
+
+Anti-rabies treatment is offered through the city's **Animal Bite Treatment Center** during clinic hours.
+
+- **Main Center:** City Health Office (CHO)
+- **Satellite Centers:** Toril, Mintal-Tugbok, Sasa, Calinan Talomo River, Marilog Dist. Hospital, Tibungco-Bunawan, Paquibato Dist. Hospital, Cabantian-Buhangin
+- **Requirements:** Valid ID or Birth Certificate; PhilHealth ID (optional)
+- **Fees (2024 Citizen's Charter, Vol. I, pp. 478-479):** paid at the City Treasurer's Office
+  - Anti-rabies vaccination: **₱100.00 per session** (3 sessions, ₱300.00)
+  - Tetanus toxoid: **₱50.00**
+  - ERIG infiltration: **₱100.00** (optional, for category III/ERIG patients)
+  - **Total:** **₱450.00**
+- **More info:** [Animal Bite Treatment Center](https://www.facebook.com/AnimalBiteTreatmentCenter)
+
+---
+
+## 5. Services the CHO Offers
 
 - Medical consultations and check-ups
 - Immunization
@@ -71,7 +84,7 @@ Bring one copy of each: birth certificate (photocopy), baptismal certificate (ph
 
 ---
 
-## 5. How to Avail
+## 6. How to Avail
 
 1. Go to the health center that serves your barangay, or to the CHO main office on Magallanes Street.
 2. Tell the staff which service you need.
@@ -88,4 +101,4 @@ Bring one copy of each: birth certificate (photocopy), baptismal certificate (ph
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf) (City Health Office: Management/Treatment of Animal Bite Cases, pp. 478-479; Dental Consultation and Annex A, City Ordinance No. 0291-17, pp. 480-484; Medical Consultation, pp. 497-499; PMC Orientation, pp. 511-512; Laboratory Examination, pp. 513-514); [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf) (office directory); [City Health Office department page](https://davaocity.gov.ph/departments/social-services/city-health-office/). The schedules and requirements in the tables in sections 1 to 3 are still being sourced. Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf) (City Health Office: Management/Treatment of Animal Bite Cases, pp. 478-479; Dental Consultation and Annex A, City Ordinance No. 0291-17, pp. 480-484; Medical Consultation, pp. 497-499; PMC Orientation, pp. 511-512; Laboratory Examination, pp. 513-514); [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf) (office directory); [City Health Office department page](https://davaocity.gov.ph/departments/social-services/city-health-office/); City Government of Davao news: ["Parents urged to immunize kids in health centers"](https://davaocity.gov.ph/health/parents-urged-to-immunize-kids-in-health-centers/) (January 2023), ["School-based immunization program kicks off"](https://davaocity.gov.ph/health/school-based-immunization-program-kicks-off/) (October 2024) and ["CHO joins World Immunization Week"](https://davaocity.gov.ph/health/cho-joins-world-immunization-week/) (April 2025). Some schedules and requirements in sections 1 to 4 are still being sourced. Last verified: 2026-12-09._
