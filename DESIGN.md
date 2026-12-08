@@ -103,7 +103,7 @@ spacing:
   gutter-phone: '20px'
   gutter-tablet: '32px'
   gutter-desktop: '48px'
-  container-max: '1280px'
+  container-max: '1408px'
 components:
   section-head:
     textColor: '{colors.board-navy}'
@@ -224,7 +224,7 @@ components:
 
 **Creative North Star: "The Posted Board"**
 
-The site is a ruled civic board, and each section on it is open, not boxed. A section starts with a 3px navy rule. Under the rule sit the section's own heading in bold Figtree and, when there is something to count, one measured slug on the right. The rows below are split by 1px pale navy rules, and the list ends in one more. Sections sit inside one 80rem container. The lead is a solid royal-blue sheet that holds the page's question, its search and pill quick links. On the home page, whole sections sometimes sit on a full-bleed pale tint so the page alternates white and tinted. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.
+The site is a ruled civic board, and each section on it is open, not boxed. A section starts with a 3px navy rule. Under the rule sit the section's own heading in bold Figtree and, when there is something to count, one measured slug on the right. The rows below are split by 1px pale navy rules, and the list ends in one more. Sections sit inside one 88rem container. The lead is a full-bleed royal-blue band that holds the page's question, its search and pill quick links, and every inner page opens on the same blue band with its title. On the home page, whole sections sometimes sit on a full-bleed pale tint so the page alternates white and tinted. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.
 
 The board is civic, not newspaper costume. There is no serif, there are no columns of body text and there is no fake newsprint. It is also not a hero banner over a grid of tiles. The look is flat civic tech: Figtree for everything people read, JetBrains Mono only for things that were measured, like counts, figures, phone numbers and dates. Davao's own colour comes in as data: each service topic keeps one small swatch, taken mostly from the artwork "Davao's Golden Time of 2021".
 
@@ -233,7 +233,7 @@ The audience is residents on cheap phones and slow data, including seniors and r
 **Key Characteristics:**
 
 - Sections are open: a 3px navy rule and the section's real heading, then rows split by 1px pale navy rules.
-- Royal blue is the lead sheet and the only action colour.
+- Royal blue is the lead band, the inner page heads and the only action colour.
 - Flat: no shadows, no gradients. Corners are 4px or less, apart from the hero's pill quick links.
 - Section tints are full-bleed bands for whole sections, used sparingly.
 - JetBrains Mono slugs are for measured data only.
@@ -246,11 +246,11 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 
 ### Primary
 
-- **Royal Blue** (royal-blue): fills the lead sheet, the selected verb tab, the main buttons ("Report a mistake", a guide's action) and the 3px rule over the footer. It carries white text at 6.7:1.
+- **Royal Blue** (royal-blue): fills the lead band and the inner page heads, the selected verb tab, the main buttons ("Report a mistake", a guide's action) and the 3px rule over the footer. It carries white text at 6.7:1.
 - **Royal Blue Deep** (royal-blue-deep): link text ("Explore", "All services and guides", the source link), topic-card titles on hover, the text of a hovered quick link, and the hover state of the main button.
 - **Royal Blue Ink** (royal-blue-ink): link hover.
 - **Royal Blue Bright** (royal-blue-bright): the 2px keyboard focus ring on light surfaces.
-- **Royal Blue Rule** and **Royal Blue Light** (royal-blue-rule, royal-blue-light): only inside the lead sheet. Royal Blue Rule draws the 1px rule above its slug row (at 60% opacity). Royal Blue Light is the 1px border of the pill quick links.
+- **Royal Blue Rule** and **Royal Blue Light** (royal-blue-rule, royal-blue-light): only on the blue bands. Royal Blue Rule draws the 1px rule above the lead's slug row (at 60% opacity). Royal Blue Light is the 1px border of the pill quick links and the thin rule between the hero greetings.
 - **Royal Mist** and **Royal Wash** (royal-mist, royal-wash): hover fills for tabs, menu items and district links, search highlights and text selection. Royal Wash is also the full-bleed band behind "Spotted something wrong?", the guide's independence notice panel and the blockquote ground.
 
 ### Secondary
@@ -274,7 +274,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 
 ### Neutral
 
-- **White** (white): the board's ground, topic cards, the text inside the blue lead sheet and the 911 block, and the search fields.
+- **White** (white): the board's ground, topic cards, the text on the blue bands and the 911 block, and the search fields.
 
 ### Named Rules
 
@@ -286,7 +286,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 
 **The Red Means Call Rule.** Hotline red is only for the hotline bar and hotline actions.
 
-**The Tint Is A Band Rule.** A tinted ground (Navy Wash or Royal Wash) behind a whole section runs full-bleed, edge to edge, as a band. It is used sparingly, so that the page alternates white and tinted sections, and it is never drawn as a box around a section.
+**The Tint Is A Band Rule.** A tinted ground (Navy Wash or Royal Wash) behind a whole section runs full-bleed, edge to edge, as a band. It is used sparingly, so that the page alternates white and tinted sections, and it is never drawn as a box around a section. The same holds for the one strong band, Royal Blue: the home lead and every inner page head run full-bleed, never as a contained box. A small aside inside a section may sit on Royal Wash with a 1px Navy Rule border and 4px corners: the "Can't find your topic?" tile at the end of the topic grid, and the guide's independence notice.
 
 ## Typography
 
@@ -294,11 +294,11 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 **Body Font:** Figtree
 **Label/Mono Font:** JetBrains Mono (with ui-monospace, SFMono-Regular), self-hosted, through the `slug` utility and phone numbers only
 
-**Character:** Bold, slightly tight Figtree carries the voice, friendly but firm. Small uppercase JetBrains Mono, widely tracked, reads like figures on a data desk: it marks what was counted, never what something is called. The body sets tabular figures site-wide, so counts, fees and phone numbers line up.
+**Character:** Bold, slightly tight Figtree carries the voice, friendly but firm. Small uppercase JetBrains Mono, widely tracked, reads like figures on a data desk: it marks what was counted or measured, and the short column heads of data (fact labels, table heads, footer columns), never a label above a heading. The body sets tabular figures site-wide, so counts, fees and phone numbers line up.
 
 ### Hierarchy
 
-- **Display** (700, 2.5rem on phones as `display-phone`, 3rem from md; line-height 1.05; -0.025em; max 11ch, widening to 14ch from lg): the lead sheet's question only.
+- **Display** (700, 2.5rem on phones as `display-phone`, 3rem from md; line-height 1.05; -0.025em; max 11ch, widening to 14ch from lg): the home lead's question only.
 - **Headline** (700, 1.875rem on phones, 3rem from md; line-height 1.1; -0.025em; max 22ch): the h1 of every inner page and of every guide.
 - **Figure** (700, 1.5rem on phones, 1.875rem from lg; line-height 1; tabular figures): "Davao at a glance" values, with the label in 1rem semibold below.
 - **Section title** (700, 1.25rem on phones, 1.5rem from md; line-height 1.25; -0.015em): the heading in a section head. Guide h2s use 1.5rem, then 1.875rem from md.
@@ -307,7 +307,7 @@ Two blues do the work. Royal blue is for acting, navy is for structure and ink. 
 - **Body** (400, 1rem, line-height 1.5, tabular figures): descriptions are 0.875rem at line-height 1.625. Guides cap lines at 72ch.
 - **Slug** (JetBrains Mono 500, 0.75rem, 0.08em tracking, uppercase, tabular figures): counts ("4 GUIDES"), figures, topic names under tasks, datelines, exchange rate and time, the column headings in the footer, fact labels, the hero's bottom line ("10 topics · 16 guides · Independent guide · Not the City Government"), and short inline tags (a search result's type). Hotline numbers on the Hotlines page are JetBrains Mono 500 at 1rem to 1.125rem, in sentence case. Figure notes are Figtree 0.875rem, not mono, so older readers can read them.
 
-Weight 800 is not a heading weight. It is kept only for the wordmark, the white hotline call chips and the large 911 figure.
+Weight 800 is not a heading weight. It is kept only for the white hotline call chips and the large 911 figure. (The wordmark is part of the logo artwork, not set in type.)
 
 ### Named Rules
 
@@ -317,21 +317,23 @@ Weight 800 is not a heading weight. It is kept only for the wordmark, the white 
 
 **The Scale Not Colour Rule.** Hierarchy comes from size and weight. Headings and body share Board Navy, so blue stays free for actions.
 
-**The Bold Not Black Rule.** Headings are 700. Size and tight tracking make them strong; 800 stays with the wordmark and the hotline figures.
+**The Bold Not Black Rule.** Headings are 700. Size and tight tracking make them strong; 800 stays with the hotline figures.
 
 ## Layout
 
-One container for the whole site: full width up to 80rem (1280px), centred, with 1.25rem side padding on phones, 2rem from 640px and 3rem from 1024px. On phones, the blue lead escapes it with negative margins. Tinted section bands run full-bleed outside the container, and the container sits inside them.
+One container for the whole site: full width up to 88rem (1408px), centred, with 1.25rem side padding on phones, 2rem from 640px and 3rem from 1024px. Tinted section bands and the blue lead and page-head bands run full-bleed outside the container, and the container sits inside them, so their text lines up with the sections below.
 
-The home page has a two-column lead from lg (1.15fr / 1fr) under a 3px navy top rule: the royal-blue lead sheet on the left and the open task section on the right. Below, sections are stacked with 2.5rem gaps on phones and 3.5rem from md. A tinted band adds the same 2.5rem / 3.5rem of padding above and below its content. On the home page "Browse by topic" sits on a Navy Wash band and "Spotted something wrong?" on a Royal Wash band; the sections between stay white, so the page alternates.
+The home page opens on a full-bleed Royal Blue band (2rem of padding above and below on phones, 2.5rem from md, 3rem from lg). Inside it, from lg, a two-column grid (1.15fr / 1fr, 3rem gap): the question, greetings, search and pills on the left, and the "I want to…" task panel on the right, a white panel with 4px corners. Below lg the panel stacks under the search, still on the blue. From lg the left column stretches to the panel's height, so the slug row lines up with the panel's foot.
+
+The band carries one mark: the logo mark (eagle, mountain and people, `public/BetterDavaoCity-mark.svg`, used as a CSS mask) as a silhouette in white at 10%. It is anchored to the bottom edge of the band at the right of the left column, 17rem tall on phones, 24rem from md and 32rem from lg, and sits behind the text. White text over it stays above 4.5:1. It is the only image on the band: no textures, patterns or contour lines. Below, sections are stacked with 2.5rem gaps on phones and 3.5rem from md. A tinted band adds the same 2.5rem / 3.5rem of padding above and below its content. On the home page "Browse by topic" sits on a Navy Wash band and "Spotted something wrong?" on a Royal Wash band; the sections between stay white, so the page alternates.
 
 Inside a section the rows are ruled, not boxed. Rows run to the section's edges with no side padding, use 0.875rem to 1rem of vertical padding, and are at least 64px tall when they are tappable. "Davao at a glance" is 2 columns on phones and 4 from lg, and the verb tabs are a fixed 3 × 2 grid. Two-column ruled lists (from md) are separated by a 2.5rem column gap, not a rule. Topic cards are a grid of 1 column, 2 from 640px and 3 from lg, with 0.75rem gaps (1rem from md). On the Hotlines page each row has the office in an 18rem left column (from md) and its numbers wrapping across the rest of the row.
 
-On phones, the hotline bar becomes a full-width white 911 button over three city numbers, the masthead keeps the wordmark and a Menu button, the header search moves to the top of the mobile menu, and the lead sheet stacks above the task section.
+On phones, the hotline bar becomes a full-width white 911 button over three city numbers, the masthead keeps the logo and a Menu button, the header search moves to the top of the mobile menu, and the white task panel stacks under the search, still on the blue band.
 
 ## Elevation & Depth
 
-The board is flat. There are no box shadows and no gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead, hotline red for the 911 block, night navy for the footer), 1px and 3px navy rules, and pale full-bleed tints for whole sections. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth.
+The board is flat. There are no box shadows and no gradients anywhere. Depth comes from three things only: a solid colour field (royal blue for the lead and page heads, hotline red for the 911 block, night navy for the footer), 1px and 3px navy rules, and pale full-bleed tints for whole sections. The two inset shadows in the code (the gold nav underline and the gold Search hover rule) are drawn rules, not depth. The page head's wide blue box-shadow, clipped to its own height, only paints the band out to the screen edges without widening the page; it is a fill, not depth. The eagle silhouette on the home band is a flat white mark, not depth either.
 
 ### Named Rules
 
@@ -339,7 +341,7 @@ The board is flat. There are no box shadows and no gradients anywhere. Depth com
 
 ## Shapes
 
-Corners are square or nearly square. Section heads, rows, bands and tabs have no radius. Controls and small surfaces use 4px: buttons, the search fields, the tab grid, the text-size group, the Menu button, dropdowns, hotline call buttons, topic cards, the 911 block and the notice panel. Lines are drawn with rules: a 3px Board Navy rule opens each section, page header and guide, 1px Navy Rule lines split rows and close lists, and a 3px royal-blue rule sits over the footer. The 10px topic swatch is a hard square. Guide step numbers sit in 4px-radius squares, and guide list bullets are 6px hard squares.
+Corners are square or nearly square. Section heads, rows, bands and tabs have no radius. Controls and small surfaces use 4px: the home task panel, buttons, the search fields, the tab grid, the text-size group, the Menu button, dropdowns, hotline call buttons, topic cards, the 911 block and the notice panel. Lines are drawn with rules: a 3px Board Navy rule opens each section and guide, 1px Navy Rule lines split rows and close lists, and a 3px royal-blue rule sits over the footer. The 10px topic swatch is a hard square. Guide step numbers sit in 4px-radius squares, and guide list bullets are 6px hard squares.
 
 ### Named Rules
 
@@ -389,7 +391,7 @@ The topic index on the home page and on /services (`ServicesSection`).
 
 ### Verb Tabs
 
-A 3 × 2 grid of tabs under the "I want to…" section head, in a 1px Board Navy box with 4px corners and ruled inside in Navy Rule. Unselected tabs are white with navy semibold text and turn Royal Wash on hover. The selected tab is solid Royal Blue with white text. They follow WAI-ARIA tabs (arrow keys, Home and End).
+A 3 × 2 grid of tabs under the "I want to…" head, which sits in the white task panel on the blue band without its own 3px rule, in a 1px Board Navy box with 4px corners and ruled inside in Navy Rule. Unselected tabs are white with navy semibold text and turn Royal Wash on hover. The selected tab is solid Royal Blue with white text. They follow WAI-ARIA tabs (arrow keys, Home and End). Every verb's panel is laid out in the same grid cell and only the selected one is visible (the others are `visibility: hidden`, so they are out of the tab order and the accessibility tree). The panel therefore always takes the height of the tallest verb, and the lead band keeps one height whichever tab is picked; a verb with fewer tasks leaves white space under its rows.
 
 ### Task Rows
 
@@ -399,10 +401,11 @@ A three-column grid under the tabs: a 10px swatch, the task title (Figtree semib
 
 The head of every inner page (`PageHeader`): listings, topics, government sections, nested indexes, Hotlines and Officials.
 
-- **Order:** breadcrumbs, then a 3px Board Navy rule across the full width, then the page's h1 with 1.25rem (1.5rem from md) of space above it.
-- **Title:** the Headline style in Board Navy, balanced.
-- **Lead (optional):** 1rem (1.125rem from md) at line-height 1.625 in Navy Slate, max 62ch.
-- **Meta (optional):** one line of measured mono slugs in Navy Muted (counts, dates), wrapping with 1rem gaps. Never a label above the title.
+- **Order:** breadcrumbs on white, then a full-bleed Royal Blue band holding the page's h1, with 2rem of padding above and below (3rem from md). The band's text lines up with the container. It has no navy rule above it.
+- **Title:** the Headline style in white, balanced, max 22ch.
+- **Lead (optional):** 1rem (1.125rem from md) at line-height 1.625 in Royal Wash (primary-50), max 62ch.
+- **Meta (optional):** one line of measured mono slugs in primary-100 (counts, dates), wrapping with 1rem gaps. Never a label above the title.
+- **Guide pages** keep their own white head under a 3px Board Navy rule (see Guide Layout).
 
 ### Ruled List
 
@@ -460,10 +463,10 @@ The view switch above every guide table (`TableWithToggle`). Phones open in list
 ### Navigation
 
 - **Hotline bar:** solid Hotline Red across the top on every page. White call chips use deep red text and 4px corners. City numbers are set as slugs. Focus rings inside it are white.
-- **Masthead:** white, sticky, with a 1px Board Navy rule below. It holds the wordmark at 800 weight, Figtree semibold links in Navy Slate that turn Royal Blue on hover, a gold 3px underline on the active link, and dropdowns with a 1px navy border and 4px corners. From lg the header search and the text-size control sit on the right. The "Independent guide / Not the City Government" line lives in the hero's bottom slug row at every width, not in the masthead.
+- **Masthead:** white, sticky, with a 1px Board Navy rule below. It holds the logo (`BetterDavaoCity-logo-stacked.svg`, 3.5rem tall, 4rem from lg; where the space left by the Menu button is under 9.5rem, the same image cropped to the mark alone at 3rem), Figtree semibold links in Navy Slate that turn Royal Blue on hover, a gold 3px underline on the active link, and dropdowns with a 1px navy border and 4px corners. From lg the header search and the text-size control sit on the right. The "Independent guide / Not the City Government" line lives in the hero's bottom slug row at every width, not in the masthead.
 - **Text-size control:** three joined 44 × 40px options (A, A+, A++) in a 1px navy box with 4px corners. The active option is solid Board Navy.
 - **Info strip:** a white row of slugs under a 1px Navy Rule line: the exchange rate (rotating, with a pause button), the temperature and Philippine time.
-- **Footer:** Night Navy with a 3px Royal Blue top rule. Column headings are white slugs over a 1px Navy Slate rule. Links are Navy Rule colour, turn white on hover, and are at least 44px tall.
+- **Footer:** Night Navy with a 3px Royal Blue top rule. It opens with the white logo (`BetterDavaoCity-logo-stacked-white.svg`, 4rem tall). Column headings are white slugs over a 1px Navy Slate rule. Links are Navy Rule colour, turn white on hover, and are at least 44px tall.
 
 ## Do's and Don'ts
 

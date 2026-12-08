@@ -240,12 +240,12 @@ body {
 }
 
 /* ── Site container ───────────────────────────────────────── */
-/* One measure for every band: capped at 80rem so lines and cards never
+/* One measure for every band: capped at 88rem so lines and cards never
    stretch to the monitor's edges, with side padding that grows with the
    screen. Full-bleed pieces inside it use -mx-5 sm:-mx-8 to escape. */
 @utility site-container {
   width: 100%;
-  max-width: 80rem;
+  max-width: 88rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 

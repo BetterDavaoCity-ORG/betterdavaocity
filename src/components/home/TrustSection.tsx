@@ -10,7 +10,7 @@ export default function TrustSection() {
     >
       <div className="site-container">
         <SheetBand id="trust-title" title="Spotted something wrong?" />
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-5 md:gap-10 items-center pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-5 md:gap-10 items-start pt-2">
           <p className="text-base md:text-lg leading-relaxed text-navy-800 max-w-[60ch]">
             Offices change fees, requirements and phone numbers. If something
             here is outdated, tell us and a volunteer will correct it.

@@ -6,7 +6,6 @@ import { mainNavigation } from '../../data/navigation';
 import { NAVBAR_HOTLINES as HOTLINES } from '../../data/hotlines';
 import InfoStrip from './InfoStrip';
 import TextSizeControl from './TextSizeControl';
-import Wordmark from './Wordmark';
 import HeaderSearch from './HeaderSearch';
 
 const MOBILE_LINK =
@@ -42,7 +41,7 @@ const Navbar: React.FC = () => {
       {/* ── Emergency hotlines: always visible, every breakpoint ── */}
       <div className="bg-hotline text-white" data-hotline-bar>
         {/* Mobile: one big 911 button, three city numbers, then all */}
-        <div className="sm:hidden px-3 pt-2 pb-1">
+        <div className="@container sm:hidden px-3 pt-2 pb-1">
           {featured.map(h => (
             <a
               key={h.number.tel}
@@ -53,16 +52,20 @@ const Navbar: React.FC = () => {
               Call {h.number.number} · Emergency
             </a>
           ))}
-          <ul className="grid grid-cols-3 gap-x-2 mt-1">
+          {/* Three columns while they fit; at large text sizes the numbers
+              stack one per line instead of breaking mid-number. */}
+          <ul className="grid grid-cols-1 @[22rem]:grid-cols-3 gap-x-2 mt-1">
             {others.map(h => (
               <li key={h.number.tel}>
                 <a
                   href={`tel:${h.number.tel}`}
                   aria-label={`Call ${h.label}, ${h.number.number}`}
-                  className="flex flex-col items-center justify-center min-h-11 py-1 text-center text-xs leading-tight hover:underline"
+                  className="flex items-center justify-between gap-3 @[22rem]:flex-col @[22rem]:justify-center @[22rem]:gap-0 min-h-11 py-1 text-center text-xs leading-tight hover:underline"
                 >
                   <span className="font-bold">{shortLabel(h.label)}</span>
-                  <span className="slug">{h.number.number}</span>
+                  <span className="slug whitespace-nowrap tracking-normal">
+                    {h.number.number}
+                  </span>
                 </a>
               </li>
             ))}
@@ -77,7 +80,7 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop: one centered row */}
-        <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5 px-4 py-1.5 text-xs">
+        <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 py-1.5 text-xs">
           <Phone className="h-3.5 w-3.5 mr-1 shrink-0" aria-hidden="true" />
           <span className="slug font-semibold mr-2">Hotlines</span>
           {HOTLINES.map(h =>
@@ -91,23 +94,16 @@ const Navbar: React.FC = () => {
                 {h.number.number} Emergency
               </a>
             ) : (
-              // Number and its separator stay together; the row wraps
-              // between entries on tablets instead of running off-screen.
-              <span
+              // Entries are spaced, not separated by pipes, so a wrapped row
+              // never ends on a dangling separator.
+              <a
                 key={h.number.tel}
-                className="inline-flex items-center whitespace-nowrap"
+                href={`tel:${h.number.tel}`}
+                className="px-2.5 py-1.5 whitespace-nowrap hover:underline"
               >
-                <a
-                  href={`tel:${h.number.tel}`}
-                  className="px-2.5 py-1.5 hover:underline"
-                >
-                  <span className="font-bold">{shortLabel(h.label)}</span>{' '}
-                  <span className="slug">{h.number.number}</span>
-                </a>
-                <span className="text-red-200 select-none" aria-hidden="true">
-                  |
-                </span>
-              </span>
+                <span className="font-bold">{shortLabel(h.label)}</span>{' '}
+                <span className="slug">{h.number.number}</span>
+              </a>
             )
           )}
           <Link
@@ -126,25 +122,23 @@ const Navbar: React.FC = () => {
       >
         <div className="site-container">
           <div className="flex items-center gap-3 lg:gap-4 xl:gap-6 h-16 lg:h-19">
-            {/* Below lg the logo gets whatever the Menu button leaves. On a
-                small phone at A++ that is too little for even "BetterDavao",
-                so the name hides visually (still read out) and the eagle
-                stays, instead of the name sliding under the Menu button. */}
+            {/* Below lg the logo gets whatever the Menu button leaves. When
+                that is too narrow for the full logo (a small phone at A++),
+                the same image is cropped to its eagle mark, which fills the
+                left 331 of its 801 units, so only one file is downloaded. */}
             <div className="max-lg:@container flex-1 lg:flex-none min-w-0">
               <Link
                 to="/"
-                className="flex w-fit max-w-full items-center gap-2 rounded-md"
+                aria-label={`${import.meta.env.VITE_WEBSITE_URL || 'BetterDavaoCity.org'}, home`}
+                className="flex w-fit max-w-full items-center rounded-md"
               >
                 <img
-                  src="/logo-masthead.png"
+                  src="/BetterDavaoCity-logo-stacked.svg"
                   alt=""
-                  width="160"
-                  height="160"
-                  className="h-10 w-10 lg:h-12 lg:w-12 shrink-0"
+                  width="801"
+                  height="311"
+                  className="h-14 lg:h-16 w-auto @max-[9.5rem]:h-12 @max-[9.5rem]:w-[calc(3rem*331/311)] @max-[9.5rem]:object-cover @max-[9.5rem]:object-left"
                 />
-                <span className="min-w-0 break-words font-extrabold tracking-tight text-navy-900 text-base lg:text-lg xl:text-xl leading-tight @max-[8.75rem]:sr-only">
-                  <Wordmark name={import.meta.env.VITE_WEBSITE_URL} />
-                </span>
               </Link>
             </div>
 

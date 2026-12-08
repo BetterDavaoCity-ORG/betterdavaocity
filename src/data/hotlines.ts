@@ -64,7 +64,7 @@ export const HOTLINE_CATEGORIES: HotlineCategory[] = [
     ],
   },
   {
-    category: 'LGU Inquires, Reports, Suggestions',
+    category: 'LGU Inquiries, Reports, Suggestions',
     icon: 'Building2',
     hotlines: [
       {

@@ -158,7 +158,7 @@ export default function InfoStrip() {
                   ? 'Resume rotating exchange rates'
                   : 'Pause rotating exchange rates'
               }
-              className="inline-flex items-center justify-center h-8 w-8 rounded-sm text-navy-500 hover:text-navy-900 hover:bg-primary-50 transition-colors"
+              className="inline-flex items-center justify-center size-11 -my-3 rounded-sm text-navy-500 hover:text-navy-900 hover:bg-primary-50 transition-colors"
             >
               {paused ? (
                 <Play className="h-3 w-3" aria-hidden="true" />

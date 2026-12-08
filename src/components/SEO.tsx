@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { useLocation } from 'react-router-dom';
 
 interface SEOProps {
   title?: string;
@@ -19,6 +20,7 @@ export default function SEO({
   type = 'website',
   siteName = import.meta.env.VITE_WEBSITE_URL || 'Local Government Website',
 }: SEOProps) {
+  const { pathname } = useLocation();
   const defaultTitle = `${siteName} - Official Government Website`;
   const defaultDescription =
     import.meta.env.VITE_SITE_DESCRIPTION ||
@@ -30,9 +32,22 @@ export default function SEO({
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
   const fullDescription = description || defaultDescription;
   const fullKeywords = keywords || defaultKeywords;
-  const fullUrl = url || import.meta.env.VITE_WEBSITE_URL || '';
-  const fullImage =
-    image || import.meta.env.VITE_OG_IMAGE_URL || `${fullUrl}/og-image.jpg`;
+  // Canonical links and link previews need absolute https URLs, so paths are
+  // resolved against the site's own address. VITE_WEBSITE_URL may be a bare
+  // domain ("BetterDavaoCity.org"); without it, the current origin is used.
+  const siteHost = (import.meta.env.VITE_WEBSITE_URL || '')
+    .replace(/^https?:\/\//, '')
+    .replace(/\/$/, '')
+    .toLowerCase();
+  const siteOrigin = siteHost ? `https://${siteHost}` : window.location.origin;
+  const absolute = (path: string) =>
+    path.startsWith('/') ? `${siteOrigin}${path}` : path;
+  const fullUrl = absolute(url || pathname);
+  const fullImage = absolute(
+    image ||
+      import.meta.env.VITE_OG_IMAGE_URL ||
+      '/link-preview-og-1200x630.png'
+  );
   const twitterHandle = import.meta.env.VITE_TWITTER_HANDLE || '';
 
   return (
@@ -72,26 +87,7 @@ export default function SEO({
 
       {/* Canonical URL */}
       <link rel="canonical" href={fullUrl} />
-
-      {/* Favicon */}
-      <link rel="icon" type="image/x-icon" href="/davao_city_icon.ico" />
-      <link
-        rel="apple-touch-icon"
-        sizes="180x180"
-        href="/apple-touch-icon.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href="/favicon-32x32.png"
-      />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="16x16"
-        href="/favicon-16x16.png"
-      />
+      {/* Favicons and the iOS home-screen icon are set once in index.html. */}
     </Helmet>
   );
 }

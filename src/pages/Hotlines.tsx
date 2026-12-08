@@ -40,7 +40,7 @@ const Hotlines: React.FC = () => {
                 page, stays visible; a white ring there would not. */}
             <a
               href={`tel:${featuredHotline.numbers[0].tel}`}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 rounded-sm bg-hotline px-5 py-5 md:px-8 md:py-6 text-white transition-colors hover:bg-hotline-deep"
+              className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 rounded-sm bg-hotline px-5 py-5 md:px-8 md:py-6 text-white transition-colors hover:bg-hotline-deep"
             >
               <span className="min-w-0">
                 <span className="block text-lg md:text-xl font-bold leading-snug">

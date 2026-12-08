@@ -1,11 +1,14 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import PageHeader from '../ui/PageHeader';
 import SheetBand from '../ui/SheetBand';
 import { threadClass } from '../../lib/threads';
 import { cn } from '../../lib/utils';
 import { getAllServicePages, serviceCategories } from '../../data/yamlLoader';
+
+/** Columns the closing tile spans at lg (3 columns), by topics % 3. */
+const LG_FILL_SPAN = ['lg:col-span-3', 'lg:col-span-2', 'lg:col-span-1'];
 
 /**
  * The topic index: a 3-column grid of thin-bordered topic cards, each with
@@ -31,7 +34,13 @@ export default function ServicesSection({
     return counts;
   }, []);
 
-  const categories = serviceCategories.categories;
+  // Topics with guides come first, so a resident's first taps land on
+  // something to read. Order within each group follows services.yaml.
+  const categories = [...serviceCategories.categories].sort(
+    (a, b) =>
+      Number((guideCounts[b.slug] ?? 0) > 0) -
+      Number((guideCounts[a.slug] ?? 0) > 0)
+  );
   const total = Object.values(guideCounts).reduce((a, b) => a + b, 0);
 
   return (
@@ -106,7 +115,7 @@ export default function ServicesSection({
                         : 'Being written'}
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-semibold text-primary-700 group-hover:underline underline-offset-4">
-                      Explore
+                      {count > 0 ? 'Explore' : 'See planned guides'}
                       <ArrowRight
                         className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
                         aria-hidden="true"
@@ -117,16 +126,55 @@ export default function ServicesSection({
               </li>
             );
           })}
-        </ul>
-        {headingLevel === 2 && (
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-1.5 min-h-11 mt-4 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+          {/* Fills the rest of the last row, whatever the number of topics,
+              with a way out for residents whose topic isn't listed. */}
+          <li
+            className={cn(
+              categories.length % 2 === 0 ? 'sm:col-span-2' : 'sm:col-span-1',
+              LG_FILL_SPAN[categories.length % 3]
+            )}
           >
-            All services and guides
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        )}
+            <div className="flex h-full flex-col justify-between gap-4 rounded-sm border border-navy-200 bg-primary-50 p-5">
+              <div>
+                <h3 className="text-lg font-bold leading-snug text-navy-900">
+                  Can't find your topic?
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-navy-700">
+                  {headingLevel === 2 ? (
+                    "Browse every guide, or call the city if it's urgent."
+                  ) : (
+                    <>
+                      {/* Below lg the header search lives in the menu. */}
+                      <span className="lg:hidden">Open Menu to search</span>
+                      <span className="hidden lg:inline">
+                        Use the search at the top of the page
+                      </span>
+                      , or call the city if it's urgent.
+                    </>
+                  )}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                {headingLevel === 2 && (
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                  >
+                    All services and guides
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
+                <Link
+                  to="/hotlines"
+                  className="inline-flex items-center gap-2 min-h-11 font-semibold text-hotline-deep underline-offset-4 hover:underline"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call a hotline
+                </Link>
+              </div>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   );

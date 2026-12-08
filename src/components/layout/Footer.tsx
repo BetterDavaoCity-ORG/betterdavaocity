@@ -3,7 +3,6 @@ import { footerNavigation } from '../../data/navigation';
 import { REPO_URL } from '../../data/repo';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Wordmark from './Wordmark';
 
 const FOOTER_LINK =
   'inline-flex items-center min-h-11 text-navy-200 hover:text-white hover:underline underline-offset-4 text-sm transition-colors';
@@ -19,21 +18,17 @@ const Footer: React.FC = () => {
       <div className="site-container pt-12 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img
-                src="/logo-footer.png"
-                alt=""
-                width="214"
-                height="160"
-                decoding="async"
-                className="h-12 w-auto"
-              />
-              <span className="min-w-0 break-words font-bold tracking-tight text-white text-lg leading-tight">
-                <Wordmark name={import.meta.env.VITE_WEBSITE_URL} />
-              </span>
-            </div>
+            <img
+              src="/BetterDavaoCity-logo-stacked-white.svg"
+              alt={import.meta.env.VITE_WEBSITE_URL || 'BetterDavaoCity.org'}
+              width="801"
+              height="311"
+              loading="lazy"
+              decoding="async"
+              className="mb-4 h-16 w-auto max-w-full"
+            />
             <p className="text-navy-200 text-sm max-w-xs">
-              An independent, community-run guide to Davao City government
+              An independent, community-run portal to Davao City government
               services. Not affiliated with the City Government of Davao.
             </p>
           </div>

@@ -252,10 +252,10 @@ function PersonRow({
         className="bg-navy-50 text-navy-700 border border-navy-200"
       />
       <div className="min-w-0">
-        <p className="text-sm text-navy-700">{role}</p>
         <h3 className="text-lg font-bold text-navy-900 leading-snug text-balance break-words">
           {name}
         </h3>
+        <p className="text-sm text-navy-700">{role}</p>
         {phones.length > 0 && (
           <ul className="mt-2 space-y-0.5 text-sm text-navy-700">
             {phones.map(line => (

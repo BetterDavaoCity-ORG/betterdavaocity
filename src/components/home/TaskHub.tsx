@@ -21,7 +21,7 @@ export default function TaskHub() {
   if (verbs.length === 0) return null;
 
   const tabId = (i: number) => `${baseId}-tab-${i}`;
-  const panelId = `${baseId}-panel`;
+  const panelId = (i: number) => `${baseId}-panel-${i}`;
   const current = verbs[active];
 
   const focusTab = (i: number) => {
@@ -52,13 +52,13 @@ export default function TaskHub() {
     <section
       id="tasks"
       aria-labelledby={`${baseId}-title`}
-      className="flex flex-col bg-white pt-8 sm:pt-6 lg:pt-0 lg:pl-10"
+      className="flex flex-col rounded-sm bg-white px-5 pb-5 pt-2 sm:px-6 sm:pb-6"
     >
       <SheetBand
         id={`${baseId}-title`}
         title="I want to…"
         slug={`${count} ${count === 1 ? 'guide' : 'guides'}`}
-        className="lg:border-t-0"
+        className="border-t-0"
       />
 
       <div
@@ -78,7 +78,7 @@ export default function TaskHub() {
               type="button"
               role="tab"
               aria-selected={selected}
-              aria-controls={panelId}
+              aria-controls={panelId(i)}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={e => onKeyDown(e, i)}
@@ -96,42 +96,52 @@ export default function TaskHub() {
         })}
       </div>
 
-      <div
-        id={panelId}
-        role="tabpanel"
-        aria-labelledby={tabId(active)}
-        className="flex-1"
-      >
-        <ul>
-          {current.tasks.map(task => (
-            <li key={task.href} className="border-b border-navy-200">
-              <Link
-                to={task.href}
-                className="group grid grid-cols-[0.625rem_1fr_auto] items-center gap-x-3.5 gap-y-1 min-h-16 py-3.5"
-              >
-                <span
-                  className={cn('size-2.5', threadClass(task.categorySlug))}
-                  aria-hidden="true"
-                />
-                <span className="font-semibold text-base sm:text-lg leading-snug text-navy-900 group-hover:text-primary-700 group-hover:underline underline-offset-4">
-                  {task.label}
-                </span>
-                <ArrowRight
-                  className="h-5 w-5 text-primary-600 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-                {task.description && (
-                  <span className="col-start-2 hidden sm:block text-sm leading-snug text-navy-700">
-                    {task.description}
-                  </span>
-                )}
-                <span className="col-start-2 slug text-navy-500">
-                  {task.categoryName}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      {/* Every verb's panel is laid out in the same grid cell and only the
+          active one is visible, so the panel always takes the height of the
+          tallest verb and the lead does not jump when a tab changes. Hidden
+          panels use visibility, which also takes them out of the tab order
+          and the accessibility tree. */}
+      <div className="grid flex-1">
+        {verbs.map((verb, i) => (
+          <div
+            key={verb.id}
+            id={panelId(i)}
+            role="tabpanel"
+            aria-labelledby={tabId(i)}
+            className={cn('[grid-area:1/1]', i !== active && 'invisible')}
+          >
+            <ul>
+              {verb.tasks.map(task => (
+                <li key={task.href} className="border-b border-navy-200">
+                  <Link
+                    to={task.href}
+                    className="group grid grid-cols-[0.625rem_1fr_auto] items-center gap-x-3.5 gap-y-1 min-h-16 py-3.5"
+                  >
+                    <span
+                      className={cn('size-2.5', threadClass(task.categorySlug))}
+                      aria-hidden="true"
+                    />
+                    <span className="font-semibold text-base sm:text-lg leading-snug text-navy-900 group-hover:text-primary-700 group-hover:underline underline-offset-4">
+                      {task.label}
+                    </span>
+                    <ArrowRight
+                      className="h-5 w-5 text-primary-600 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                    {task.description && (
+                      <span className="col-start-2 hidden sm:block text-sm leading-snug text-navy-700">
+                        {task.description}
+                      </span>
+                    )}
+                    <span className="col-start-2 slug text-navy-500">
+                      {task.categoryName}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-4">

@@ -473,7 +473,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The lead sheet's question only. 3rem from md; display-phone (2.5rem) below md. Max 11ch, widening to 14ch from lg."
+        "purpose": "The home lead's question only. 3rem from md; display-phone (2.5rem) below md. Max 11ch, widening to 14ch from lg."
       },
       "display-phone": {
         "displayName": "Display (phones)",
@@ -582,7 +582,7 @@
       "name": "Search Field",
       "kind": "input",
       "refersTo": "input-search",
-      "description": "Flat white field joined to the navy Search button on the royal-blue lead sheet; gold rule on button hover.",
+      "description": "Flat white field joined to the navy Search button on the royal-blue lead band; gold rule on button hover.",
       "html": "<div class=\"ds-search-ground\"><form class=\"ds-search\" role=\"search\" onsubmit=\"return false\"><span class=\"ds-search-field\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-search-input\" type=\"search\" placeholder=\"e.g. permit, scholarship\" aria-label=\"Search services\"></span><button class=\"ds-search-btn\" type=\"submit\">Search</button></form></div>",
       "css": ".ds-search-ground { background: var(--color-primary-600, #1d4ed8); padding: 1.5rem; } .ds-search { display: flex; } .ds-search-field { position: relative; flex: 1; min-width: 0; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-navy-500, #4a5a80); pointer-events: none; } .ds-search-input { width: 100%; height: 52px; padding: 0 12px 0 40px; border: 0; border-radius: 4px 0 0 4px; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 400 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-search-input::placeholder { color: var(--color-navy-500, #4a5a80); } .ds-search-input:focus { outline: none; } .ds-search-input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } .ds-search-btn { height: 52px; padding: 0 1.75rem; border: 0; border-radius: 0 4px 4px 0; background: var(--color-navy-900, #0b1f4d); color: #fff; font: 700 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; } .ds-search-btn:hover { background: var(--color-navy-800, #142755); box-shadow: inset 0 -3px 0 var(--color-accent-500, #d4af37); } .ds-search-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
     },
@@ -659,9 +659,9 @@
     {
       "name": "Page Header",
       "kind": "custom",
-      "description": "Inner-page and guide head: breadcrumbs, 3px navy rule, bold h1 (1.875rem, 3rem from md), optional lead and optional measured mono meta line.",
+      "description": "Inner-page head: breadcrumbs on white, then a full-bleed Royal Blue band holding a white bold h1 (1.875rem, 3rem from md), an optional lead in primary-50 and an optional measured mono meta line in primary-100. Guide pages keep their own white head under a 3px navy rule.",
       "html": "<header class=\"ds-ph\"><nav class=\"ds-ph-crumbs\" aria-label=\"Breadcrumb\"><a href=\"#\">Home</a> / <a href=\"#\">Services</a></nav><div class=\"ds-ph-rule\"><h1 class=\"ds-ph-title\">Business and Livelihood</h1><p class=\"ds-ph-lead\">What permits and clearances you need, and where to pay taxes or renew permits.</p><p class=\"ds-ph-meta\">4 guides · 2 being written</p></div></header>",
-      "css": ".ds-ph { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-ph-crumbs { margin-bottom: 1rem; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-ph-crumbs a { color: var(--color-primary-700, #1a3fb0); text-underline-offset: 4px; } .ds-ph-crumbs a:hover { color: var(--color-primary-900, #132a6b); } .ds-ph-crumbs a:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-ph-rule { border-top: 3px solid var(--color-navy-900, #0b1f4d); padding-top: 1.25rem; } .ds-ph-title { margin: 0; max-width: 22ch; font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; } .ds-ph-lead { margin: 0.75rem 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.625; color: var(--color-navy-700, #1f3260); } .ds-ph-meta { margin: 1rem 0 0; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (min-width: 768px) { .ds-ph-rule { padding-top: 1.5rem; } .ds-ph-title { font-size: 3rem; } .ds-ph-lead { margin-top: 1rem; font-size: 1.125rem; } }"
+      "css": ".ds-ph { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-ph-crumbs { margin-bottom: 1rem; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-ph-crumbs a { color: var(--color-primary-700, #1a3fb0); text-underline-offset: 4px; } .ds-ph-crumbs a:hover { color: var(--color-primary-900, #132a6b); } .ds-ph-crumbs a:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-ph-rule { background: var(--color-primary-600, #1d4ed8); color: #fff; padding: 2rem 1.25rem; } .ds-ph-title { margin: 0; max-width: 22ch; font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; } .ds-ph-lead { margin: 0.75rem 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.625; color: var(--color-primary-50, #eef3ff); } .ds-ph-meta { margin: 1.25rem 0 0; color: var(--color-primary-100, #dbe5ff); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (min-width: 768px) { .ds-ph-rule { padding: 3rem 1.25rem; } .ds-ph-title { font-size: 3rem; } .ds-ph-lead { margin-top: 1rem; font-size: 1.125rem; } }"
     },
     {
       "name": "Ruled List",
@@ -696,10 +696,10 @@
   ],
   "narrative": {
     "northStar": "The Posted Board",
-    "overview": "The site is a ruled civic board, and each section on it is open, not boxed. A section starts with a 3px navy rule. Under the rule sit the section's own heading in bold Figtree and, when there is something to count, one measured slug on the right. The rows below are split by 1px pale navy rules, and the list ends in one more. Sections sit inside one 80rem container. The lead is a solid royal-blue sheet that holds the page's question, its search and pill quick links. On the home page, whole sections sometimes sit on a full-bleed pale tint so the page alternates white and tinted. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.\n\nThe board is civic, not newspaper costume. There is no serif, there are no columns of body text and there is no fake newsprint. It is also not a hero banner over a grid of tiles. The look is flat civic tech: Figtree for everything people read, JetBrains Mono only for things that were measured, like counts, figures, phone numbers and dates. Davao's own colour comes in as data: each service topic keeps one small swatch, taken mostly from the artwork \"Davao's Golden Time of 2021\".\n\nThe audience is residents on cheap phones and slow data, including seniors and readers with low literacy. Density is moderate, tap targets are at least 44px, every figure uses tabular digits, and every type size is set in rem so the A / A+ / A++ switch scales the whole page.",
+    "overview": "The site is a ruled civic board, and each section on it is open, not boxed. A section starts with a 3px navy rule. Under the rule sit the section's own heading in bold Figtree and, when there is something to count, one measured slug on the right. The rows below are split by 1px pale navy rules, and the list ends in one more. Sections sit inside one 88rem container. The lead is a full-bleed royal-blue band that holds the page's question, its search and pill quick links, and every inner page opens on the same blue band with its title. On the home page, whole sections sometimes sit on a full-bleed pale tint so the page alternates white and tinted. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.\n\nThe board is civic, not newspaper costume. There is no serif, there are no columns of body text and there is no fake newsprint. It is also not a hero banner over a grid of tiles. The look is flat civic tech: Figtree for everything people read, JetBrains Mono only for things that were measured, like counts, figures, phone numbers and dates. Davao's own colour comes in as data: each service topic keeps one small swatch, taken mostly from the artwork \"Davao's Golden Time of 2021\".\n\nThe audience is residents on cheap phones and slow data, including seniors and readers with low literacy. Density is moderate, tap targets are at least 44px, every figure uses tabular digits, and every type size is set in rem so the A / A+ / A++ switch scales the whole page.",
     "keyCharacteristics": [
       "Sections are open: a 3px navy rule and the section's real heading, then rows split by 1px pale navy rules.",
-      "Royal blue is the lead sheet and the only action colour.",
+      "Royal blue is the lead band, the inner page heads and the only action colour.",
       "Flat: no shadows, no gradients. Corners are 4px or less, apart from the hero's pill quick links.",
       "Section tints are full-bleed bands for whole sections, used sparingly.",
       "JetBrains Mono slugs are for measured data only.",
@@ -749,7 +749,7 @@
       },
       {
         "name": "The Bold Not Black Rule",
-        "body": "Headings are 700. Size and tight tracking make them strong; 800 stays with the wordmark and the hotline figures.",
+        "body": "Headings are 700. Size and tight tracking make them strong; 800 stays with the hotline figures.",
         "section": "typography"
       },
       {

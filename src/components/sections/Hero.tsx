@@ -60,10 +60,17 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="flex flex-col bg-primary-600 text-white -mx-5 sm:mx-0"
+      className="relative isolate flex flex-col text-white lg:self-stretch"
       data-dark-surface
     >
-      <div className="flex-1 px-5 sm:px-8 lg:px-10 pt-7 pb-8 md:pt-10 md:pb-10">
+      {/* The site's eagle mark as a faint white silhouette anchored to the
+          band's bottom edge. The logo's alpha is used as a mask. At 10% white
+          the white text over it stays above 4.5:1. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -z-10 right-0 -bottom-8 md:-bottom-10 lg:-bottom-12 aspect-[331/311] h-[17rem] md:h-[24rem] lg:h-[32rem] bg-white/10 [mask-image:url(/BetterDavaoCity-mark.svg)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:bottom_right]"
+      />
+      <div className="flex-1 pb-8 lg:pt-2">
         <h1
           id="hero-title"
           className="text-[2.5rem] leading-[1.05] md:text-5xl font-bold tracking-[-0.025em] text-balance max-w-[11ch] lg:max-w-[14ch]"
@@ -72,22 +79,27 @@ export default function Hero() {
         </h1>
         <p className="mt-4 md:mt-5 text-base md:text-lg leading-relaxed text-primary-50 max-w-[46ch]">
           Lumad, Visayan, Tagalog, Ilocano, Muslim and many more call Davao
-          home. This guide is for all of us: city services in plain language,
+          home. This portal is for all of us: city services in plain language,
           linked to the official source.
         </p>
-        <ul
-          className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-sm text-primary-100"
-          aria-label="Greetings in Davao's languages"
-        >
-          {GREETINGS.map(g => (
-            <li key={g.code}>
-              <span lang={g.code} className="font-semibold text-white">
-                {g.text}
-              </span>
-              <span className="sr-only"> ({g.lang})</span>
-            </li>
-          ))}
-        </ul>
+        {/* A thin rule divides the greetings. The list is pulled left by one
+            gap plus the rule's width and clipped, so the rule before the
+            first greeting on each line is hidden, even when it wraps. */}
+        <div className="mt-3 overflow-hidden">
+          <ul
+            className="flex flex-wrap gap-y-1 -ml-[calc(0.75rem+1px)] text-sm text-primary-100"
+            aria-label="Greetings in Davao's languages"
+          >
+            {GREETINGS.map(g => (
+              <li key={g.code} className="border-l border-primary-300 px-3">
+                <span lang={g.code} className="font-semibold text-white">
+                  {g.text}
+                </span>
+                <span className="sr-only"> ({g.lang})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="mt-7">
           <ServiceSearch />
         </div>
@@ -106,10 +118,10 @@ export default function Hero() {
           </ul>
         </nav>
       </div>
-      <p className="slug flex flex-wrap gap-x-4 gap-y-1 px-5 sm:px-8 lg:px-10 py-3 border-t border-primary-400/60 text-primary-50">
+      <p className="slug flex flex-wrap gap-x-4 gap-y-1 pt-3 border-t border-primary-400/60 text-primary-50">
         <span>{topics} topics</span>
         <span>{guides} guides</span>
-        <span>Independent guide · Not the City Government</span>
+        <span>Independent portal · Not the City Government</span>
       </p>
     </section>
   );

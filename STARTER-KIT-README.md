@@ -101,11 +101,11 @@ See `DESIGN.md` for what each color is used for.
 
 #### Update Logo and Images
 
-- Replace `public/logo.svg` with your government logo
-- Update `public/favicon.ico` with your government's favicon
+- Replace the logo files `public/BetterDavaoCity-logo-stacked.svg` (masthead), `public/BetterDavaoCity-logo-stacked-white.svg` (footer) and `public/BetterDavaoCity-mark.svg` (home hero silhouette) with your own, or update the paths in `Navbar.tsx`, `Footer.tsx` and `Hero.tsx`
+- Update `public/favicon.ico`, `public/favicon.svg` and `public/apple-touch-icon.png` (180×180) with your government's icon
 - Add your government's images to `public/images/`
-- Create a custom Open Graph image (`public/og-image.jpg`) for social media sharing
-- Use `public/og-image-template.html` as a starting point for your OG image
+- Create a 1200×630 Open Graph image for social media sharing (the default is `public/link-preview-og-1200x630.png`); `public/og-image-template.html` is a starting point
+- Update the static `og:*` and `twitter:*` tags in `index.html` with your site's address. Facebook, Messenger and Viber read only these, not the tags added by JavaScript
 
 ### 2. Content Configuration
 
