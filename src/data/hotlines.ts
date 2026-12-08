@@ -92,6 +92,7 @@ export const HOTLINE_CATEGORIES: HotlineCategory[] = [
         label: 'Davao City Disaster Radio',
         numbers: [
           { number: '0961 834 0359', tel: '09618340359', navbar: true },
+          { number: '0916 906 7134', tel: '09169067134' },
           { number: '0992 891 1074', tel: '09928911074' },
           { number: '(082) 298 8781', tel: '0822988781' },
         ],
