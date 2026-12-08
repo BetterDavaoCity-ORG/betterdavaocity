@@ -37,7 +37,7 @@ The CAgrO issues licenses and permits under the city's Comprehensive Fisheries O
 - Community Tax Certificate (cedula)
 - Your previous fishing license, if you are renewing
 
-**Boat registration certificate** (for motorized or non-motorized boats or bancas of **3 gross tons or less**). Fee: **₱50.00 non-motorized, ₱75.00 motorized**. The CAgrO inspects and measures the boat and checks its color coding. Bring:
+**Boat registration certificate** (for motorized or non-motorized boats or bancas of **3 gross tons or less**). Fee: **₱50.00 non-motorized, ₱70–75 motorized** (confirm with the CAgrO). The CAgrO inspects and measures the boat and checks its color coding. Bring:
 
 - The accomplished registration form
 - Proof that you are in the Registry of Fisherfolk
@@ -74,4 +74,4 @@ Fees: fish cages ₱1,000.00 per 100 sq.m. or fraction; seaweed farming ₱20.00
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Agriculturist's Office services, pp. 122-123, 129-146, 149-157 and 163-165; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news on onsite fishing license drives, [January 2025](https://davaocity.gov.ph/agriculture/cagro-fishing-license-boat-registration-continues/) and [February 2026](https://davaocity.gov.ph/agriculture/davao-city-urges-fisherfolk-to-secure-licenses/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Agriculturist's Office services, pp. 122-123, 129-146, 149-157 and 163-165; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news on onsite fishing license drives, [January 2025](https://davaocity.gov.ph/agriculture/cagro-fishing-license-boat-registration-continues/) and [February 2026](https://davaocity.gov.ph/agriculture/davao-city-urges-fisherfolk-to-secure-licenses/). Last verified: 2026-12-09._
