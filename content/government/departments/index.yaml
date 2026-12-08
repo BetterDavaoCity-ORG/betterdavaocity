@@ -34,10 +34,17 @@ sources:
 
 pages:
   # ---------------------------------------------------------------- permits
-  # Merge unconfirmed: see "Needs verification" in docs/data-sources.md.
+  # The Directory's Business Permits and Licenses Division: the 2024 Citizen's
+  # Charter lists the Bureau's business permits under "City Mayor's Office -
+  # Permits & Licenses Division" (see docs/data-sources.md).
   - name: 'Business Bureau'
     slug: 'business-bureau'
-    aliases: ['Business Permits and Licenses Division', 'BPLD']
+    aliases:
+      [
+        'Business Permits and Licenses Division',
+        'Permits & Licenses Division',
+        'BPLD',
+      ]
     group: 'permits'
     topic: 'business'
     description: "Issues and renews business permits (Mayor's Permits)."
@@ -59,7 +66,8 @@ pages:
     acronym: 'CTO'
     group: 'permits'
     topic: 'business'
-    officePage: 'https://davaocity.gov.ph/city-treasurers-office/'
+    description: 'Collects real property tax, business taxes and fees, market fees, and issues community tax certificates (cedula).'
+    officePage: 'https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/'
     heads:
       - name: 'Atty. Lawrence D. Bantiding'
         position: 'City Treasurer'
@@ -68,6 +76,10 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 232 or 382'
+      # From the office's City page ("225-02-00 (hotline)"), not the Directory.
+      - display: '(082) 225-0200'
+        tel: '+63822250200'
+        note: 'hotline'
 
   - name: "City Assessor's Office"
     slug: 'city-assessors-office'
@@ -84,8 +96,9 @@ pages:
 
   - name: "City Civil Registrar's Office"
     slug: 'city-civil-registrars-office'
-    aliases: ["Civil Registrar's Office"]
+    aliases: ["Civil Registrar's Office", 'CCRO', 'civil registry']
     group: 'permits'
+    description: 'Registers births, marriages and deaths, issues marriage licenses and copies of civil registry documents, and handles corrections.'
     officePage: 'https://davaocity.gov.ph/city-civil-registrars-office/'
     heads:
       - name: 'Atty. Leo Anthony R. Braceros'

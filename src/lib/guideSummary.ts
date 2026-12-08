@@ -18,6 +18,18 @@ export interface GuideSummaryData {
     phones?: PhoneLine[];
     /** Makes `value` a link: mailto:, tel: or https:// (opens a new tab). */
     href?: string;
+    /**
+     * Several answers to one label (e.g. two emails), one line each, in
+     * place of `value` (leave it ""). Each line takes its own `href` and
+     * `verified`.
+     */
+    lines?: { value: string; href?: string; verified?: boolean }[];
+    /**
+     * A place name to search in Google Maps, shown as an "Open in Google
+     * Maps" link under `value`. Use a name that lands on one pin (check it
+     * by hand), e.g. "Davao City Hall", not the full street address.
+     */
+    map?: string;
   }[];
   source?: { label: string; url: string };
   action?: { label: string; url: string };

@@ -23,6 +23,7 @@ should trace back to an entry here.
 | [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/)                                   | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `content/government/departments/index.yaml`: office names, `heads` and `contact` for 50 of the Directory's 51 rows (DILG Field Operations Office left out as a national office). `contact` keeps the Directory's text; `phones` splits it into dialable lines with the (082) area code. Its "City Mayor's Office" row (the Chief of Staff) is folded into Office of the City Mayor, and its three City Administrator rows into one office                                                                                                                                                                                                                                                                                                     | 2026-12-07                                   |
 | [Davao City Departments](https://davaocity.gov.ph/departments/)                                                                                                                        | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `index.yaml`: offices missing from the Directory (Business Bureau, Davao City Central 911 Emergency, Peace 911, Office for Senior Citizens Affairs, Educational Benefit System Unit, Lingap, City Information Office, and City Archives and Records Office and Records and Correspondence Division as two offices), the other names in `aliases`, and `officePage` links. Its City Veterinarian's Office link is malformed ("https:https://") and is fixed in `index.yaml`                                                                                                                                                                                                                                                                    | 2026-12-07                                   |
 | City office pages (listed below the table)                                                                                                                                             | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | What each office does, which sets its `group` in `index.yaml`; the City Information Office line (082) 227-2500 in its `phones`; and the head and phone conflicts listed under "Needs verification"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-07                                   |
+| [Citizen's Charter, Revised, Volume I (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf)                        | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | That Business Bureau and the Directory's Business Permits and Licenses Division are one office in `index.yaml`: the charter's "Business Bureau" section lists "Issuance of Business Permit" with "Office or Division: City Mayor's Office - Permits & Licenses Division". It names the City Information Office only as "Office of the City Mayor – City Information Office (CIO)", never the Public Information & Production Division                                                                                                                                                                                                                                                                                                         | 2026-12-08                                   |
 
 City office pages used for `index.yaml` (all Davao City Government, undated,
 footer © 2026; last checked 2026-12-07):
@@ -35,6 +36,23 @@ footer © 2026; last checked 2026-12-07):
   That page and the 2026 renewal notice give other locals for questions
   (380/381; 377, 378, 379, 381). `phones` keeps the Directory's 377/378 and
   adds the Processing page's 380/381 for business permit questions.
+- [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/)
+  (checked 2026-12-08). Source of its office page (`city-treasurers-office.md`
+  and `.json`) and its `description`: services, address (Room 1, City Hall),
+  hours and email, and the "225-02-00 (hotline)" line added to its `phones`.
+  (An older copy at https://davaocity.gov.ph/city-treasurers-office/ is
+  titled "TEST PAGE"; it is not used.)
+- [City Civil Registrar's Office](https://davaocity.gov.ph/city-civil-registrars-office/)
+  (checked 2026-12-08). Source of its office page
+  (`city-civil-registrars-office.md` and `.json`) and its `description`:
+  address, hours, email, Facebook, the service groups and the ₱50.00 BREQS
+  fee (described there as an "NSO service outlet"; the page is undated, so the
+  office page asks residents to confirm it still runs). The full list of services and the district registration extension
+  offices come from the 2024 Citizen's Charter (see the table). Its address
+  ("A. Pichon Magallanes Street") and the Business Bureau's (San Pedro St.)
+  name different streets for the same Sangguniang Panlungsod Building; each is
+  kept as its own City page gives it, by choice. (On Google Maps the building
+  sits between San Pedro St. and Magallanes Street, so both may be right.)
 - [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/)
 - [Ancillary Services Unit](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/)
 - [Vices Regulation Unit](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/)
@@ -43,6 +61,12 @@ footer © 2026; last checked 2026-12-07):
   and its [Public Information & Production page](https://davaocity.gov.ph/departments/public-administration/cmo-public-information-production/)
 - [Public Employment Service Office](https://davaocity.gov.ph/public-employment-and-service-office/)
 - [City Library and Information Center](https://davaocity.gov.ph/davao-city-library-information-center/)
+
+Map links (`map` on an office's "Where" fact) were checked by hand on Google
+Maps on 2026-12-08, each landing on a single pin: "Sangguniang Panlungsod ng
+Dabaw, Davao City" (Business Bureau, City Civil Registrar's Office) and "Davao
+City Hall" (City Treasurer's Office). A full street address can return a list
+of results instead, so use a place name and check it before adding one.
 
 ### Needs verification
 
@@ -63,21 +87,30 @@ empty.
   committee names but no chairs or date. Get the current list from the Office
   of the Sangguniang Panlungsod, then update `chairs` and `COMMITTEES_AS_OF`
   and remove the callout. Checked 2026-12-05: the council's session highlights for January to March 2026 (for example https://sp.davaocity.gov.ph/?p=13904, March 24, 2026) do not list the new chairs.
+- City Civil Registrar's Office email: its own City page
+  (https://davaocity.gov.ph/city-civil-registrars-office/) gives
+  ccrodavaocity@gmail.com; the Departments page
+  (https://davaocity.gov.ph/departments/social-services/civil-registrars-office/)
+  gives lcr@davaocity.gov.ph. Neither is dated (checked 2026-12-08). Both are
+  shown in `city-civil-registrars-office.json`; the davaocity.gov.ph address
+  is taken as verified (official domain), the Gmail one is marked
+  `verified: false`. Ask the office (241-1000 local 364/365) whether the Gmail
+  address is still used, then keep or remove it and remove this item.
 - Land area in `src/data/glance.yaml`: only PhilAtlas gives 2,443.61 km².
   Find a PSA or City Government figure, then set `verified: true`.
 - Davao artwork ("Davao's Golden Time of 2021" by Rembert Vergara Jr.):
   credited by title and artist, but permission to reuse it on this site is
   not recorded. Confirm with the artist or the contest organizer.
-- Merged offices in `content/government/departments/index.yaml`: Business
-  Bureau is taken to be the Directory's Business Permits and Licenses
-  Division, and City Information Office its Public Information & Production
-  Division. Each pair lists the same head and phone line, and the City
-  Information Office's division page sits at the slug
-  `cmo-public-information-production`, but no City page says they are one
-  office. Confirm with the offices. Both entries carry a comment pointing here.
-  Until then the City Information Office shows only local 219 (from its own
-  page), with a `phoneCaveat` naming the Directory's local 264; the division
-  names stay as search `aliases`.
+- Merged office in `content/government/departments/index.yaml`: City
+  Information Office is taken to be the Directory's Public Information &
+  Production Division. Both list Mr. Harvey James C. Lanticse as head, the
+  office's City page sits at the slug `cmo-public-information-production` and
+  gives (082) 227-2500, but no City page or the 2024 Citizen's Charter says
+  they are one office. Confirm with the office. The entry carries a comment
+  pointing here. Until then it shows only local 219 (from its own page), with
+  a `phoneCaveat` naming the Directory's local 264; the division name stays as
+  a search alias. (The Business Bureau merge was confirmed on 2026-12-08 by the
+  Citizen's Charter; see the table.)
 - Phone numbers in `index.yaml` where the Directory and the office's own City
   page disagree; the Directory's number is shown. Public Employment Service
   Office: Directory 225-0198, office page "(028) 233-6890" (the (028) prefix

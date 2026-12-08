@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Room 1, City Hall Building, San Pedro St., Davao City",
+        "map": "Davao City Hall"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "cto@davaocity.gov.ph",
+        "href": "mailto:cto@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "City Treasurer's Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "business",
+      "slug": "apply-for-barangay-clearance-and-mayors-business-permits"
+    },
+    {
+      "category": "business",
+      "slug": "renew-permits-and-pay-local-business-taxes"
+    },
+    {
+      "category": "business",
+      "slug": "rent-stalls-in-public-markets"
+    },
+    {
+      "category": "housing-land-use",
+      "slug": "request-zoning-land-use-or-building-permits"
+    }
+  ]
+}

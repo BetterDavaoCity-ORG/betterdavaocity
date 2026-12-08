@@ -252,12 +252,18 @@ export default function OfficePage({
               {groupOffices.length > 0 && (
                 <RuledList
                   dense
-                  items={groupOffices.map(other => ({
-                    key: other.slug,
-                    title: other.name,
-                    href: officeHref(other),
-                    status: 'Being written',
-                  }))}
+                  items={groupOffices.map(other => {
+                    const href = officeHref(other);
+                    // An office without its own page still has its row in
+                    // the directory, with its phone numbers.
+                    return {
+                      key: other.slug,
+                      title: other.name,
+                      href:
+                        href ?? `/government/departments#office-${other.slug}`,
+                      slug: href ? undefined : 'In the directory',
+                    };
+                  })}
                 />
               )}
               <p className="py-3 text-sm">

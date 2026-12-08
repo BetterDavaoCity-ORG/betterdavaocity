@@ -1,5 +1,5 @@
-import { useId, useMemo } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useId, useMemo } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Search } from 'lucide-react';
 import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
@@ -70,6 +70,9 @@ function OfficeRow({ office }: { office: OfficeEntry }) {
   return (
     <li
       id={`office-${office.slug}`}
+      // Focusable from script only, so a link to #office-{slug} can move
+      // focus to the row it scrolls to.
+      tabIndex={-1}
       className={cn(
         'relative grid grid-cols-1 py-4 border-t border-navy-200 first:border-t-0 scroll-mt-24',
         hasPhones &&
@@ -147,6 +150,27 @@ export default function DepartmentsPage({
   const query = searchParams.get('q') ?? '';
   const filterId = useId();
   const countId = useId();
+  const { hash } = useLocation();
+
+  // React Router does not scroll to a #fragment, and ScrollToTop sends a new
+  // page to the top. A link to an office row (#office-{slug}, from the "More
+  // offices" column) or a group lands on it here instead, once the page is
+  // drawn; scroll-mt-24 keeps the row clear of the sticky header.
+  useEffect(() => {
+    if (!hash) return;
+    // A malformed escape (#office-%E0) makes decodeURIComponent throw; fall
+    // back to the raw fragment rather than blanking the page.
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // Keep the raw fragment.
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ block: 'start' });
+    if (target.tabIndex === -1) target.focus({ preventScroll: true });
+  }, [hash]);
 
   const searchIndex = useMemo(
     () =>

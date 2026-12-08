@@ -426,6 +426,7 @@ The guide's summary section (`GuideSummary`), placed after the guide's intro and
 
 - **Head:** a Section Head titled "At a glance".
 - **Facts:** a definition list. Each fact is a row divided by 1px Navy Rule: the label is a mono slug in Navy Muted in a 9rem column (stacked above the value on phones), and the value is Figtree semibold, 1rem (1.125rem from md), Board Navy.
+- **Map link:** a fact with `map` (office addresses) gets an "Open in Google Maps" text link under its value: a 16px map pin, the underlined label in Royal Blue Deep semibold 1rem and an up-right arrow, at least 44px tall. The `map` value is a place name checked by hand to land on one pin, not the street address.
 - **Footer:** after a 1px Navy Rule line, on white. On the left, a mono "Source" slug beside the source link (Royal Blue Deep, semibold, underlined). On the right, the guide's single action as a primary button with an up-right arrow. On phones the action stacks above the source. A 1px Navy Rule line closes the box.
 
 ### Hotlines Page

@@ -1,8 +1,73 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { GuideSummaryData } from '../lib/guideSummary';
 import { useId } from 'react';
 import PhoneLines from './ui/PhoneLines';
 import SheetBand from './ui/SheetBand';
+
+/** A fact's link, if it is one we allow: https:, mailto: or tel:. */
+function safeHref(href: unknown, label: string): string | undefined {
+  if (href === undefined) return undefined;
+  if (typeof href === 'string' && /^(https:\/\/|mailto:|tel:)/i.test(href)) {
+    return href;
+  }
+  if (import.meta.env.DEV) {
+    console.warn(
+      `Summary fact "${label}": href must start with https://, mailto: or tel:.`
+    );
+  }
+  return undefined;
+}
+
+/** A fact's map search, if it is a non-empty string. */
+function safeMap(map: unknown, label: string): string | undefined {
+  if (map === undefined) return undefined;
+  if (typeof map === 'string' && map.trim()) return map.trim();
+  if (import.meta.env.DEV) {
+    console.warn(`Summary fact "${label}": map must be a place name.`);
+  }
+  return undefined;
+}
+
+/** A fact's text, as a link when it has an allowed `href`. */
+function FactText({
+  value,
+  href: rawHref,
+  label,
+}: {
+  value: string;
+  href?: string;
+  label: string;
+}) {
+  const href = safeHref(rawHref, label);
+  if (!href) return <>{value}</>;
+  const external = href.startsWith('https://');
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="break-words text-primary-700 underline underline-offset-4 hover:text-primary-900"
+    >
+      {value}
+      {external && (
+        <>
+          <ArrowUpRight
+            className="ml-1 inline h-4 w-4 align-[-0.125em]"
+            aria-hidden="true"
+          />
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      )}
+    </a>
+  );
+}
+
+function UnverifiedStamp() {
+  return (
+    <span className="stamp-unverified ml-2 align-middle font-bold">
+      Needs verification
+    </span>
+  );
+}
 
 /**
  * The guide at a glance, as a fact box: where, how long, how much, how long
@@ -26,40 +91,73 @@ export default function GuideSummary({
       <SheetBand id={titleId} title={label} />
       <div className="border-b border-navy-200">
         <dl>
-          {summary.facts.map((fact, i) => (
-            <div
-              key={`${i}-${fact.label}`}
-              className="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-5 gap-y-1 py-3.5 border-t border-navy-200 first:border-t-0"
-            >
-              <dt className="slug text-navy-500 sm:pt-1">{fact.label}</dt>
-              <dd className="text-base md:text-lg leading-relaxed text-navy-900 font-semibold">
-                {fact.phones?.length ? (
-                  <PhoneLines
-                    phones={fact.phones}
-                    label={phoneLabel}
-                    className="-my-3 font-normal"
-                  />
-                ) : fact.href ? (
-                  <a
-                    href={fact.href}
-                    {...(fact.href.startsWith('http')
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className="break-words text-primary-700 underline underline-offset-4 hover:text-primary-900"
-                  >
-                    {fact.value}
-                  </a>
-                ) : (
-                  fact.value
-                )}
-                {fact.verified === false && (
-                  <span className="stamp-unverified ml-2 align-middle font-bold">
-                    Needs verification
-                  </span>
-                )}
-              </dd>
-            </div>
-          ))}
+          {summary.facts.map((fact, i) => {
+            const map = safeMap(fact.map, fact.label);
+            const lines = Array.isArray(fact.lines)
+              ? fact.lines.filter(line => typeof line?.value === 'string')
+              : [];
+            return (
+              <div
+                key={`${i}-${fact.label}`}
+                className="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-5 gap-y-1 py-3.5 border-t border-navy-200 first:border-t-0"
+              >
+                <dt className="slug text-navy-500 sm:pt-1">{fact.label}</dt>
+                <dd className="text-base md:text-lg leading-relaxed text-navy-900 font-semibold">
+                  {fact.phones?.length ? (
+                    <PhoneLines
+                      phones={fact.phones}
+                      label={phoneLabel}
+                      className="-my-3 font-normal"
+                    />
+                  ) : lines.length ? (
+                    // Several answers to one label (two emails): one line
+                    // each, each with its own link and stamp.
+                    <ul className="space-y-1">
+                      {lines.map((line, j) => (
+                        <li key={`${j}-${line.value}`}>
+                          <FactText
+                            value={line.value}
+                            href={line.href}
+                            label={fact.label}
+                          />
+                          {line.verified === false && <UnverifiedStamp />}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <FactText
+                      value={fact.value}
+                      href={fact.href}
+                      label={fact.label}
+                    />
+                  )}
+                  {map && (
+                    // Opens the Maps app on most phones, where residents can get
+                    // directions or share the pin.
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(map)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      // Starts with the visible text, so voice control can
+                      // click it by what it says (WCAG 2.5.3).
+                      aria-label={`Open in Google Maps: ${map} (opens in a new tab)`}
+                      className="mt-1 flex w-fit min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-900"
+                    >
+                      <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="underline underline-offset-4">
+                        Open in Google Maps
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )}
+                  {fact.verified === false && <UnverifiedStamp />}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
         {(summary.source || summary.action) && (
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 py-4 border-t border-navy-200">
