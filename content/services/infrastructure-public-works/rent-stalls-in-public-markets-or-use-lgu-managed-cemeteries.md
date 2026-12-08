@@ -6,7 +6,7 @@ Both services go through the **City Economic Enterprise (CEE)**, which handles l
 
 ## 1) Market Stalls
 
-CEE leases stalls to the public in the city-owned public markets. See [Rent stalls in public markets](/services/business/rent-stalls-in-public-markets) for the raffle process, occupancy fees, monthly rental rates by market class, and payment rules.
+CEE leases stalls to the public in the city-owned public markets. See [Rent stalls in public markets](/services/business/rent-stalls-in-public-markets) for the list of city public markets, the raffle process, occupancy fees, monthly rental rates by market class, and payment rules.
 
 ---
 
@@ -102,6 +102,26 @@ The charter does not say which public cemeteries are "rehabilitated or newly est
 
 ---
 
+## 4) City-Managed Public Cemeteries
+
+According to the City Government's February 2025 report on CEE cemetery operations ([CEE: Cemetery operations collection is up](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/)), the CEE manages ten public cemeteries and one public crematorium:
+
+- **Bunawan Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Calinan Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Ma-a Public Cemetery** (2024 Citizen's Charter, Vol. I, pp. 395-396; [CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Mintal Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Panacan Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Tagakpan Public Cemetery** — newly rehabilitated and opened in May 2024 ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/)); also houses a dedicated **Muslim Cemetery** developed through CEE ([City Council report, November 2026](https://davaocity.gov.ph/local-government/sp-approves-one-time-grave-lot-fee-exempts-indigent-muslims-from-payment/))
+- **Tibungco Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Toril (Lubogan) Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Tugbok Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Wireless Public Cemetery** (2024 Citizen's Charter, Vol. I, pp. 399-400; [CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Davao City Crematorium** — public crematorium managed by CEE ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+
+Ask CEE Cemetery Operations about space availability and which fee category applies to your cemetery. For the list of city-owned public markets, see [Rent stalls in public markets](/services/business/rent-stalls-in-public-markets).
+
+---
+
 ## Contact
 
 - **City Economic Enterprise**
@@ -113,4 +133,4 @@ The charter does not say which public cemeteries are "rehabilitated or newly est
 
 ---
 
-_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Economic Enterprise, Cemetery (pp. 395-400); [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Treasurer's Office, Cemetery Charges and Annex 17 (pp. 201-202), and list of offices (p. 625); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) page. Last verified: 2026-11-28._
+_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Economic Enterprise, Cemetery (pp. 395-400); [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Treasurer's Office, Cemetery Charges and Annex 17 (pp. 201-202), and list of offices (p. 625); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) page; City Government of Davao news: ["CEE: Cemetery operations collection is up"](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/) (February 24, 2025) and ["SP approves one-time grave lot fee, exempts indigent Muslims from payment"](https://davaocity.gov.ph/local-government/sp-approves-one-time-grave-lot-fee-exempts-indigent-muslims-from-payment/) (November 10, 2026). Last verified: 2026-12-09._

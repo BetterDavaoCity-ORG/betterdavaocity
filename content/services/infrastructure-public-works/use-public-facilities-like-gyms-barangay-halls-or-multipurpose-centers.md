@@ -6,7 +6,7 @@ The City Government manages several public facilities, and some can be booked or
 
 ## 1) Davao City Recreation Center (Almendras Gym)
 
-The **City Economic Enterprise (CEE)** leases the **Davao City Recreation Center (DCRC)**, also known as Almendras Gym, at Quezon Boulevard, Barangay 76-A, as a short-term venue for events. Use is either paid, or free of charge with the approval of the City Mayor or an authorized representative (2024 Citizen's Charter, Vol. I, pp. 386-388).
+The **City Economic Enterprise (CEE)** leases the **Davao City Recreation Center (DCRC)**, also known as Almendras Gym, on **Quimpo Boulevard**, as a short-term venue for events. Use is either paid, or free of charge with the approval of the City Mayor or an authorized representative (2024 Citizen's Charter, Vol. I, pp. 386-388; address from Vol. II, p. 625).
 
 **Requirements:**
 
@@ -58,9 +58,22 @@ The charter does not list a city process for using a barangay hall, a multipurpo
 
 ---
 
+## 4) Public Gyms Confirmed in City Sources
+
+Only the Davao City Recreation Center (Almendras Gym) has a published city booking process in the Citizen's Charter. Other public gyms confirmed in official City Government reports as venues for city programs include:
+
+- **Davao City Recreation Center (Almendras Gym)**, Quimpo Boulevard — city-run venue leased by CEE (2024 Citizen's Charter, Vol. I, pp. 386-388; Vol. II, p. 625; see Section 1 above)
+- **Calinan Poblacion Gymnasium (Calinan Gym)**, Calinan District — venue for city events such as CAgrO's Rural Improvement Clubs Achievement Day and PESO job fairs ([CAgrO report, November 2026](https://davaocity.gov.ph/agriculture/cagro-cites-ric-women-for-advancing-davao-citys-agricultural-development/); [2026 job fairs, January 2026](https://davaocity.gov.ph/employment/davao-city-to-boost-employment-drive-via-2026-job-fairs/))
+- **Barangay Mintal Gym**, Mintal — barangay gym used for city programs such as _Aktibo Dabawenyo_ and National Children's Month ([Aktibo Dabawenyo, May 2026](https://davaocity.gov.ph/sports/aktibo-dabawenyo-unlocks-opportunities-for-young-athletes/); [National Children's Month, November 2025](https://davaocity.gov.ph/child-protection/33rd-national-childrens-month-celebration-highlights-campaign-vs-osaec-csaem/))
+
+For Calinan Gym, Barangay Mintal Gym, and other barangay gyms or covered courts, ask the Barangay Hall about booking rules and availability.
+
+---
+
 ## Contact
 
 - **Davao City Recreation Center (Almendras Gym)**, City Economic Enterprise
+  Almendras Gym, Quimpo Boulevard, Davao City
   Phone: (082) 225-0042
 - **City Economic Enterprise**
   Room 15, 2nd Floor, City Hall Building, City Hall Drive, Davao City. Open 8:00 AM – 5:00 PM.
@@ -71,4 +84,4 @@ The charter does not list a city process for using a barangay hall, a multipurpo
 
 ---
 
-_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Economic Enterprise, Leasing of Davao City Recreation Center for Events (pp. 386-388), and City General Services Office, Request for Sound System, Tent or Chairs (p. 468); [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), list of offices (pp. 625-626); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) page. Last verified: 2026-11-28._
+_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Economic Enterprise, Leasing of Davao City Recreation Center for Events (pp. 386-388), and City General Services Office, Request for Sound System, Tent or Chairs (p. 468); [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), list of offices (pp. 625-626); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) page; City Government of Davao news: ["CAgrO cites RIC women for advancing Davao City's agricultural development"](https://davaocity.gov.ph/agriculture/cagro-cites-ric-women-for-advancing-davao-citys-agricultural-development/) (November 19, 2026), ["Aktibo Dabawenyo unlocks opportunities for young athletes"](https://davaocity.gov.ph/sports/aktibo-dabawenyo-unlocks-opportunities-for-young-athletes/) (May 6, 2026), ["Davao City to boost employment drive via 2026 job fairs"](https://davaocity.gov.ph/employment/davao-city-to-boost-employment-drive-via-2026-job-fairs/) (January 27, 2026) and ["33rd National Children's Month celebration highlights campaign vs OSAEC-CSAEM"](https://davaocity.gov.ph/child-protection/33rd-national-childrens-month-celebration-highlights-campaign-vs-osaec-csaem/) (November 3, 2025). Last verified: 2026-12-09._
