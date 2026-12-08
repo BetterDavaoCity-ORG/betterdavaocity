@@ -4,7 +4,7 @@ Illegal dumping, open burning and non-segregation are prohibited under **City Or
 
 ---
 
-## 1) What Is Prohibited (Section 44)
+## What Is Prohibited (Section 44)
 
 Prohibited acts include:
 
@@ -23,7 +23,7 @@ Prohibited acts include:
 
 ---
 
-## 2) How to Report
+## How to Report
 
 Report violations to **CENRO**, the office that enforces the ordinance:
 
@@ -35,7 +35,7 @@ When you report, include the exact location, the type of violation, the date and
 
 ---
 
-## 3) What Happens to a Violator
+## What Happens to a Violator
 
 1. An anti-littering enforcer **apprehends the violator and issues a Citation Ticket**.
 2. The violator attends a mandatory **Solid Waste Management seminar** at the CENRO office, Maa Motorpool.

@@ -4,7 +4,7 @@ The **City Social Welfare and Development Office (CSWDO)** is the city's social 
 
 ---
 
-## 1) CSWDO Programs
+## CSWDO Programs
 
 - **Family Welfare and Community Welfare Programs**
 - **Child and Youth Welfare Programs**, including early childhood care at Child Development Centers
@@ -17,7 +17,7 @@ The **City Social Welfare and Development Office (CSWDO)** is the city's social 
 
 ---
 
-## 2) Support for Families in Crisis
+## Support for Families in Crisis
 
 - **Assistance to Individuals in Crisis Situation (AICS)** for people facing emergencies
 - **Sociocultural and psychosocial support** and capability-building programs, for example for solo parents
@@ -25,7 +25,7 @@ The **City Social Welfare and Development Office (CSWDO)** is the city's social 
 
 ---
 
-## 3) How to Get Help
+## How to Get Help
 
 1. Visit your **CSWDO district office**, or the main office.
 2. Explain your situation. A **social worker** assesses your case.

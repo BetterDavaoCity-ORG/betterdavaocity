@@ -5,19 +5,84 @@
 @source '../node_modules/@bettergov/kapwa/dist';
 @import '@bettergov/kapwa/styles';
 
+/* Self-hosted variable fonts: Figtree for reading and headings, JetBrains
+   Mono for measured labels. One file per subset serves every weight. */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/figtree-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/figtree-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
   --font-serif: Georgia, 'Times New Roman', serif;
 
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #1e40af;
-  --color-primary-600: #1e3a8a;
-  --color-primary-700: #1e306e;
-  --color-primary-800: #172154;
-  --color-primary-900: #0f172a;
+  /* Royal blue: the lead sheet and every action. 600 carries white text
+     at 6.7:1. */
+  --color-primary-50: #eef3ff;
+  --color-primary-100: #dbe5ff;
+  --color-primary-200: #bccdfd;
+  --color-primary-300: #8eabf8;
+  --color-primary-400: #5b82ef;
+  --color-primary-500: #2f5fe3;
+  --color-primary-600: #1d4ed8;
+  --color-primary-700: #1a3fb0;
+  --color-primary-800: #17338a;
+  --color-primary-900: #132a6b;
+
+  /* Navy: header bands, rules, ink and the footer. */
+  --color-navy-50: #f3f6fc;
+  --color-navy-100: #e3e9f6;
+  --color-navy-200: #c9d3ea;
+  --color-navy-300: #9eaed0;
+  --color-navy-400: #6f82ad;
+  --color-navy-500: #4a5a80;
+  --color-navy-600: #34456e;
+  --color-navy-700: #1f3260;
+  --color-navy-800: #142755;
+  --color-navy-900: #0b1f4d;
+  --color-navy-950: #07142f;
 
   --color-secondary-50: #f5efe6;
   --color-secondary-100: #e6dccf;
@@ -91,8 +156,9 @@
   --color-hotline-deep: oklch(50.5% 0.213 27.518);
   --color-white: #ffffff;
 
-  /* Threads: colours sampled from "Davao's Golden Time of 2021" by Rembert Vergara Jr. Woven together
-     they are the Melting Pot band; one thread also marks each service topic. */
+  /* Topic swatches: colours sampled from "Davao's Golden Time of 2021" by
+     Rembert Vergara Jr. Data colours only: a small square beside a topic
+     or people label, never a fill, band or text background. */
   --color-thread-red: #9b2d20;
   --color-thread-amber: #e0a030;
   --color-thread-green: #5b7f2a;
@@ -100,6 +166,10 @@
   --color-thread-teal: #2a7f86;
   --color-thread-indigo: #2b3a8a;
   --color-thread-black: #1b1b1b;
+  /* Added so every topic has its own swatch (not sampled from the artwork). */
+  --color-thread-slate: #5d6b7a;
+  --color-thread-moss: #2f6b45;
+  --color-thread-rust: #c4561c;
 
   --animate-fade-in: fadeIn 0.5s ease-in-out;
   --animate-slide-in: slideIn 0.5s ease-out;
@@ -128,21 +198,54 @@
 }
 
 @theme inline {
+  /* Stacks are defined once, in fonts.css. */
   --font-sans: var(--font-kapwa-sans);
   --font-mono: var(--font-kapwa-mono);
 }
 
+/* Every figure on the site uses aligned-width digits, so counts, fees and
+   phone numbers line up in rows and columns. */
 body {
-  color: var(--color-gray-900);
+  font-family: var(--font-sans);
+  color: var(--color-navy-900);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mono slug: measured data (counts, figures, offices, numbers, dates),
+   never a label above a heading. */
+@utility slug {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section head: a 3px navy rule over the section's own heading, with an
+   optional measured slug on the right. Sections are open, not boxed: rows
+   below it are split by 1px rules. It wraps, so the slug drops below the
+   heading on narrow screens or large text. */
+@utility sheet-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  padding: 0.875rem 0 0.75rem;
+  border-top: 3px solid var(--color-navy-900);
+  color: var(--color-navy-900);
 }
 
 /* ── Site container ───────────────────────────────────────── */
-/* One measure for every band: capped at 80rem so lines and cards never
+/* One measure for every band: capped at 88rem so lines and cards never
    stretch to the monitor's edges, with side padding that grows with the
    screen. Full-bleed pieces inside it use -mx-5 sm:-mx-8 to escape. */
 @utility site-container {
   width: 100%;
-  max-width: 80rem;
+  max-width: 88rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 
@@ -162,40 +265,6 @@ html[data-text-size='lg'] {
 
 html[data-text-size='xl'] {
   font-size: 125%;
-}
-
-/* ── Davao weave ──────────────────────────────────────────── */
-/* Abaca ikat after the Bagobo inabal and Mandaya dagmay: stepped lozenges
-   on hero navy, each in cream, one artwork thread (red, amber, green,
-   orchid, teal) and a gold core, so the band hems the hero and keeps the
-   topic threads. Tile is 100 × 12 units and scales with the band height.
-   Generated: edit colours in the SVG, not by hand per path. */
-.weave {
-  position: relative;
-  height: 0.75rem;
-  background-color: var(--color-primary-600);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' shape-rendering='crispEdges'%3E%3Cpath fill='%231e3a8a' d='M0 0h100v12H0z'/%3E%3Cpath fill='%23f5efe6' d='M8 1h4v1h-4zM6 2h8v1h-8zM4 3h12v1h-12zM2 4h16v1h-16zM0 5h20v1h-20zM0 6h20v1h-20zM2 7h16v1h-16zM4 8h12v1h-12zM6 9h8v1h-8zM8 10h4v1h-4z'/%3E%3Cpath fill='%239b2d20' d='M8 2h4v1h-4zM6 3h8v1h-8zM4 4h12v1h-12zM2 5h16v1h-16zM2 6h16v1h-16zM4 7h12v1h-12zM6 8h8v1h-8zM8 9h4v1h-4z'/%3E%3Cpath fill='%231e3a8a' d='M8 3h4v1h-4zM6 4h8v1h-8zM4 5h12v1h-12zM4 6h12v1h-12zM6 7h8v1h-8zM8 8h4v1h-4z'/%3E%3Cpath fill='%23d4af37' d='M8 4h4v1h-4zM6 5h8v1h-8zM6 6h8v1h-8zM8 7h4v1h-4z'/%3E%3Cpath fill='%23f5efe6' d='M28 1h4v1h-4zM26 2h8v1h-8zM24 3h12v1h-12zM22 4h16v1h-16zM20 5h20v1h-20zM20 6h20v1h-20zM22 7h16v1h-16zM24 8h12v1h-12zM26 9h8v1h-8zM28 10h4v1h-4z'/%3E%3Cpath fill='%23e0a030' d='M28 2h4v1h-4zM26 3h8v1h-8zM24 4h12v1h-12zM22 5h16v1h-16zM22 6h16v1h-16zM24 7h12v1h-12zM26 8h8v1h-8zM28 9h4v1h-4z'/%3E%3Cpath fill='%231e3a8a' d='M28 3h4v1h-4zM26 4h8v1h-8zM24 5h12v1h-12zM24 6h12v1h-12zM26 7h8v1h-8zM28 8h4v1h-4z'/%3E%3Cpath fill='%23d4af37' d='M28 4h4v1h-4zM26 5h8v1h-8zM26 6h8v1h-8zM28 7h4v1h-4z'/%3E%3Cpath fill='%23f5efe6' d='M48 1h4v1h-4zM46 2h8v1h-8zM44 3h12v1h-12zM42 4h16v1h-16zM40 5h20v1h-20zM40 6h20v1h-20zM42 7h16v1h-16zM44 8h12v1h-12zM46 9h8v1h-8zM48 10h4v1h-4z'/%3E%3Cpath fill='%235b7f2a' d='M48 2h4v1h-4zM46 3h8v1h-8zM44 4h12v1h-12zM42 5h16v1h-16zM42 6h16v1h-16zM44 7h12v1h-12zM46 8h8v1h-8zM48 9h4v1h-4z'/%3E%3Cpath fill='%231e3a8a' d='M48 3h4v1h-4zM46 4h8v1h-8zM44 5h12v1h-12zM44 6h12v1h-12zM46 7h8v1h-8zM48 8h4v1h-4z'/%3E%3Cpath fill='%23d4af37' d='M48 4h4v1h-4zM46 5h8v1h-8zM46 6h8v1h-8zM48 7h4v1h-4z'/%3E%3Cpath fill='%23f5efe6' d='M68 1h4v1h-4zM66 2h8v1h-8zM64 3h12v1h-12zM62 4h16v1h-16zM60 5h20v1h-20zM60 6h20v1h-20zM62 7h16v1h-16zM64 8h12v1h-12zM66 9h8v1h-8zM68 10h4v1h-4z'/%3E%3Cpath fill='%23c2577f' d='M68 2h4v1h-4zM66 3h8v1h-8zM64 4h12v1h-12zM62 5h16v1h-16zM62 6h16v1h-16zM64 7h12v1h-12zM66 8h8v1h-8zM68 9h4v1h-4z'/%3E%3Cpath fill='%231e3a8a' d='M68 3h4v1h-4zM66 4h8v1h-8zM64 5h12v1h-12zM64 6h12v1h-12zM66 7h8v1h-8zM68 8h4v1h-4z'/%3E%3Cpath fill='%23d4af37' d='M68 4h4v1h-4zM66 5h8v1h-8zM66 6h8v1h-8zM68 7h4v1h-4z'/%3E%3Cpath fill='%23f5efe6' d='M88 1h4v1h-4zM86 2h8v1h-8zM84 3h12v1h-12zM82 4h16v1h-16zM80 5h20v1h-20zM80 6h20v1h-20zM82 7h16v1h-16zM84 8h12v1h-12zM86 9h8v1h-8zM88 10h4v1h-4z'/%3E%3Cpath fill='%232a7f86' d='M88 2h4v1h-4zM86 3h8v1h-8zM84 4h12v1h-12zM82 5h16v1h-16zM82 6h16v1h-16zM84 7h12v1h-12zM86 8h8v1h-8zM88 9h4v1h-4z'/%3E%3Cpath fill='%231e3a8a' d='M88 3h4v1h-4zM86 4h8v1h-8zM84 5h12v1h-12zM84 6h12v1h-12zM86 7h8v1h-8zM88 8h4v1h-4z'/%3E%3Cpath fill='%23d4af37' d='M88 4h4v1h-4zM86 5h8v1h-8zM86 6h8v1h-8zM88 7h4v1h-4z'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: auto 100%;
-}
-
-.weave::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    180deg,
-    transparent 0 1px,
-    rgb(0 0 0 / 0.12) 1px 2px
-  );
-}
-
-.weave-thin {
-  height: 0.375rem;
-}
-
-.weave-thin::after {
-  display: none;
 }
 
 /* ── Guide steps ──────────────────────────────────────────── */
@@ -226,11 +295,12 @@ html[data-text-size='xl'] {
   place-items: center;
   width: 1.875rem;
   height: 1.875rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary-600);
+  border-radius: 4px;
+  background-color: var(--color-navy-900);
   color: var(--color-white);
-  font-weight: 700;
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -240,12 +310,12 @@ html[data-text-size='xl'] {
   left: calc(0.9375rem - 1px);
   top: 1.875rem;
   bottom: 0.125rem;
-  border-left: 2px solid var(--color-primary-100);
+  border-left: 1px solid var(--color-navy-200);
 }
 
 .markdown-content ol > li:last-child::before {
   background-color: var(--color-accent-500);
-  color: var(--color-primary-700);
+  color: var(--color-navy-900);
 }
 
 .markdown-content ul:not(.contains-task-list) > li {
@@ -260,8 +330,7 @@ html[data-text-size='xl'] {
   top: 0.65em;
   width: 0.375rem;
   height: 0.375rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary-500);
+  background-color: var(--color-navy-900);
 }
 
 /* "Needs verification" stays visible as a stamp, never hidden. */
@@ -296,28 +365,37 @@ html[data-text-size='xl'] {
   width: var(--first-col-width, 12rem);
   min-width: var(--first-col-width, 12rem);
   background-color: var(--color-white);
-  border-right: 2px solid var(--color-gray-400);
+  border-right: 1px solid var(--color-navy-900);
+}
+
+/* From tablet up there is room: the first column fits its content. */
+@media (width >= 40rem) {
+  .sticky-table th:first-child,
+  .sticky-table td:first-child {
+    width: auto;
+    max-width: 22rem;
+  }
 }
 
 .sticky-table thead th:first-child {
-  background-color: var(--color-gray-50);
+  background-color: var(--color-navy-50);
 }
 
 .sticky-table tbody tr:hover td:first-child {
-  background-color: var(--color-gray-100);
+  background-color: var(--color-primary-50);
 }
 
 /* ── Browser surfaces ─────────────────────────────────────── */
 
 ::selection {
-  background-color: var(--color-accent-200);
-  color: var(--color-primary-900);
+  background-color: var(--color-primary-100);
+  color: var(--color-navy-900);
 }
 
 html {
   caret-color: var(--color-primary-600);
   text-underline-offset: 0.2em;
-  scrollbar-color: var(--color-primary-300) var(--color-gray-100);
+  scrollbar-color: var(--color-navy-300) var(--color-navy-50);
   accent-color: var(--color-primary-600);
 }
 
@@ -327,7 +405,7 @@ html {
   outline-offset: 2px;
 }
 
-/* On the red hotline band a blue ring disappears; use white. */
+/* On the dark hotline bar a blue ring disappears; use white. */
 [data-hotline-bar] :focus-visible {
   outline-color: var(--color-white);
 }
@@ -354,7 +432,7 @@ h3 {
 
 /* Long-form documents: keep reading lines near 70 characters.
    Tables and rules still use the full width. */
-.markdown-content :where(p, ul, ol, blockquote, h1, h2, h3, h4) {
+.markdown-content :where(p, ul, ol, blockquote) {
   max-width: 72ch;
 }
 

@@ -1,26 +1,29 @@
 import Section from '../components/ui/Section';
-import { useParams, Link } from 'react-router-dom';
-import { Heading } from '../components/ui/Heading';
-import { Text } from '../components/ui/Text';
+import { useParams } from 'react-router-dom';
+import PageHeader from '../components/ui/PageHeader';
+import SheetBand from '../components/ui/SheetBand';
+import RuledList, { type RuledItem } from '../components/ui/RuledList';
 import {
   governmentCategories,
   getCategorySubcategories,
   type Subcategory,
   type CategoryIndex,
 } from '../data/yamlLoader';
-import { getIcon } from '../lib/icons';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
 import SEO from '../components/SEO';
-import { Card, CardContent } from '@bettergov/kapwa/card';
 import { Banner } from '@bettergov/kapwa/banner';
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import {
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
-import OfficialsPage from './OfficialsPage';
-import DepartmentsPage from './DepartmentsPage';
+import { REPO_URL } from '../data/repo';
+
+// The specialized pages render Markdown, so they load on their own and the
+// Government listings never download the Markdown parser.
+const OfficialsPage = lazy(() => import('./OfficialsPage'));
+const DepartmentsPage = lazy(() => import('./DepartmentsPage'));
 
 interface SpecializedCategoryConfig {
   Component: React.ComponentType<{
@@ -70,7 +73,6 @@ const Government: React.FC = () => {
   };
 
   const categoryData = getCategory();
-  const Icon = getIcon(categoryData?.icon);
 
   const specializedConfig = category
     ? SPECIALIZED_CATEGORIES[category]
@@ -116,7 +118,7 @@ const Government: React.FC = () => {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 min-h-12 rounded-lg bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
+            className="mt-4 min-h-12 rounded-sm bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
           >
             Reload the page
           </button>
@@ -129,30 +131,32 @@ const Government: React.FC = () => {
         ? specialized.content
         : null;
 
-    if (loading || !specializedContent) {
-      return (
-        <Section className="py-6 md:py-10">
-          <Breadcrumbs className="mb-8" />
-          <div className="flex justify-center items-center p-8">
-            <Text>Loading...</Text>
-          </div>
-        </Section>
-      );
-    }
+    const loadingView = (
+      <Section className="py-6 md:py-10">
+        <Breadcrumbs className="mb-8" />
+        <p className="slug text-navy-500" role="status">
+          Loading…
+        </p>
+      </Section>
+    );
+
+    if (loading || !specializedContent) return loadingView;
 
     return (
-      <SpecializedCategory
-        markdownContent={specializedContent}
-        breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Government', href: '/government' },
-          {
-            label: specializedContent.title ?? categoryData.category,
-            href: `/government/${category}`,
-          },
-        ]}
-        documentSlug={category as string}
-      />
+      <Suspense fallback={loadingView}>
+        <SpecializedCategory
+          markdownContent={specializedContent}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Government', href: '/government' },
+            {
+              label: specializedContent.title ?? categoryData.category,
+              href: `/government/${category}`,
+            },
+          ]}
+          documentSlug={category as string}
+        />
+      </Suspense>
     );
   }
 
@@ -186,8 +190,12 @@ const Government: React.FC = () => {
     );
   }
 
-  // Cards sit under the index title when there is one; keep the outline nested.
-  const CardTitle = categoryIndex.title ? 'h3' : 'h2';
+  const listItems: RuledItem[] = subcategories.map(sub => ({
+    key: sub.slug,
+    title: sub.name,
+    description: sub.description,
+    href: `/government/${category}/${sub.slug}`,
+  }));
 
   return (
     <>
@@ -196,90 +204,60 @@ const Government: React.FC = () => {
         description={categoryData.description}
         keywords={`${categoryData.category}, government services, public services, local government`}
       />
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs className="mb-8" />
-        {Icon && (
-          <Icon
-            className="h-8 w-8 mb-4 text-primary-600 rounded-md"
-            aria-hidden="true"
-          />
-        )}
-        <Heading>{categoryData.category || category}</Heading>
-        <Text className="text-gray-600 mb-6">{categoryData.description}</Text>
+      <div className="site-container py-6 md:py-10">
+        <PageHeader
+          title={categoryData.category || category}
+          lead={categoryData.description}
+          meta={
+            !loading && subcategories.length > 0 ? (
+              <span>
+                {subcategories.length}{' '}
+                {subcategories.length === 1 ? 'page' : 'pages'}
+              </span>
+            ) : undefined
+          }
+        />
 
         {loading ? (
-          <div className="flex justify-center items-center p-8">
-            <Text>Loading services...</Text>
-          </div>
+          <p className="slug text-navy-500" role="status">
+            Loading pages…
+          </p>
+        ) : subcategories.length === 0 ? (
+          <section aria-labelledby="empty-title">
+            <SheetBand id="empty-title" title="Pages being written" />
+            <p className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
+              No pages in this section yet. Volunteers write each one from
+              official sources.{' '}
+              <a
+                href={`${REPO_URL}/blob/main/CONTENT-GUIDE.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+              >
+                Help write one
+              </a>
+              .
+            </p>
+          </section>
         ) : (
           <>
-            {categoryIndex.title && (
-              <Heading level={2} size={3}>
-                {categoryIndex.title}
-              </Heading>
-            )}
+            <SheetBand
+              title={categoryIndex.title ?? 'Pages in this section'}
+              slug={`${subcategories.length} ${subcategories.length === 1 ? 'page' : 'pages'}`}
+            />
             {categoryIndex.description && (
-              <Text className="text-gray-600 mb-4">
+              <p className="pb-3 text-base text-navy-800 max-w-[65ch]">
                 {categoryIndex.description}
-              </Text>
+              </p>
             )}
-            {categoryIndex.layout === 'grid' ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {subcategories.map(subcategory => (
-                  <Link
-                    key={subcategory.slug}
-                    to={`/government/${category}/${subcategory.slug}`}
-                  >
-                    <Card
-                      hoverable
-                      className="h-full border-t-4 border-primary-500"
-                    >
-                      <CardContent>
-                        <CardTitle className="text-lg font-medium text-gray-900 text-balance">
-                          {subcategory.name}
-                        </CardTitle>
-                        {subcategory.description && (
-                          <p className="mt-2 text-sm text-gray-600">
-                            {subcategory.description}
-                          </p>
-                        )}
-                        <span className="inline-block px-2 py-1 mt-2 text-xs font-medium rounded-sm bg-gray-100 text-gray-800">
-                          {categoryData.category || category}
-                        </span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {subcategories.map(subcategory => (
-                  <Link
-                    key={subcategory.slug}
-                    to={`/government/${category}/${subcategory.slug}`}
-                  >
-                    <Card hoverable className="mb-4">
-                      <CardContent>
-                        <CardTitle className="text-lg font-medium text-gray-900 text-balance">
-                          {subcategory.name}
-                        </CardTitle>
-                        {subcategory.description && (
-                          <p className="mt-2 text-sm text-gray-600">
-                            {subcategory.description}
-                          </p>
-                        )}
-                        <span className="inline-block px-2 py-1 mt-2 text-xs font-medium rounded-sm bg-gray-100 text-gray-800">
-                          {categoryData.category || category}
-                        </span>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            )}
+            <RuledList
+              items={listItems}
+              columns={categoryIndex.layout === 'grid' ? 2 : 1}
+              headingLevel="h3"
+            />
           </>
         )}
-      </Section>
+      </div>
     </>
   );
 };

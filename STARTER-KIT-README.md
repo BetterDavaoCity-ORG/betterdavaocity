@@ -101,11 +101,11 @@ See `DESIGN.md` for what each color is used for.
 
 #### Update Logo and Images
 
-- Replace `public/logo.svg` with your government logo
-- Update `public/favicon.ico` with your government's favicon
+- Replace the logo files `public/BetterDavaoCity-logo-stacked.svg` (masthead), `public/BetterDavaoCity-logo-stacked-white.svg` (footer) and `public/BetterDavaoCity-mark.svg` (home hero silhouette) with your own, or update the paths in `Navbar.tsx`, `Footer.tsx` and `Hero.tsx`
+- Update `public/favicon.ico`, `public/favicon.svg` and `public/apple-touch-icon.png` (180×180) with your government's icon
 - Add your government's images to `public/images/`
-- Create a custom Open Graph image (`public/og-image.jpg`) for social media sharing
-- Use `public/og-image-template.html` as a starting point for your OG image
+- Create a 1200×630 Open Graph image for social media sharing (the default is `public/link-preview-og-1200x630.png`)
+- Update the static `og:*` and `twitter:*` tags in `index.html` with your site's address. Facebook, Messenger and Viber read only these, not the tags added by JavaScript
 
 ### 2. Content Configuration
 
@@ -207,23 +207,14 @@ Brief description of the service.
 
 ### Adding New Languages
 
-1. **Add language to configuration**
-   Edit `src/i18n/languages.ts`:
-
-   ```typescript
-   export const LANGUAGES: Record<LanguageType, LanguageInfo> = {
-     en: { code: 'en', name: 'English', nativeName: 'English' },
-     your_lang: {
-       code: 'your_lang',
-       name: 'Your Language',
-       nativeName: 'Native Name',
-     },
-   };
-   ```
+1. **Check the language type**
+   Make sure its code is in `LanguageType` in `src/types/index.ts`. Common
+   Philippine languages such as `fil` and `ceb` are already listed.
 
 2. **Create translation files**
-   - Copy `src/i18n/locales/en.json` to `src/i18n/locales/your_lang.json`
+   - Copy `src/locales/en/common.json` to `src/locales/your_lang/common.json`
    - Translate all text content
+   - Import it in `src/i18n.ts`, add it to `resources`, and add a language detector (for example `i18next-browser-languagedetector`) in place of the fixed `lng: 'en'`
 
 3. **Update content files**
    - Create translated versions of your content files
@@ -286,20 +277,24 @@ npm run build
 ### Project Structure
 
 ```
+content/                 # Markdown pages and category index.yaml files
+├── government/
+└── services/
 src/
+├── assets/              # Images imported by components
 ├── components/          # Reusable UI components
-│   ├── home/           # Home page components
-│   ├── layout/         # Layout components (Navbar, Footer)
-│   ├── sections/       # Page sections
-│   └── ui/             # Basic UI components
-├── data/               # Content and configuration
-│   ├── content/        # Markdown content files
-│   └── *.yaml          # Configuration files
-├── hooks/              # Custom React hooks
-├── i18n/               # Internationalization
-├── lib/                # Utility functions
-├── pages/              # Page components
-└── types/              # TypeScript type definitions
+│   ├── home/            # Home page components
+│   ├── layout/          # Layout components (Navbar, Footer)
+│   ├── officials/       # Officials page components
+│   ├── sections/        # Page sections
+│   └── ui/              # Basic UI components
+├── data/                # Site data and configuration (*.yaml, *.ts)
+├── hooks/               # Custom React hooks
+├── lib/                 # Utility functions
+├── locales/             # Translation strings (bundled)
+├── pages/               # Page components
+├── types/               # TypeScript type definitions
+└── i18n.ts              # i18next setup
 ```
 
 ## 🤝 Contributing

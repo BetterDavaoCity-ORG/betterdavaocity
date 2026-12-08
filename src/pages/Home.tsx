@@ -11,15 +11,26 @@ const Home: React.FC = () => {
     <>
       <SEO
         title="Home"
-        description="An independent, community-run guide to Davao City government services: what you need, where to go, and how much it costs, with links to official sources."
-        keywords="Davao City, government services, permits, hotlines, community guide"
+        description="An independent, community-run portal to Davao City government services: what you need, where to go, and how much it costs, with links to official sources."
+        keywords="Davao City, government services, permits, hotlines, community portal"
       />
-      <div className="grow">
-        <Hero />
-        <TaskHub />
-        <MeltingPotSection />
+      <div className="grow bg-white">
+        {/* The lead: a full-bleed royal-blue band holding the question and
+            search, with the task panel on white beside it (below it on
+            narrower screens). */}
+        {/* data-dark-surface (white focus rings) sits on Hero alone: the
+            task panel beside it is white. */}
+        <div className="overflow-hidden bg-primary-600">
+          <div className="site-container py-8 md:py-10 lg:py-12">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] items-start lg:items-stretch gap-8 lg:gap-12">
+              <Hero />
+              <TaskHub />
+            </div>
+          </div>
+        </div>
         <AtAGlanceSection />
         <ServicesSection />
+        <MeltingPotSection />
         <TrustSection />
       </div>
     </>

@@ -1,4 +1,6 @@
+import { useId } from 'react';
 import { correctionIssueUrl } from '../data/repo';
+import SheetBand from './ui/SheetBand';
 
 /**
  * The note under every guide and office page: this site is independent,
@@ -13,20 +15,23 @@ export default function IndependentGuideNote({
   /** What to confirm with the official source. */
   confirmWhat?: string;
 }) {
+  const titleId = useId();
   return (
-    <aside className="mt-10 max-w-[72ch] rounded-lg border border-primary-100 bg-primary-50 px-5 py-4 text-base leading-relaxed text-gray-800">
-      <strong className="text-gray-900">This is an independent guide.</strong>{' '}
-      Always confirm {confirmWhat} with the official source linked on this page.
-      Spotted something outdated?{' '}
-      <a
-        href={correctionIssueUrl(pageTitle)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-semibold text-primary-600 underline underline-offset-2"
-      >
-        Report a mistake
-      </a>
-      .
+    <aside aria-labelledby={titleId} className="mt-12">
+      <SheetBand id={titleId} title="This is an independent guide" />
+      <p className="px-4 sm:px-5 py-4 bg-primary-50 rounded-sm text-base leading-relaxed text-navy-800">
+        Always confirm {confirmWhat} with the official source linked on this
+        page. Spotted something outdated?{' '}
+        <a
+          href={correctionIssueUrl(pageTitle)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+        >
+          Report a mistake
+        </a>
+        .
+      </p>
     </aside>
   );
 }

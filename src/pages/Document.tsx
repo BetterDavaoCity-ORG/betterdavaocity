@@ -1,24 +1,24 @@
 import Section from '../components/ui/Section';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
-import { Heading } from '../components/ui/Heading';
-import { Text } from '../components/ui/Text';
-import { Banner } from '@bettergov/kapwa/banner';
-import { Link, useParams } from 'react-router-dom';
+import PageHeader from '../components/ui/PageHeader';
+import SheetBand from '../components/ui/SheetBand';
+import RuledList from '../components/ui/RuledList';
+import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import {
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
 import { createMarkdownComponents } from '../lib/markdownComponents';
-import { Card, CardContent } from '@bettergov/kapwa/card';
+import { stripCitySuffix } from '../lib/utils';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import {
   serviceCategories,
   governmentCategories,
   getCategorySubcategories,
+  getAllServicePages,
   isNestedCategory,
   type Subcategory,
   type CategoryIndex,
@@ -27,6 +27,7 @@ import SEO from '../components/SEO';
 import GuideSummary from '../components/GuideSummary';
 import { getGuideSummary } from '../lib/guideSummary';
 import IndependentGuideNote from '../components/IndependentGuideNote';
+import { threadClass } from '../lib/threads';
 import OfficePage from './OfficePage';
 
 // Maps document slugs to specialized page components.
@@ -67,6 +68,12 @@ export default function Document({
     useState<MarkdownContent | null>(null);
   const [nestedIndex, setNestedIndex] = useState<CategoryIndex | null>(null);
   const [loading, setLoading] = useState(true);
+  // HTML inside Markdown needs rehype-raw, which brings a full HTML parser
+  // (about 45KB gzipped). Only a few guides use HTML (lists inside table
+  // cells), so the parser is fetched only for those.
+  const [rehypePlugins, setRehypePlugins] = useState<Options['rehypePlugins']>(
+    []
+  );
   const [error, setError] = useState<string | null>(null);
 
   const markdownComponents = createMarkdownComponents(
@@ -84,6 +91,9 @@ export default function Document({
       return;
     }
 
+    // A slower, older load must not overwrite the page navigated to since
+    let cancelled = false;
+
     const loadContent = async () => {
       try {
         setLoading(true);
@@ -100,6 +110,7 @@ export default function Document({
         // If the slug maps to its own index, render it as a nested listing
         if (isNestedCategory(documentSlug)) {
           const index = await getCategorySubcategories(documentSlug);
+          if (cancelled) return;
           setNestedIndex(index);
           setBreadcrumbs([
             { label: 'Home', href: '/' },
@@ -121,6 +132,19 @@ export default function Document({
           category,
           categoryType
         );
+        // Any tag, closing tag, comment or doctype. Matching too much only
+        // costs a download; missing one shows raw HTML as text.
+        let plugins: Options['rehypePlugins'] = [];
+        if (/<(?:[a-z]|!|\/)/i.test(content.content)) {
+          try {
+            const { default: rehypeRaw } = await import('rehype-raw');
+            plugins = [rehypeRaw];
+          } catch {
+            // Still show the guide's text if the HTML parser fails to load
+          }
+        }
+        if (cancelled) return;
+        setRehypePlugins(plugins);
         setMarkdownContent(content);
 
         setBreadcrumbs([
@@ -131,26 +155,34 @@ export default function Document({
             href: `${sectionHref}/${category}`,
           },
           {
-            label: content.title ?? documentSlug,
+            label: content.title
+              ? stripCitySuffix(content.title)
+              : documentSlug,
             href: `${sectionHref}/${category}/${documentSlug}`,
           },
         ]);
       } catch (err) {
+        if (cancelled) return;
         setError(
           err instanceof Error ? err.message : 'Failed to load document'
         );
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     loadContent();
+    return () => {
+      cancelled = true;
+    };
   }, [documentSlug, category, categoryType]);
 
   if (loading) {
     return (
       <Section className="py-6 md:py-10">
-        <Banner type="info" description="Loading document..." />
+        <p className="slug text-navy-500" role="status">
+          Loading the guide…
+        </p>
       </Section>
     );
   }
@@ -159,24 +191,43 @@ export default function Document({
     return (
       <Section className="py-6 md:py-10">
         <Breadcrumbs className="mb-6" items={breadcrumbs} />
-        <Banner
-          type="error"
-          title="Document Not Found"
-          description={error}
-          icon
-        />
-        {categoryType === 'government' && category === 'departments' && (
-          // An office without its own page is still in the directory,
-          // with its phone numbers.
-          <p className="mt-4 text-base text-gray-800">
-            <Link
-              to="/government/departments"
-              className="font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-800"
-            >
-              See all departments and offices
-            </Link>
-          </p>
-        )}
+        <section aria-labelledby="not-found-title" className="max-w-[52rem]">
+          <SheetBand id="not-found-title" title="We couldn't open this page" />
+          <div className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
+            <p>
+              The page may have moved, or it hasn't been written yet. If you
+              followed a link from this site, check your connection and reload.
+            </p>
+            <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+              {categoryType === 'government' && category === 'departments' && (
+                // An office without its own page is still in the directory,
+                // with its phone numbers.
+                <Link
+                  to="/government/departments"
+                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                >
+                  See all departments and offices
+                </Link>
+              )}
+              {category && categoryType === 'service' && (
+                <Link
+                  to={`/services/${category}`}
+                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                >
+                  Back to this topic
+                </Link>
+              )}
+              <Link
+                to={categoryType === 'government' ? '/government' : '/services'}
+                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+              >
+                {categoryType === 'government'
+                  ? 'All government pages'
+                  : 'All services'}
+              </Link>
+            </p>
+          </div>
+        </section>
       </Section>
     );
   }
@@ -189,54 +240,26 @@ export default function Document({
           title={documentSlug}
           keywords={`${documentSlug}, government services, local government`}
         />
-        <Section className="py-6 md:py-10">
-          <Breadcrumbs className="mb-6" items={breadcrumbs} />
-          {nestedIndex.title && (
-            <Heading level={1} size={2}>
-              {nestedIndex.title}
-            </Heading>
-          )}
-          {nestedIndex.description && (
-            <Text className="text-gray-600 mb-4">
-              {nestedIndex.description}
-            </Text>
-          )}
-          {nestedIndex.layout === 'grid' ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {nestedPages.map((page, i) => (
-                <Card hoverable key={page.slug ?? i} className="h-full">
-                  <CardContent>
-                    <h2 className="text-lg font-medium text-gray-900 text-balance">
-                      {page.name}
-                    </h2>
-                    {page.description && (
-                      <p className="mt-2 text-sm text-gray-600">
-                        {page.description}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {nestedPages.map((page, i) => (
-                <Card key={page.slug ?? i} className="mb-4">
-                  <CardContent>
-                    <h2 className="text-lg font-medium text-gray-900 text-balance">
-                      {page.name}
-                    </h2>
-                    {page.description && (
-                      <p className="mt-2 text-sm text-gray-600">
-                        {page.description}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </Section>
+        <div className="site-container py-6 md:py-10">
+          <PageHeader
+            breadcrumbs={breadcrumbs}
+            title={nestedIndex.title ?? documentSlug}
+            lead={nestedIndex.description}
+          />
+          <SheetBand
+            title="Pages"
+            slug={`${nestedPages.length} ${nestedPages.length === 1 ? 'page' : 'pages'}`}
+          />
+          <RuledList
+            headingLevel="h2"
+            columns={nestedIndex.layout === 'grid' ? 2 : 1}
+            items={nestedPages.map((page, i) => ({
+              key: page.slug ?? String(i),
+              title: page.name,
+              description: page.description,
+            }))}
+          />
+        </div>
       </>
     );
   }
@@ -244,6 +267,17 @@ export default function Document({
   if (!markdownContent) {
     return null;
   }
+
+  // Other guides in the same service topic, for the side column.
+  const relatedTopic =
+    categoryType === 'service'
+      ? serviceCategories.categories.find(c => c.slug === category)
+      : undefined;
+  const related = relatedTopic
+    ? getAllServicePages().filter(
+        p => p.categorySlug === relatedTopic.slug && p.slug !== documentSlug
+      )
+    : [];
 
   const SpecializedPage =
     SPECIALIZED_PAGES[documentSlug ?? ''] ??
@@ -270,43 +304,72 @@ export default function Document({
         }
         keywords={`${documentSlug}, government services, public services, local government`}
       />
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs className="mb-6" items={breadcrumbs} />
-        <article className="markdown-content">
-          {(() => {
-            const summary = getGuideSummary(markdownContent.data);
-            const md = (text: string) => (
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw]}
-                components={markdownComponents}
-              >
-                {text}
-              </ReactMarkdown>
-            );
-            if (!summary) return md(markdownContent.content);
-            // The summary sits under the title and intro, before the first
-            // section, so the answer comes before the detail.
-            const content = markdownContent.content;
-            const cut = content.search(/\n(?:---\s*\n|## )/);
-            return cut === -1 ? (
-              <>
-                {md(content)}
-                <GuideSummary summary={summary} />
-              </>
-            ) : (
-              <>
-                {md(content.slice(0, cut))}
-                <GuideSummary summary={summary} />
-                {md(content.slice(cut))}
-              </>
-            );
-          })()}
-          <IndependentGuideNote
-            pageTitle={markdownContent.title ?? documentSlug ?? ''}
-          />
-        </article>
-      </Section>
+      <div className="site-container py-6 md:py-10">
+        <Breadcrumbs className="mb-4" items={breadcrumbs} collapseOnPhone />
+        {/* --guide-w is the article's measure: it caps the grid column on lg
+            and the article itself on smaller screens. */}
+        <div className="[--guide-w:52rem] grid grid-cols-1 lg:grid-cols-[minmax(0,var(--guide-w))_18rem] gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6">
+          <article className="markdown-content min-w-0 max-w-[var(--guide-w)]">
+            {(() => {
+              const summary = getGuideSummary(markdownContent.data);
+              const md = (text: string) => (
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  rehypePlugins={rehypePlugins}
+                  components={markdownComponents}
+                >
+                  {text}
+                </ReactMarkdown>
+              );
+              if (!summary) return md(markdownContent.content);
+              // The summary sits under the title and intro, before the first
+              // section, so the answer comes before the detail.
+              const content = markdownContent.content;
+              const cut = content.search(/\n(?:---\s*\n|## )/);
+              return cut === -1 ? (
+                <>
+                  {md(content)}
+                  <GuideSummary summary={summary} />
+                </>
+              ) : (
+                <>
+                  {md(content.slice(0, cut))}
+                  <GuideSummary summary={summary} />
+                  {md(content.slice(cut))}
+                </>
+              );
+            })()}
+            <IndependentGuideNote
+              pageTitle={markdownContent.title ?? documentSlug ?? ''}
+            />
+          </article>
+          {related.length > 0 && relatedTopic && (
+            <aside
+              aria-labelledby="related-title"
+              className="lg:sticky lg:top-24 lg:self-start"
+            >
+              <SheetBand id="related-title" title="More in this topic" />
+              <p className="slug flex items-center gap-2 pb-1 text-navy-600">
+                <span
+                  className={`size-2.5 ${threadClass(relatedTopic.slug)}`}
+                  aria-hidden="true"
+                />
+                {relatedTopic.category}
+              </p>
+              <RuledList
+                items={related.map(page => ({
+                  key: page.slug,
+                  title: page.name,
+                  href: page.hasGuide
+                    ? `/services/${page.categorySlug}/${page.slug}`
+                    : undefined,
+                  status: 'Being written',
+                }))}
+              />
+            </aside>
+          )}
+        </div>
+      </div>
     </>
   );
 }

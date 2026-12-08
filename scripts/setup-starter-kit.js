@@ -104,8 +104,7 @@ async function setupStarterKit() {
     'src/data/government.yaml',
     'src/data/services.yaml',
     'src/data/navigation.ts',
-    'src/i18n/locales/en.json',
-    'src/i18n/locales/fil.json',
+    'src/locales/en/common.json',
     'STARTER-KIT-README.md',
     'CONTENT-GUIDE.md',
     'DEPLOYMENT-GUIDE.md',
@@ -143,7 +142,7 @@ VITE_YOUTUBE_URL="https://youtube.com/your-government"
 # SEO
 VITE_SITE_DESCRIPTION="Official website of ${governmentName}"
 VITE_SITE_KEYWORDS="government, local government, services, ${governmentName.toLowerCase()}"
-VITE_OG_IMAGE_URL="${websiteUrl}/og-image.jpg"
+VITE_OG_IMAGE_URL="${websiteUrl}/link-preview-og-1200x630.png"
 VITE_TWITTER_HANDLE="@your-government"
 
 # Analytics (Optional)

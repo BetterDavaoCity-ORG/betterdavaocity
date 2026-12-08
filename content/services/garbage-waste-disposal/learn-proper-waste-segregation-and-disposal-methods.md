@@ -4,7 +4,7 @@ Segregating waste at the source is **mandatory** in Davao City under **City Ordi
 
 ---
 
-## 1) Waste Categories You Must Separate (Section 11)
+## Waste Categories You Must Separate (Section 11)
 
 | Category                                       | Examples                                                                                                                                                                                                                     | Where it goes                   |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
@@ -17,7 +17,7 @@ See [Dispose of special waste](/services/garbage-waste-disposal/request-special-
 
 ---
 
-## 2) Segregation and Storage
+## Segregation and Storage
 
 - Keep biodegradable, recyclable, residual and special waste **in separate receptacles** (Section 12).
 - Composting is covered by **Section 25 ("Composting by Households")** and **Section 26 ("Composting by Establishment")**.
@@ -26,7 +26,7 @@ See [Dispose of special waste](/services/garbage-waste-disposal/request-special-
 
 ---
 
-## 3) For Business Establishments
+## For Business Establishments
 
 CENRO inspections check that:
 
@@ -38,7 +38,7 @@ The certificate is one of the business permit requirements. See [Check garbage c
 
 ---
 
-## 4) Penalties (Section 44–45, as amended)
+## Penalties (Section 44–45, as amended)
 
 Common violations and penalties:
 

@@ -54,7 +54,7 @@ export default function TextSizeControl({ className }: { className?: string }) {
       role="group"
       aria-label="Text size"
       className={cn(
-        'inline-flex rounded-lg border border-gray-300 overflow-hidden bg-white',
+        'inline-flex rounded-sm border border-navy-900 overflow-hidden bg-white',
         className
       )}
     >
@@ -68,10 +68,10 @@ export default function TextSizeControl({ className }: { className?: string }) {
           className={cn(
             'min-w-11 h-10 px-2 font-bold leading-none transition-colors',
             s.cls,
-            i > 0 && 'border-l border-gray-300',
+            i > 0 && 'border-l border-navy-900',
             size === s.value
-              ? 'bg-primary-800 text-white'
-              : 'text-gray-800 hover:bg-primary-50'
+              ? 'bg-navy-900 text-white'
+              : 'text-navy-900 hover:bg-primary-50'
           )}
         >
           {s.label}

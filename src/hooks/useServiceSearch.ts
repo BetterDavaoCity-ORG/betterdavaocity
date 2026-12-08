@@ -7,6 +7,7 @@ import {
   officeHref,
   officeSearchText,
 } from '../data/yamlLoader';
+import { searchResultsPath } from '../lib/search';
 
 export interface SearchItem {
   id: string;
@@ -99,14 +100,17 @@ export function useServiceSearch() {
   // office directory when only offices match.
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
+    const path = searchResultsPath(query);
+    if (!path) return;
     setShowDropdown(false);
     const matching = allSearchItems.filter(s => s.searchText.includes(needle));
     const onlyOffices =
       matching.length > 0 && matching.every(s => s.type === 'office');
-    const path = onlyOffices ? '/government/departments' : '/services';
-    navigate(`${path}?q=${encodeURIComponent(q)}`);
+    navigate(
+      onlyOffices
+        ? path.replace(/^\/services/, '/government/departments')
+        : path
+    );
   };
 
   const handleSelect = (item: SearchItem) => {

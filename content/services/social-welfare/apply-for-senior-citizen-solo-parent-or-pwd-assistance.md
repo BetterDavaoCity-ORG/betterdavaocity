@@ -4,7 +4,7 @@ The City Government of Davao supports senior citizens, solo parents and persons 
 
 ---
 
-## 1) Senior Citizens
+## Senior Citizens
 
 **Annual Financial Assistance (AFA)**
 
@@ -36,7 +36,7 @@ OSCA checks each senior's address, voter registration and IDs before adding them
 
 ---
 
-## 2) Solo Parents
+## Solo Parents
 
 Under Executive Order No. 25, Series of 2024 (the implementing rules of the city's Solo Parent Ordinance), eligible solo parents receive a **monthly cash subsidy of ₱1,000**.
 
@@ -69,7 +69,7 @@ To receive the subsidy and discounts, the charter also asks for one of these: an
 
 ---
 
-## 3) Persons with Disability (PWDs)
+## Persons with Disability (PWDs)
 
 The **Persons with Disability Affairs Office (PDAO)** issues **PWD ID cards**, which give the **20% discount and VAT exemption** on essential goods and services under Republic Act 10754. The PDAO also offers **legal assistance and free notarization**.
 

@@ -4,7 +4,7 @@ Business permits in Davao City must be renewed every year. You can renew online 
 
 ---
 
-## 1) When to Renew
+## When to Renew
 
 A Business Permit is valid for not more than one year and **expires on December 31**. The 2024 Citizen's Charter says it **must be renewed within the month of January**. For 2026 the renewal period ran **January 5 to 31**, with extra processing sites at Almendras Gym, Gaisano Grand Citygate Mall and district processing sites ([SunStar, January 3, 2026](https://www.sunstar.com.ph/davao/davao-city-sets-jan-5-31business-permit-renewal)). Check with the Business Bureau for this year's dates, sites and hours.
 
@@ -14,7 +14,7 @@ The Business Bureau's officer-in-charge told the City Information Office that re
 
 ---
 
-## 2) Documents for Renewal
+## Documents for Renewal
 
 - BIR Form 2551Q (Quarterly Percentage Tax Return)
 - Financial statement
@@ -36,7 +36,7 @@ If you renew **onsite**, the 2024 Citizen's Charter lists these renewal requirem
 
 **Onsite or online, the Bureau** pre-assesses your documents (about 10 minutes) and tells you if your permit is blocked and which regulatory office's requirements you must meet. Once you have paid, it checks, approves and releases the permit.
 
-## 3) Steps to Renew Online
+## Steps to Renew Online
 
 1. **Register your email address** to get an **access code**. On the portal, choose "Don't have an access code? Get Now!" and enter your registered **Business ID**, as an owner or as a transacting person. If you lost your code, use "Forgot Access Code". If your email on file is out of date, use "Request New/Update Email" and upload the requested IDs and authorization.
 2. **Review your information** and attach the required documents.

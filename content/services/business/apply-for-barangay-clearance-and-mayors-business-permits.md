@@ -4,7 +4,7 @@ New businesses in Davao City apply for a **Mayor's Permit** through the **Busine
 
 ---
 
-## 1) Get Your Business Barangay Clearance First
+## Get Your Business Barangay Clearance First
 
 The Business Barangay Clearance is a required upload for a new application. Get it from the **Barangay Hall** where your business will operate. The Online BPLS form asks you to select the barangay "indicated on Barangay Clearance", so the two must match.
 
@@ -12,7 +12,7 @@ Barangay requirements and fees are set by each barangay. Ask your Barangay Hall 
 
 ---
 
-## 2) Documents
+## Documents
 
 Which list to follow depends on how you apply.
 
@@ -53,7 +53,7 @@ The 2024 Citizen's Charter lists these documents for a **new** permit:
 
 **Validity:** a Business Permit is valid for not more than one year and expires on **December 31** of the year of issuance.
 
-## 3) Steps to Apply Online
+## Steps to Apply Online
 
 1. Fill out the **online application form** at [appbts.davaocity.gov.ph](https://appbts.davaocity.gov.ph/) and attach your documents. You will enter your ownership type (sole proprietorship, corporation, partnership or cooperative), business address, floor area, number of employees, and up to five business activities with their capital.
 2. Review everything carefully. **Once your application is verified, you can no longer update the form.**
@@ -68,7 +68,7 @@ The 2024 Citizen's Charter puts the Business Bureau's own processing at about **
 
 ---
 
-## 4) Other Requirements to Prepare
+## Other Requirements to Prepare
 
 - **Solid Waste Management Certificate:** every business permit applicant must attend CENRO's Solid Waste Management orientation and obtain this certificate. For a low-risk establishment the certificate fee is ₱500. See [Garbage collection and pickup](/services/garbage-waste-disposal/check-garbage-collection-schedules-and-request-pickup).
 

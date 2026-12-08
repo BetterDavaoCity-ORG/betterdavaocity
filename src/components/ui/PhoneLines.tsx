@@ -23,14 +23,14 @@ export default function PhoneLines({
 }: PhoneLinesProps) {
   if (phones.length === 0) return null;
   return (
-    <ul className={cn('text-sm text-gray-700', className)}>
+    <ul className={cn('text-sm text-navy-700', className)}>
       {phones.map((line, i) => (
         // The same trunk line can repeat with a different local.
         <li key={`${line.tel}-${i}`} className="flex items-start gap-1.5">
           {/* Lines up with the number: the link's 0.75rem padding plus
               half the gap between the 1.25rem line and the 1em icon. */}
           <Phone
-            className="h-[1em] w-[1em] mt-[0.94rem] shrink-0"
+            className="h-[1em] w-[1em] mt-[0.94rem] shrink-0 text-hotline"
             aria-hidden="true"
           />
           <span>
@@ -45,7 +45,7 @@ export default function PhoneLines({
                     ? `Call ${label}: ${line.display}${line.note ? `, ${line.note}` : ''}`
                     : undefined
                 }
-                className="relative z-10 inline-block py-3 font-semibold tabular-nums text-primary-600 underline underline-offset-2 hover:text-primary-800"
+                className="relative z-10 inline-block py-3 font-mono font-medium tabular-nums text-navy-900 underline decoration-navy-200 underline-offset-4 hover:text-primary-700 hover:decoration-primary-700"
               >
                 {line.display}
               </a>

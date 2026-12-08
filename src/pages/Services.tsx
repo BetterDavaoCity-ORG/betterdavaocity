@@ -1,21 +1,25 @@
 import { useMemo } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import {
+  useParams,
+  useSearchParams,
+  useNavigate,
+  Link,
+} from 'react-router-dom';
 import { Banner } from '@bettergov/kapwa/banner';
 import Section from '../components/ui/Section';
-import { Heading } from '../components/ui/Heading';
-import { Text } from '../components/ui/Text';
+import PageHeader from '../components/ui/PageHeader';
+import SheetBand from '../components/ui/SheetBand';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import ServicesSection from '../components/home/ServicesSection';
 import SEO from '../components/SEO';
 import ServiceList from '../components/ServiceList';
 import { serviceCategories, getAllServicePages } from '../data/yamlLoader';
-import { getIcon } from '../lib/icons';
-import { threadClass } from '../lib/threads';
-import { cn } from '../lib/utils';
+import { searchResultsPath } from '../lib/search';
 
 const Services: React.FC = () => {
   const { category } = useParams();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const query = (searchParams.get('q') ?? '').trim();
   const allPages = useMemo(() => getAllServicePages(), []);
 
@@ -34,38 +38,66 @@ const Services: React.FC = () => {
     return (
       <>
         <SEO title={`Search: ${query}`} />
-        <Section className="py-6 md:py-10">
-          <Breadcrumbs
-            className="mb-6"
-            items={[
+        <div className="site-container py-6 md:py-10">
+          <PageHeader
+            breadcrumbs={[
               { label: 'Home', href: '/' },
               { label: 'Services', href: '/services' },
               { label: 'Search' },
             ]}
+            title={<>Results for “{query}”</>}
           />
-          <Heading level={1} size={2}>
-            Results for “{query}”
-          </Heading>
-          <Text className="text-gray-700 mb-6 max-w-none" size="md">
-            {matches.length === 0
-              ? 'No service matches that yet.'
-              : `${matches.length} ${matches.length === 1 ? 'service' : 'services'} found.`}
-          </Text>
+          <form
+            role="search"
+            onSubmit={e => {
+              e.preventDefault();
+              const path = searchResultsPath(
+                new FormData(e.currentTarget).get('q')
+              );
+              if (path) navigate(path);
+            }}
+            className="flex max-w-xl mb-8 border border-navy-900 rounded-sm overflow-hidden"
+          >
+            <label htmlFor="search-again" className="sr-only">
+              Search services
+            </label>
+            <input
+              id="search-again"
+              key={query}
+              name="q"
+              type="search"
+              defaultValue={query}
+              className="flex-1 min-w-0 h-12 px-4 text-base text-navy-900 bg-white focus:outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500"
+            />
+            <button
+              type="submit"
+              className="shrink-0 h-12 px-5 bg-navy-900 text-white font-bold hover:bg-navy-800"
+            >
+              Search
+            </button>
+          </form>
           {matches.length > 0 ? (
-            <ServiceList pages={matches} showCategory />
+            <>
+              <SheetBand
+                title="Matching services"
+                slug={`${matches.length} found`}
+              />
+              <ServiceList pages={matches} showCategory />
+            </>
           ) : (
-            <p className="text-base text-gray-800">
-              Try a shorter word, such as “permit” or “senior”, or{' '}
+            <p className="text-base md:text-lg text-navy-800 max-w-[60ch]">
+              No service matches that yet. Try a shorter word, such as “permit”
+              or “senior”, or{' '}
               <Link
                 to="/services"
-                className="font-semibold text-primary-600 underline underline-offset-2"
+                className="font-semibold text-primary-700 underline underline-offset-4"
               >
                 browse all topics
               </Link>
               .
             </p>
           )}
-        </Section>
+        </div>
       </>
     );
   }
@@ -103,7 +135,6 @@ const Services: React.FC = () => {
 
   const pages = allPages.filter(p => p.categorySlug === category);
   const written = pages.filter(p => p.hasGuide).length;
-  const Icon = getIcon(categoryData.icon);
 
   return (
     <>
@@ -112,48 +143,34 @@ const Services: React.FC = () => {
         description={categoryData.description}
         keywords={`${categoryData.category}, Davao City, government services`}
       />
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs
-          className="mb-6"
-          items={[
+      <div className="site-container py-6 md:py-10">
+        <PageHeader
+          breadcrumbs={[
             { label: 'Home', href: '/' },
             { label: 'Services', href: '/services' },
             { label: categoryData.category },
           ]}
-        />
-        <div className="flex items-center gap-3 mb-3">
-          {Icon && (
-            <span className="relative grid place-items-center h-11 w-11 shrink-0 rounded-md bg-primary-100 text-primary-600">
-              <Icon className="h-6 w-6" aria-hidden="true" />
-              <span
-                className={cn(
-                  'absolute -bottom-0.5 left-1.5 right-1.5 h-1 rounded-full',
-                  threadClass(categoryData.slug)
-                )}
-                aria-hidden="true"
-              />
+          title={categoryData.category}
+          lead={categoryData.description}
+          meta={
+            <span>
+              {written === pages.length
+                ? `${pages.length} ${pages.length === 1 ? 'guide' : 'guides'}`
+                : `${written} of ${pages.length} guides written`}
             </span>
-          )}
-          <Heading level={1} size={2} className="mb-0">
-            {categoryData.category}
-          </Heading>
-        </div>
-        <Text className="text-gray-700 mb-2 max-w-[65ch]">
-          {categoryData.description}
-        </Text>
-        <p className="text-sm text-gray-700 mb-6">
-          {written === pages.length
-            ? `${pages.length} ${pages.length === 1 ? 'guide' : 'guides'}`
-            : `${written} of ${pages.length} guides written so far`}
-        </p>
+          }
+        />
         {pages.length > 0 ? (
-          <ServiceList pages={pages} />
+          <>
+            <SheetBand title="Guides in this topic" />
+            <ServiceList pages={pages} />
+          </>
         ) : (
-          <p className="text-base text-gray-800">
+          <p className="text-base text-navy-800">
             No services are listed for this topic yet.
           </p>
         )}
-      </Section>
+      </div>
     </>
   );
 };

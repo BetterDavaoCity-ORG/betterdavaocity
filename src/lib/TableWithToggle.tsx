@@ -150,30 +150,40 @@ export const TableWithToggle = ({
 
   return (
     <div className="-mx-5 sm:mx-0 mb-6">
-      {/* View Toggle Buttons */}
-      <div className="flex justify-end mb-4 gap-2 px-5 sm:px-0">
-        <button
-          onClick={() => setViewMode('table')}
-          className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 ${
-            viewMode === 'table'
-              ? 'bg-primary-600 text-white'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-          }`}
+      {/* View toggle: one segmented control, flat and ruled. */}
+      <div className="flex justify-end mb-3 px-5 sm:px-0">
+        <div
+          role="group"
+          aria-label="Show this table as"
+          className="inline-flex rounded-sm border border-navy-900 overflow-hidden [&>button+button]:border-l [&>button+button]:border-navy-900"
         >
-          <Table size={16} />
-          Table
-        </button>
-        <button
-          onClick={() => setViewMode('list')}
-          className={`px-3 py-2 text-sm font-medium rounded-md transition-colors flex items-center gap-2 ${
-            viewMode === 'list'
-              ? 'bg-primary-600 text-white'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-          }`}
-        >
-          <List size={16} />
-          List
-        </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('table')}
+            aria-pressed={viewMode === 'table'}
+            className={`inline-flex items-center gap-2 min-h-10 px-3 text-sm font-semibold transition-colors ${
+              viewMode === 'table'
+                ? 'bg-navy-900 text-white'
+                : 'bg-white text-navy-900 hover:bg-primary-50'
+            }`}
+          >
+            <Table size={16} aria-hidden="true" />
+            Table
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('list')}
+            aria-pressed={viewMode === 'list'}
+            className={`inline-flex items-center gap-2 min-h-10 px-3 text-sm font-semibold transition-colors ${
+              viewMode === 'list'
+                ? 'bg-navy-900 text-white'
+                : 'bg-white text-navy-900 hover:bg-primary-50'
+            }`}
+          >
+            <List size={16} aria-hidden="true" />
+            List
+          </button>
+        </div>
       </div>
 
       {viewMode === 'table' ? (
@@ -191,47 +201,32 @@ export const TableWithToggle = ({
           </table>
         </div>
       ) : (
-        <div className="divide-y divide-gray-200 border-y border-gray-200">
+        <div className="divide-y divide-navy-200 border-y border-navy-900">
           {tableData?.rows && tableData.rows.length > 0 ? (
             tableData.rows.map((row, index) => (
               <div key={index} className="py-4 px-5 sm:px-0">
-                <div className="grid gap-3">
+                <dl className="grid gap-3">
                   {tableData.headers.map((header, headerIndex) => (
                     <div
                       key={headerIndex}
-                      className="flex flex-col sm:flex-row sm:items-center"
+                      className="flex flex-col sm:flex-row sm:items-baseline"
                     >
-                      <div className="font-semibold text-gray-800 text-sm mb-1 sm:mb-0 sm:w-1/3 sm:pr-4">
-                        {header}:
-                      </div>
-                      <div className="text-gray-700 text-sm sm:w-2/3 [&_li]:!text-sm [&_p]:!text-sm">
+                      <dt className="slug text-navy-500 mb-1 sm:mb-0 sm:w-1/3 sm:pr-4">
+                        {header}
+                      </dt>
+                      <dd className="text-navy-800 text-base sm:w-2/3 [&_li]:!text-base [&_p]:!text-base [&_p]:!mb-0">
                         {row[headerIndex] ?? ''}
-                      </div>
+                      </dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               </div>
             ))
           ) : (
-            <div className="bg-warning-50 border border-warning-200 rounded-lg p-4 mx-2 sm:mx-0">
-              <div className="text-warning-800 text-sm">
-                <strong>Debug Info:</strong>
-                <br />
-                Headers: {JSON.stringify(tableData?.headers || [])}
-                <br />
-                Rows: {JSON.stringify(tableData?.rows || [])}
-                <br />
-                Children type: {typeof children}
-                <br />
-                Children is array: {Array.isArray(children) ? 'Yes' : 'No'}
-                <br />
-                Children length:{' '}
-                {Array.isArray(children) ? children.length : 'N/A'}
-                <br />
-                <br />
-                <strong>Check browser console for detailed parsing logs</strong>
-              </div>
-            </div>
+            <p className="py-4 px-5 sm:px-0 text-base text-navy-800">
+              This table can't be shown as a list. Switch back to the table
+              view.
+            </p>
           )}
         </div>
       )}

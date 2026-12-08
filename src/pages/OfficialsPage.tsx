@@ -1,17 +1,16 @@
 import { useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { createMarkdownComponents } from '../lib/markdownComponents';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import { type MarkdownContent } from '../lib/markdownLoader';
-import Section from '../components/ui/Section';
-import Breadcrumbs from '../components/ui/Breadcrumbs';
-import { Heading } from '../components/ui/Heading';
-import SEO from '../components/SEO';
+import PageHeader from '../components/ui/PageHeader';
+import SheetBand from '../components/ui/SheetBand';
 import PhoneLines from '../components/ui/PhoneLines';
+import { ArrowRight } from 'lucide-react';
+import SEO from '../components/SEO';
 import type { PhoneLine } from '../data/yamlLoader';
-import { Banner } from '@bettergov/kapwa/banner';
 import BarangayFinder, {
   type DistrictArea,
 } from '../components/officials/BarangayFinder';
@@ -63,7 +62,7 @@ interface CommitteeChair {
 function ChairsLine({ chairs, asOf }: { chairs?: string[]; asOf?: string }) {
   if (!chairs?.length) return null;
   return (
-    <span className="block text-sm font-normal text-gray-700">
+    <span className="mt-0.5 block text-sm font-normal text-navy-700">
       Committee chair{asOf ? ` (${asOf} list)` : ''}: {chairs.join('; ')}
     </span>
   );
@@ -139,6 +138,30 @@ function Prose({
   );
 }
 
+// The lead sits inside PageHeader's <p>, so the Markdown renders inline: no
+// wrapping paragraph, bold kept plain like the rest of the lead, and links
+// styled like the page's other text links.
+const LEAD_COMPONENTS: Components = {
+  p: ({ children }) => <>{children}</>,
+  strong: ({ children }) => <>{children}</>,
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+    >
+      {children}
+    </a>
+  ),
+};
+
+function InlineMarkdown({ content }: { content: string }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={LEAD_COMPONENTS}>
+      {content}
+    </ReactMarkdown>
+  );
+}
+
 function parseSections(content: string): { heading: string; body: string }[] {
   const parts = content.split(/^(?=# (?!#))/m);
   return parts
@@ -180,7 +203,7 @@ function OfficialPhoto({
 
   return (
     <div
-      className={`${sizeClassName} rounded-full overflow-hidden flex items-center justify-center shrink-0 ${className}`}
+      className={`${sizeClassName} rounded-sm overflow-hidden flex items-center justify-center shrink-0 ${className}`}
     >
       {showImage ? (
         <img
@@ -191,7 +214,7 @@ function OfficialPhoto({
           onError={() => setFailed(true)}
         />
       ) : (
-        <span aria-hidden="true" className="font-semibold">
+        <span aria-hidden="true" className="font-mono font-medium">
           {getInitials(name)}
         </span>
       )}
@@ -220,13 +243,13 @@ function PersonRow({
         src={photo}
         name={name}
         sizeClassName="w-16 h-16 md:w-20 md:h-20 text-lg"
-        className="bg-primary-50 text-primary-700 ring-2 ring-primary-100"
+        className="bg-navy-50 text-navy-700 border border-navy-200"
       />
       <div className="min-w-0">
-        <p className="text-sm text-gray-700">{role}</p>
-        <h3 className="text-lg font-bold text-gray-900 leading-snug text-balance break-words">
+        <h3 className="text-lg font-bold text-navy-900 leading-snug text-balance break-words">
           {name}
         </h3>
+        <p className="text-sm text-navy-700">{role}</p>
         <PhoneLines
           phones={phones}
           label={`${role}, ${name}`}
@@ -318,6 +341,12 @@ export default function OfficialsPage({
   // so instead of showing an empty page.
   const hasOfficials = Boolean(mayor || viceMayor || districts.length);
 
+  const footLink =
+    'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900';
+  const officialsLead = sectionMap['Officials'] ? (
+    <InlineMarkdown content={sectionMap['Officials']} />
+  ) : undefined;
+
   return (
     <>
       <SEO
@@ -327,35 +356,31 @@ export default function OfficialsPage({
         }
         keywords="mayor, vice mayor, city council, sangguniang panlungsod, congress, legislative district, councilor, local government"
       />
-      <Section className="py-6 md:py-10">
-        <Breadcrumbs className="mb-8" items={breadcrumbs} />
-        <Heading level={1}>{markdownContent.title || 'Officials'}</Heading>
-        {sectionMap['Officials'] && (
-          <Prose
-            content={sectionMap['Officials']}
-            components={markdownComponents}
-          />
-        )}
-        {lastUpdated && (
-          <p className="text-sm text-gray-700">Last updated: {lastUpdated}</p>
-        )}
+      <div className="site-container py-6 md:py-10">
+        <PageHeader
+          breadcrumbs={breadcrumbs}
+          title={markdownContent.title || 'Officials'}
+          lead={officialsLead}
+          meta={lastUpdated ? <span>Updated {lastUpdated}</span> : undefined}
+        />
 
         {!hasOfficials && (
-          <div role="alert" className="mt-8">
-            <Banner
-              type="error"
-              title="The list of officials didn't load."
-              description="Check your internet connection, then reload the page."
-              icon
+          <section role="alert" aria-labelledby="officials-error-title">
+            <SheetBand
+              id="officials-error-title"
+              title="The list of officials didn't load"
             />
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="mt-4 min-h-12 rounded-lg bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
-            >
-              Reload the page
-            </button>
-          </div>
+            <div className="pb-2 text-base leading-relaxed text-navy-800">
+              <p>Check your internet connection, then reload the page.</p>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="mt-4 min-h-12 rounded-sm bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
+              >
+                Reload the page
+              </button>
+            </div>
+          </section>
         )}
 
         {/* 1. Lead: the resident picks their district. */}
@@ -363,96 +388,102 @@ export default function OfficialsPage({
           <section
             id="find-district"
             aria-labelledby="find-district-heading"
-            className="mt-8 md:mt-10 rounded-lg border border-gray-200 bg-primary-50 p-4 md:p-6 scroll-mt-24"
+            className="scroll-mt-24"
           >
-            <Heading level={2} size={4} className="mb-2">
-              <span id="find-district-heading">Who represents you?</span>
-            </Heading>
-            <p className="max-w-[65ch] text-gray-700">
-              {gov} has {districts.length} congressional districts. Pick yours
-              to see its member of Congress and its city councilors.
-            </p>
-            <nav aria-label="Districts" className="mt-4">
-              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3 md:gap-3">
-                {districts.map(district => {
-                  const areas = areasByDistrict.get(district);
-                  return (
-                    <li key={district}>
-                      <a
-                        href={`#${districtAnchor(district)}`}
-                        className="group flex h-full min-h-14 flex-col justify-center rounded-md border border-primary-600 bg-white px-4 py-3 text-primary-700 transition-colors hover:bg-primary-600 hover:text-white"
-                      >
-                        <span className="text-lg font-bold leading-tight">
-                          {district}
-                        </span>
-                        {areas && (
-                          <span className="mt-0.5 text-sm leading-snug text-gray-700 group-hover:text-white">
-                            {areas}
-                          </span>
-                        )}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-            {districtAreas.length > 0 && (
-              <BarangayFinder
-                districtAreas={districtAreas}
-                anchorFor={districtAnchor}
-              />
-            )}
-            {committeeChairs.length > 0 && (
-              <p className="mt-6 text-gray-700">
-                Looking for who handles a topic, such as health, housing or
-                trade?{' '}
-                <a
-                  href="#committees"
-                  className="font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-800"
-                >
-                  See council committees
-                </a>
-              </p>
-            )}
+            <SheetBand id="find-district-heading" title="Who represents you?" />
+            <div className="border-b border-navy-200">
+              <div className="py-5">
+                <p className="max-w-[65ch] text-base leading-relaxed text-navy-800">
+                  {gov} has {districts.length} congressional districts. Pick
+                  yours to see its member of Congress and its city councilors.
+                </p>
+                <nav aria-label="Districts" className="mt-4">
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 border border-navy-900">
+                    {districts.map(district => {
+                      const areas = areasByDistrict.get(district);
+                      return (
+                        <li
+                          key={district}
+                          className="border-t border-navy-900 first:border-t-0 sm:border-t-0 sm:border-l sm:first:border-l-0"
+                        >
+                          <a
+                            href={`#${districtAnchor(district)}`}
+                            className="group grid h-full min-h-14 grid-cols-[minmax(0,1fr)_auto] content-start items-baseline gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-primary-50"
+                          >
+                            <span className="text-lg font-bold leading-tight text-navy-900 group-hover:text-primary-700 group-hover:underline underline-offset-4">
+                              {district}
+                            </span>
+                            <ArrowRight
+                              className="h-5 w-5 self-center text-primary-600"
+                              aria-hidden="true"
+                            />
+                            {areas && (
+                              <span className="col-span-2 text-sm leading-snug text-navy-700">
+                                {areas}
+                              </span>
+                            )}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+                {districtAreas.length > 0 && (
+                  <BarangayFinder
+                    districtAreas={districtAreas}
+                    anchorFor={districtAnchor}
+                  />
+                )}
+              </div>
+              {committeeChairs.length > 0 && (
+                <p className="py-4 border-t border-navy-200 text-base text-navy-800">
+                  Looking for who handles a topic, such as health, housing or
+                  trade?{' '}
+                  <a href="#committees" className={footLink}>
+                    See council committees
+                  </a>
+                </p>
+              )}
+            </div>
           </section>
         )}
 
         {/* 2. Citywide: the two offices every resident shares. */}
         {(mayor || viceMayor) && (
-          <section aria-labelledby="citywide-heading" className="mt-12">
-            <Heading level={2} size={3}>
-              <span id="citywide-heading">Mayor and Vice Mayor</span>
-            </Heading>
-            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-              {mayor && (
-                <li>
-                  <PersonRow
-                    role={`Mayor of ${gov}`}
-                    name={mayor}
-                    photo={data.MAYOR_PHOTO}
-                    phones={data.MAYOR_PHONES}
+          <section aria-labelledby="citywide-heading" className="mt-10">
+            <SheetBand id="citywide-heading" title="Mayor and Vice Mayor" />
+            <div className="border-b border-navy-200">
+              <ul className="grid grid-cols-1 md:grid-cols-2">
+                {mayor && (
+                  <li className="py-5">
+                    <PersonRow
+                      role={`Mayor of ${gov}`}
+                      name={mayor}
+                      photo={data.MAYOR_PHOTO}
+                      phones={data.MAYOR_PHONES}
+                    />
+                  </li>
+                )}
+                {viceMayor && (
+                  <li className="py-5 border-t border-navy-200 first:border-t-0 md:border-t-0 md:border-l md:first:border-l-0">
+                    <PersonRow
+                      role={`Vice Mayor of ${gov}`}
+                      name={viceMayor}
+                      photo={data.VICE_MAYOR_PHOTO}
+                      phones={data.VICE_MAYOR_PHONES}
+                    />
+                  </li>
+                )}
+              </ul>
+              {sectionMap['City Council'] && (
+                <div className="py-4 border-t border-navy-200 [&_p]:mb-0 [&_p]:text-base">
+                  <Prose
+                    content={sectionMap['City Council']}
+                    components={markdownComponents}
                   />
-                </li>
+                </div>
               )}
-              {viceMayor && (
-                <li>
-                  <PersonRow
-                    role={`Vice Mayor of ${gov}`}
-                    name={viceMayor}
-                    photo={data.VICE_MAYOR_PHOTO}
-                    phones={data.VICE_MAYOR_PHONES}
-                  />
-                </li>
-              )}
-            </ul>
-            {sectionMap['City Council'] && (
-              <div className="mt-6 max-w-[70ch] [&_p]:mb-0">
-                <Prose
-                  content={sectionMap['City Council']}
-                  components={markdownComponents}
-                />
-              </div>
-            )}
+            </div>
           </section>
         )}
 
@@ -468,65 +499,58 @@ export default function OfficialsPage({
               key={district}
               id={anchor}
               aria-labelledby={`${anchor}-heading`}
-              className="mt-12 border-t border-gray-200 pt-8 scroll-mt-24"
+              className="mt-10 scroll-mt-24"
             >
-              <Heading level={2} size={3}>
-                <span id={`${anchor}-heading`}>{district}</span>
-              </Heading>
+              <SheetBand id={`${anchor}-heading`} title={district} />
+              <div className="border-b border-navy-200">
+                {rep && (
+                  <div className="py-5">
+                    <PersonRow
+                      role="Member of Congress, House of Representatives"
+                      name={withHonorific(honorific, rep.name)}
+                      photo={rep.photo}
+                    />
+                  </div>
+                )}
 
-              {rep && (
-                <div className="mb-8">
-                  <PersonRow
-                    role="Member of Congress, House of Representatives"
-                    name={withHonorific(honorific, rep.name)}
-                    photo={rep.photo}
-                  />
-                </div>
-              )}
+                {council && council.members.length > 0 && (
+                  <div className={rep ? 'border-t border-navy-200' : ''}>
+                    <h3 className="pt-4 pb-1 text-lg font-bold text-navy-900">
+                      City councilors
+                    </h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8 pb-2">
+                      {council.members.map((member, i) => (
+                        <li
+                          key={member.vacant ? `vacant-${i}` : member.name}
+                          className={`border-b border-navy-200 py-3 leading-snug break-words ${
+                            member.vacant
+                              ? 'text-navy-600 italic'
+                              : 'font-semibold text-navy-900'
+                          }`}
+                        >
+                          {member.vacant ? (
+                            'Vacant seat'
+                          ) : (
+                            <>
+                              {withHonorific(honorific, member.name)}
+                              <ChairsLine
+                                chairs={member.chairs}
+                                asOf={chairsAsOf}
+                              />
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {council && council.members.length > 0 && (
-                <>
-                  <Heading
-                    level={3}
-                    className="mb-3 text-lg md:text-lg lg:text-lg text-gray-900"
-                  >
-                    City councilors
-                  </Heading>
-                  <ul className="grid grid-cols-1 border-t border-gray-200 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
-                    {council.members.map((member, i) => (
-                      <li
-                        key={member.vacant ? `vacant-${i}` : member.name}
-                        className={`border-b border-gray-200 py-3 leading-snug break-words ${
-                          member.vacant
-                            ? 'text-gray-700 italic'
-                            : 'font-semibold text-gray-900'
-                        }`}
-                      >
-                        {member.vacant ? (
-                          'Vacant seat'
-                        ) : (
-                          <>
-                            {withHonorific(honorific, member.name)}
-                            <ChairsLine
-                              chairs={member.chairs}
-                              asOf={chairsAsOf}
-                            />
-                          </>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-
-              <p className="mt-6 text-sm">
-                <a
-                  href="#find-district"
-                  className="text-primary-600 underline underline-offset-2 hover:text-primary-800"
-                >
-                  Choose another district
-                </a>
-              </p>
+                <p className="py-3 border-t border-navy-200 text-sm">
+                  <a href="#find-district" className={footLink}>
+                    Choose another district
+                  </a>
+                </p>
+              </div>
             </section>
           );
         })}
@@ -534,41 +558,41 @@ export default function OfficialsPage({
         {/* 4. Council members who hold their seat through another office.
             They serve the whole city, so they sit outside the districts. */}
         {exOfficioMembers.length > 0 && (
-          <section
-            aria-labelledby="ex-officio-heading"
-            className="mt-12 border-t border-gray-200 pt-8"
-          >
-            <Heading level={2} size={4} className="mb-2">
-              <span id="ex-officio-heading">Also on the City Council</span>
-            </Heading>
-            <p className="mb-4 max-w-[65ch] text-gray-700">
-              These members are not elected by district. They sit on the Council
-              because of another role they hold.
-            </p>
-            <ul className="grid grid-cols-1 border-t border-gray-200 md:grid-cols-3 md:gap-x-8">
-              {exOfficioMembers.map(member => {
-                const since = formatLastUpdated(member.since);
-                return (
-                  <li
-                    key={member.name}
-                    className="border-b border-gray-200 py-3 leading-snug break-words"
-                  >
-                    <span className="block font-semibold text-gray-900">
-                      {withHonorific(honorific, member.name)}
-                    </span>
-                    <span className="block text-sm text-gray-700">
-                      {member.role}
-                    </span>
-                    {since && (
-                      <span className="block text-sm text-gray-700">
-                        Member since {since}
+          <section aria-labelledby="ex-officio-heading" className="mt-10">
+            <SheetBand
+              id="ex-officio-heading"
+              title="Also on the City Council"
+            />
+            <div className="border-b border-navy-200">
+              <p className="pt-4 max-w-[65ch] text-base leading-relaxed text-navy-800">
+                These members are not elected by district. They sit on the
+                Council because of another role they hold.
+              </p>
+              <ul className="grid grid-cols-1 md:grid-cols-3 md:gap-x-8 pb-2">
+                {exOfficioMembers.map(member => {
+                  const since = formatLastUpdated(member.since);
+                  return (
+                    <li
+                      key={member.name}
+                      className="border-b border-navy-200 py-3 leading-snug break-words"
+                    >
+                      <span className="block font-semibold text-navy-900">
+                        {withHonorific(honorific, member.name)}
                       </span>
-                    )}
-                    <ChairsLine chairs={member.chairs} asOf={chairsAsOf} />
-                  </li>
-                );
-              })}
-            </ul>
+                      <span className="block text-sm text-navy-700">
+                        {member.role}
+                      </span>
+                      {since && (
+                        <span className="slug mt-1 block text-navy-500">
+                          Member since {since}
+                        </span>
+                      )}
+                      <ChairsLine chairs={member.chairs} asOf={chairsAsOf} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </section>
         )}
 
@@ -578,60 +602,64 @@ export default function OfficialsPage({
           <section
             id="committees"
             aria-labelledby="committees-heading"
-            className="mt-12 border-t border-gray-200 pt-8 scroll-mt-24"
+            className="mt-10 scroll-mt-24"
           >
-            <Heading level={2} size={4} className="mb-2">
-              <span id="committees-heading">Council committees</span>
-            </Heading>
-            <p className="mb-4 max-w-[65ch] text-gray-700">
-              The Council splits its work into committees by topic, each led by
-              a council member. Look for your topic to see who leads it.
-              {committeesAsOf &&
-                ` This is the official list of ${committeesAsOf}, the latest we could find.`}
-              {committeesAsOf &&
-                (sectionMap['Committee changes']
-                  ? ' A news report says some chairs have changed since; see the note below the list.'
-                  : ' Some chairs may have changed since.')}
-            </p>
-            <ul className="grid grid-cols-1 border-t border-gray-200 md:grid-cols-2 md:gap-x-8">
-              {committeeChairs.map(c => (
-                <li
-                  key={`${c.committee}|${c.chair}`}
-                  className="border-b border-gray-200 py-3 leading-snug break-words"
-                >
-                  <span className="block font-semibold text-gray-900">
-                    {c.committee}
-                  </span>
-                  <span className="block text-sm text-gray-700">
-                    {c.chair},{' '}
-                    {c.districtAnchor ? (
-                      <a
-                        href={`#${c.districtAnchor}`}
-                        className="text-primary-600 underline underline-offset-2 hover:text-primary-800"
-                      >
-                        {c.seat}
-                      </a>
-                    ) : (
-                      c.seat
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            {/* Reported changes not yet on an official list (officials.md):
-                a <details> whose summary states the news, so it is seen
-                without opening. Show/Hide text swaps with the open state. */}
-            {sectionMap['Committee changes'] && (
-              <div className="mt-6 max-w-[70ch] [&_summary]:flex [&_summary]:min-h-12 [&_summary]:cursor-pointer [&_summary]:flex-wrap [&_summary]:items-center [&_summary]:gap-x-2 [&_summary]:rounded-md [&_summary]:border [&_summary]:border-gray-200 [&_summary]:bg-gray-50 [&_summary]:px-4 [&_summary]:py-3 [&_summary]:text-gray-900 [&_.when-closed]:font-semibold [&_.when-closed]:text-primary-700 [&_.when-closed]:underline [&_.when-open]:hidden [&_.when-open]:font-semibold [&_.when-open]:text-primary-700 [&_.when-open]:underline [&_details[open]_.when-closed]:hidden [&_details[open]_.when-open]:inline [&_details[open]_summary]:mb-4">
-                <Prose
-                  content={sectionMap['Committee changes']}
-                  components={markdownComponents}
-                />
-              </div>
-            )}
+            <SheetBand
+              id="committees-heading"
+              title="Council committees"
+              slug={committeesAsOf ? `List of ${committeesAsOf}` : undefined}
+            />
+            <div className="border-b border-navy-200">
+              <p className="pt-4 max-w-[65ch] text-base leading-relaxed text-navy-800">
+                The Council splits its work into committees by topic, each led
+                by a council member. Look for your topic to see who leads it.
+                {committeesAsOf &&
+                  ` This is the official list of ${committeesAsOf}, the latest we could find.`}
+                {committeesAsOf &&
+                  (sectionMap['Committee changes']
+                    ? ' A news report says some chairs have changed since; see the note below the list.'
+                    : ' Some chairs may have changed since.')}
+              </p>
+              <ul className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 pb-2">
+                {committeeChairs.map(c => (
+                  <li
+                    key={`${c.committee}|${c.chair}`}
+                    className="border-b border-navy-200 py-3 leading-snug break-words"
+                  >
+                    <span className="block font-semibold text-navy-900">
+                      {c.committee}
+                    </span>
+                    <span className="block text-sm text-navy-700">
+                      {c.chair},{' '}
+                      {c.districtAnchor ? (
+                        <a
+                          href={`#${c.districtAnchor}`}
+                          className="text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                        >
+                          {c.seat}
+                        </a>
+                      ) : (
+                        c.seat
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {/* Reported changes not yet on an official list (officials.md):
+                  a <details> whose summary states the news, so it is seen
+                  without opening. Show/Hide text swaps with the open state. */}
+              {sectionMap['Committee changes'] && (
+                <div className="py-4 border-t border-navy-200 [&_summary]:flex [&_summary]:min-h-12 [&_summary]:cursor-pointer [&_summary]:flex-wrap [&_summary]:items-center [&_summary]:gap-x-2 [&_summary]:text-navy-900 [&_.when-closed]:font-semibold [&_.when-closed]:text-primary-700 [&_.when-closed]:underline [&_.when-open]:hidden [&_.when-open]:font-semibold [&_.when-open]:text-primary-700 [&_.when-open]:underline [&_details[open]_.when-closed]:hidden [&_details[open]_.when-open]:inline [&_details[open]_summary]:mb-4">
+                  <Prose
+                    content={sectionMap['Committee changes']}
+                    components={markdownComponents}
+                  />
+                </div>
+              )}
+            </div>
           </section>
         )}
-      </Section>
+      </div>
     </>
   );
 }
