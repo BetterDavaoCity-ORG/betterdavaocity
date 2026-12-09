@@ -83,8 +83,11 @@ pages:
 
   - name: "City Assessor's Office"
     slug: 'city-assessors-office'
+    aliases: ['Assessor', 'tax declaration']
     group: 'permits'
     topic: 'housing-land-use'
+    description: 'Values land, buildings and machinery for real property tax, and issues tax declarations and landholding certifications.'
+    officePage: 'https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/'
     heads:
       - name: 'Engr. Jaime G. Adalin'
         position: 'City Assessor'
@@ -93,6 +96,7 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 370'
+    phoneCaveat: "The office's own City page gives local 372."
 
   - name: "City Civil Registrar's Office"
     slug: 'city-civil-registrars-office'
@@ -132,30 +136,41 @@ pages:
     acronym: 'CHO'
     group: 'health-social'
     topic: 'health-services'
-    heads:
-      - name: 'Dr. Margie R. Rubio'
-        position: 'Officer-In-Charge'
-      - name: 'Dr. Ma. Rosalita B. Domingo'
-        position: 'Asst. City Health Officer for Administration'
+    description: 'Runs public health services: check-ups, vaccines, maternal and dental care, and disease programs; issues health certificates and sanitary permits.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/city-health-office/'
+    # `heads` left out: the Directory lists Dr. Margie R. Rubio (Officer-In-
+    # Charge) and Dr. Ma. Rosalita B. Domingo (Asst. City Health Officer for
+    # Administration), but the office's City page names Dr. Tomas Miguel S.
+    # Ababon. See "Needs verification" in docs/data-sources.md.
     contact: '241-1000 Local 630'
     phones:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 630'
+      # From the office's City page ("09266861531/ 09999380540"), not the
+      # Directory.
+      - display: '0926 686 1531'
+        tel: '+639266861531'
+      - display: '0999 938 0540'
+        tel: '+639999380540'
 
   - name: 'City Social Welfare and Development Office'
     slug: 'city-social-welfare-and-development-office'
     acronym: 'CSWDO'
-    aliases: ["City Social Welfare & Dev't. Office"]
+    aliases: ["City Social Welfare & Dev't. Office", 'social welfare']
     group: 'health-social'
     topic: 'social-welfare'
+    description: 'Gives social welfare help and programs to families, children and youth, women, older persons, persons with disability, and people hit by emergencies.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/'
     heads:
       - name: 'Ms. Julie P. Dayaday, RSW, MSSW'
         position: 'Department Head II'
     contact: '225-0417 / 227-1617 / 295-3500'
     phones:
+      # The office's City page marks 225-0417 "(Telefax)".
       - display: '(082) 225-0417'
         tel: '+63822250417'
+        note: 'telefax'
       - display: '(082) 227-1617'
         tel: '+63822271617'
       - display: '(082) 295-3500'

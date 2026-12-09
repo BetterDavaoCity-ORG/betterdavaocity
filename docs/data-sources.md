@@ -24,6 +24,7 @@ should trace back to an entry here.
 | [Davao City Departments](https://davaocity.gov.ph/departments/)                                                                                                                        | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `index.yaml`: offices missing from the Directory (Business Bureau, Davao City Central 911 Emergency, Peace 911, Office for Senior Citizens Affairs, Educational Benefit System Unit, Lingap, City Information Office, and City Archives and Records Office and Records and Correspondence Division as two offices), the other names in `aliases`, and `officePage` links. Its City Veterinarian's Office link is malformed ("https:https://") and is fixed in `index.yaml`                                                                                                                                                                                                                                                                    | 2026-12-07                                   |
 | City office pages (listed below the table)                                                                                                                                             | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | What each office does, which sets its `group` in `index.yaml`; the City Information Office line (082) 227-2500 in its `phones`; and the head and phone conflicts listed under "Needs verification"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-07                                   |
 | [Citizen's Charter, Revised, Volume I (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf)                        | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | That Business Bureau and the Directory's Business Permits and Licenses Division are one office in `index.yaml`: the charter's "Business Bureau" section lists "Issuance of Business Permit" with "Office or Division: City Mayor's Office - Permits & Licenses Division". It names the City Information Office only as "Office of the City Mayor – City Information Office (CIO)", never the Public Information & Production Division                                                                                                                                                                                                                                                                                                         | 2026-12-08                                   |
+| [Citizen's Charter, Revised, Volume II (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf)                      | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | The "Services in the Citizen's Charter" list in `city-social-welfare-and-development-office.md` (its CSWDO section, items 1 to 15; items 14 and 15 have the same title and description, so they are listed once). Its closing directory gives the CSWDO's old address, the Old City Library Building (not used; see the CSWDO entry below the table)                                                                                                                                                                                                                                                                                                                                                                                          | 2026-12-10                                   |
 
 City office pages used for `index.yaml` (all Davao City Government, undated,
 footer © 2026; last checked 2026-12-07):
@@ -53,6 +54,45 @@ footer © 2026; last checked 2026-12-07):
   name different streets for the same Sangguniang Panlungsod Building; each is
   kept as its own City page gives it, by choice. (On Google Maps the building
   sits between San Pedro St. and Magallanes Street, so both may be right.)
+- [City Assessor's Office](https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/)
+  (checked 2026-12-08). Source of its office page (`city-assessors-office.md`
+  and `.json`) and its `description`: address (Ground Floor, SP Building, San
+  Pedro St.), hours and email. The full list of services and the district
+  offices (Bunawan, Talomo, Toril, Tugbok and Calinan, Volume I p.264) come
+  from the 2024 Citizen's Charter (see the table). The page gives local 372
+  where the Directory gives 370 (see "Needs verification"). Its Facebook link
+  comes from the Davao City Departments page (checked 2026-12-10).
+- [City Health Office](https://davaocity.gov.ph/departments/social-services/city-health-office/)
+  (checked 2026-12-08). Source of its office page (`city-health-office.md` and
+  `.json`) and its `description`: services, address (Magallanes Street), hours,
+  both emails, and the two mobile numbers added to its `phones`. Further
+  services (outpatient, admission, emergency, health cards, autopsy,
+  insurance-claim certificates, temporary shelter for psychotic vagrants) come
+  from the 2024 Citizen's Charter. Its Facebook link comes from the Davao City
+  Departments page (checked 2026-12-10). The page names a different head from
+  the Directory (see "Needs verification").
+- [City Social Welfare and Development Office](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/)
+  (checked 2026-12-08; the same page is at https://www.davaocity.gov.ph/?p=1360).
+  Source of its office page
+  (`city-social-welfare-and-development-office.md` and `.json`) and its
+  `description`: services, hours, email, the A. Pichon St. address and the
+  "(Telefax)" note on 225-0417. The same page also says the office is at the
+  "Old City Library Bldg., Bolton Street", and the directory at the end of
+  Charter Volume II says the same. Both are out of date: the City's news
+  article
+  [New Davao social welfare office ready to provide better service to Dabawenyos](https://davaocity.gov.ph/social-services/new-davao-social-welfare-office-ready-to-provide-better-service-to-dabawenyos/)
+  (August 30, 2020) says the CSWDO, at the old City Library building since
+  1992, moved to its new five-storey building at the back of the City Hall
+  Annex. SunStar's
+  [Davao City launches Project Pagpaambit](https://www.sunstar.com.ph/davao/davao-city-launches-project-pagpaambit)
+  (October 28, 2026, credited to the City Information Office) gives the office
+  as "at the back of the City Hall Annex in A. Pichon Street". So only A.
+  Pichon St. is shown, here and in the four social-welfare guides (resolved
+  2026-12-10). Its map link uses coordinates (see the map note below). Its Facebook link comes from the Davao City Departments
+  page. The list of services in the Citizen's Charter comes from its CSWDO
+  section in Volume II (see the table); Volume I has no CSWDO section. The
+  Certificate of Low Income and indigency certification named as CSWDO papers
+  come from other offices' requirements in Volume I.
 - [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/)
 - [Ancillary Services Unit](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/)
 - [Vices Regulation Unit](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/)
@@ -62,11 +102,42 @@ footer © 2026; last checked 2026-12-07):
 - [Public Employment Service Office](https://davaocity.gov.ph/public-employment-and-service-office/)
 - [City Library and Information Center](https://davaocity.gov.ph/davao-city-library-information-center/)
 
+Office days ("Monday to Friday" in the Hours fact of
+`city-assessors-office.json`, `city-health-office.json` and
+`city-social-welfare-and-development-office.json`; checked 2026-12-10). The
+8:00 AM to 5:00 PM hours come from each office's City page, which does not
+list days. The days come from City-wide sources:
+[Gov't services continue on Fridays despite flexible work arrangements](https://davaocity.gov.ph/local-government/govt-services-continue-on-fridays-despite-flexible-work-arrangements/)
+(City Government of Davao, April 17, 2026: "The government will continue
+delivering services from Monday to Friday, nothing will change", said when
+Executive Order No. 08, s. 2026 began Friday work-from-home for offices with
+remote functions) and EO No. 33, s. 2026 on the City's
+[Executive Orders 2026](https://davaocity.gov.ph/transparency/executive-orders/executive-orders-2026/)
+page, which lifts that arrangement and directs all City officials and
+employees back to regular on-site work (SunStar,
+[Davao City lifts Friday WFH, keeps energy-saving measures](https://www.sunstar.com.ph/davao/davao-city-lifts-friday-wfh-keeps-energy-saving-measures),
+October 5, 2026, gives October 2 as the start). For the CSWDO, SunStar's
+[Davao City launches Project Pagpaambit](https://www.sunstar.com.ph/davao/davao-city-launches-project-pagpaambit)
+(October 28, 2026, credited to the City Information Office) also says "open
+Monday to Friday from 8 am to 5 pm". No single official page gives each
+office's full schedule. The EO 33 file is a scanned PDF, so only its title
+was read. The Business Bureau, City Civil Registrar's Office and City
+Treasurer's Office pages still say "(the City's page does not list the
+days)".
+
 Map links (`map` on an office's "Where" fact) were checked by hand on Google
 Maps on 2026-12-08, each landing on a single pin: "Sangguniang Panlungsod ng
-Dabaw, Davao City" (Business Bureau, City Civil Registrar's Office) and "Davao
-City Hall" (City Treasurer's Office). A full street address can return a list
-of results instead, so use a place name and check it before adding one.
+Dabaw, Davao City" (Business Bureau, City Civil Registrar's Office; also used
+for the City Assessor's Office) and "Davao City Hall" (City Treasurer's
+Office). "Davao City Health Office" (City Health Office) was checked by the
+maintainer on 2026-12-10 and lands on a single pin on Magallanes Street. A full
+street address can return a list of results instead, so use a place name and
+check it before adding one. For the City Social Welfare and Development
+Office, the name "Davao City Social Welfare and Development Office" returns a
+list of results, so its `map` is the full link to the Google Maps place "City
+Social Welfare and Development Office" (7.0632679, 125.6085288) that the
+maintainer confirmed on 2026-12-10, without its tracking and language
+parameters. A place link opens that place as is.
 
 ### Needs verification
 
@@ -111,6 +182,13 @@ empty.
   a `phoneCaveat` naming the Directory's local 264; the division name stays as
   a search alias. (The Business Bureau merge was confirmed on 2026-12-08 by the
   Citizen's Charter; see the table.)
+- City Health Office head: the Directory lists Dr. Margie R. Rubio
+  (Officer-In-Charge) and Dr. Ma. Rosalita B. Domingo (Asst. City Health
+  Officer for Administration); the office's City page names Dr. Tomas Miguel S.
+  Ababon. `heads` is left out until the office confirms.
+- City Assessor's Office local: the Directory gives 241-1000 Local 370, the
+  office's City page local 372. The Directory's is shown, with a
+  `phoneCaveat`.
 - Phone numbers in `index.yaml` where the Directory and the office's own City
   page disagree; the Directory's number is shown. Public Employment Service
   Office: Directory 225-0198, office page "(028) 233-6890" (the (028) prefix

@@ -18,12 +18,37 @@ function safeHref(href: unknown, label: string): string | undefined {
   return undefined;
 }
 
-/** A fact's map search, if it is a non-empty string. */
-function safeMap(map: unknown, label: string): string | undefined {
+const MAPS_PLACE = /^https:\/\/www\.google\.com\/maps\/place\/([^/]+)\//;
+
+/**
+ * A fact's Google Maps link and the place name to read out: a Google Maps
+ * place link is used as is, anything else is searched for.
+ */
+function safeMap(
+  map: unknown,
+  label: string
+): { href: string; name: string } | undefined {
   if (map === undefined) return undefined;
-  if (typeof map === 'string' && map.trim()) return map.trim();
+  if (typeof map === 'string' && map.trim()) {
+    const value = map.trim();
+    const place = MAPS_PLACE.exec(value);
+    if (place) {
+      return {
+        href: value,
+        name: decodeURIComponent(place[1].replace(/\+/g, ' ')),
+      };
+    }
+    if (!/^https?:/i.test(value)) {
+      return {
+        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(value)}`,
+        name: value,
+      };
+    }
+  }
   if (import.meta.env.DEV) {
-    console.warn(`Summary fact "${label}": map must be a place name.`);
+    console.warn(
+      `Summary fact "${label}": map must be a place name or a https://www.google.com/maps/place/ link.`
+    );
   }
   return undefined;
 }
@@ -135,12 +160,12 @@ export default function GuideSummary({
                     // Opens the Maps app on most phones, where residents can get
                     // directions or share the pin.
                     <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(map)}`}
+                      href={map.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       // Starts with the visible text, so voice control can
                       // click it by what it says (WCAG 2.5.3).
-                      aria-label={`Open in Google Maps: ${map} (opens in a new tab)`}
+                      aria-label={`Open in Google Maps: ${map.name} (opens in a new tab)`}
                       className="mt-1 flex w-fit min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-900"
                     >
                       <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />

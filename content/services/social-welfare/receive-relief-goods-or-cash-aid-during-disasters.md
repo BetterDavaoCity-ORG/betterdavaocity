@@ -48,8 +48,6 @@ Residents who need help paying for hospital care can also ask the Office of the 
   Phone: (082) 225-0417, 227-1617 or 295-3500
   Email: cswdo@davaocity.gov.ph
 
-> The CSWDO's own department page gives both A. Pichon St. and the Old City Library Building, Bolton St. Call ahead to confirm where to go.
-
 ---
 
 _Sources: [2022 Citizen's Charter Handbook](https://www.davaocity.gov.ph/wp-content/uploads/2022/04/The-City-Government-of-Davao-Citizens-Charter-Handbook-1-compressed.pdf) (CSWDO Emergency Shelter Assistance and Emergency Relief Assistance; Lingap para sa Mahirap); [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf) (AICS); City Government of Davao news on the [January floods and landslides](https://www.davaocity.gov.ph/?p=13131) and [house-damage validation, November 2023](https://dcstaging.davaocity.gov.ph/?p=11390); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/). Last verified: 2026-11-23._

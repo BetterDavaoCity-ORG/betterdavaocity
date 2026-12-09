@@ -27,7 +27,10 @@ export interface GuideSummaryData {
     /**
      * A place name to search in Google Maps, shown as an "Open in Google
      * Maps" link under `value`. Use a name that lands on one pin (check it
-     * by hand), e.g. "Davao City Hall", not the full street address.
+     * by hand), e.g. "Davao City Hall", not the full street address. When no
+     * name lands on one pin, use the place's full link instead
+     * (https://www.google.com/maps/place/…, without the part after "?"); it
+     * opens that place as is.
      */
     map?: string;
   }[];

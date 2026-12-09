@@ -508,6 +508,7 @@ The view switch above every guide table (`TableWithToggle`). Phones open in list
 - **Don't** use a thread colour as a fill, band, border or text colour, and don't bring back the woven band.
 - **Don't** use hotline red for errors, alerts or emphasis.
 - **Don't** add a serif, columns of body text or newsprint texture.
+- **Don't** show government office logos or seals on office pages or in the directory (decided 2026-12-08): they make an independent guide look official. Offices are known by name and acronym.
 - **Don't** add to the home page an A–Z index, a language switcher, sources or "Needs verification" stamps, or a Latest updates list.
 
 ## Status

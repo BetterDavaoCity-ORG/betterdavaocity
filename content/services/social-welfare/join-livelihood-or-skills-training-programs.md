@@ -43,7 +43,7 @@ For other city scholarships, see the Education section under Services.
 
 ## Contact
 
-- **CSWDO**, A. Pichon St. (at the back of City Hall Annex Building), Davao City (the CSWDO's department page also gives the Old City Library Building, Bolton St.; call ahead)
+- **CSWDO**, A. Pichon St. (at the back of City Hall Annex Building), Davao City
   Phone: (082) 225-0417, 227-1617 or 295-3500
   Email: cswdo@davaocity.gov.ph
 - **EBSU**, 4th Floor, City Hall Main Building (per the 2022 Citizen's Charter directory)
