@@ -1,45 +1,39 @@
-# Content Management Guide for Non-Technical Users
+# Editing Content on GitHub
 
-This guide will help you edit and manage content for the Better Local Government website using GitHub's web interface, without needing to install any software or use command-line tools.
+This guide shows you how to edit BetterDavaoCity's content in your web browser,
+using GitHub. You don't need to install anything or write code.
 
-## Table of Contents
+Every change is reviewed in a pull request, with its own preview of the site,
+before it goes live. You can't break the live site by following these steps.
 
-1. [Getting Started](#getting-started)
-2. [Understanding the Content Structure](#understanding-the-content-structure)
-3. [Editing Content Files](#editing-content-files)
-4. [Adding New Services](#adding-new-services)
-5. [Adding Government Department Pages](#adding-government-department-pages)
-6. [Markdown Formatting Guide](#markdown-formatting-guide)
-7. [Best Practices](#best-practices)
-8. [Troubleshooting](#troubleshooting)
+For how to write a guide (tone, templates, and what to include), see
+[CONTENT-GUIDE.md](CONTENT-GUIDE.md). For the wider process, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
----
+## Table of contents
 
-## Getting Started
+1. [What you need](#what-you-need)
+2. [Where content lives](#where-content-lives)
+3. [Editing a file](#editing-a-file)
+4. [Writing a new service guide](#writing-a-new-service-guide)
+5. [Office pages and officials](#office-pages-and-officials)
+6. [Sources](#sources)
+7. [Writing titles](#writing-titles)
+8. [Markdown basics](#markdown-basics)
+9. [Troubleshooting](#troubleshooting)
 
-### What You Need
+## What you need
 
-- A GitHub account (free)
-- Access to the project repository
-- Basic computer skills (typing, copy/paste, saving files)
+- A free [GitHub account](https://github.com/signup)
+- An official source for every fact you add or change (see [Sources](#sources))
 
-### What You DON'T Need
-
-- Git software
-- Command line knowledge
-- Programming experience
-- Any special software installation
-
----
-
-## Understanding the Content Structure
-
-The website content is organized in two main sections under the `content` folder at the root level of the repository (not inside the `src` folder):
+## Where content lives
 
 ```
 content/
 ├── government/
-│   └── departments/         # Executive, legislative, and other department pages
+│   ├── departments/     # Office directory (index.yaml) and office pages
+│   └── officials/       # Elected officials (officials.json)
 └── services/
     ├── agriculture-fisheries/
     ├── business/
@@ -53,430 +47,156 @@ content/
     └── social-welfare/
 ```
 
-### Three Types of Files
+Each service category folder holds:
 
-1. **Index Files** (`index.yaml`) — List all the pages in a category
-2. **Content Files** (`.md` files) — The actual page content written in Markdown
-3. **Data Files** (`.json` files) — Optional companion files that supply dynamic values (names, titles, dates) into the matching `.md` file using `{PLACEHOLDER}` tokens
+- **`index.yaml`**: the list of guides in that category.
+- **`{slug}.md`**: one guide, written in [Markdown](#markdown-basics). The file
+  name matches the guide's `slug` in `index.yaml`.
 
----
+## Editing a file
 
-## Editing Content Files
+### 1. Open the file and edit it
 
-### Step 1: Navigate to the File
+Go into `content`, then the folder you need, and click the file. Click the
+**pencil icon** (Edit this file) at the top right, then make your changes.
 
-1. Go to the GitHub repository in your web browser
-2. Click on the `content` folder (at the root level)
-3. Click on `services` for service pages, or `government` for department/office pages
-4. Choose the category folder (e.g., `education` or `departments`)
-5. Click on the file you want to edit (e.g., `apply-for-local-scholarships.md` or `executive.md`)
+If you aren't a member of the project, GitHub will say it needs to create a
+copy of the repository (a "fork") for you. That's expected; continue.
 
-### Step 2: Edit the File
+### 2. Save as a new branch
 
-1. Click the **pencil icon** (✏️) in the top-right corner of the file view
-2. Make your changes in the text editor
-3. Scroll down to the bottom of the page
+Click **Commit changes…** and write a short message saying what you changed,
+for example `content: update scholarship requirements`.
 
-### Step 3: Save Your Changes
+- **Members:** choose **Create a new branch for this commit and start a pull
+  request**. Never choose "Commit directly to the `main` branch".
+- **Everyone else:** click **Propose changes**.
 
-1. In the "Commit changes" section at the bottom:
-   - **Commit message**: Write a brief description of what you changed
-   - Example: "Updated scholarship application requirements"
-2. Click **"Commit changes"** button
+### 3. Open the pull request
 
-### Step 4: Verify Your Changes
+On the next page, say what changed and link the official source for each fact.
+Then click **Create pull request**.
 
-1. The page will refresh and show your updated content
-2. You can see the changes in the file history
+A preview link to the site with your change appears in the pull request after a
+few minutes (for a pull request from a fork, once a maintainer approves it);
+open it and check your page. A maintainer will review it and may
+ask for changes. To make them, open the file again **on your branch** (not
+`main`), edit it, and commit to that same branch. The pull request updates
+automatically.
 
----
+## Writing a new service guide
 
-## Adding New Services
+Pages listed in a category's `index.yaml` without a guide show on the site as
+"Guide being written". To write one:
 
-### Method 1: Adding a New Service to an Existing Category
+1. Check that no one else is writing it (see
+   [CONTRIBUTING.md](CONTRIBUTING.md#before-you-start)).
+2. Open the category folder and click **Add file** → **Create new
+   file**.
+3. Name it with the page's exact `slug` from `index.yaml`, plus `.md`, for
+   example `apply-for-local-scholarships.md`.
+4. Write the guide using the service page template in
+   [CONTENT-GUIDE.md](CONTENT-GUIDE.md).
+5. Save it as a new branch and open a pull request, as in
+   [Editing a file](#editing-a-file).
 
-#### Step 1: Create the Content File
-
-1. Navigate to the category folder (e.g., `education`)
-2. Click **"Add file"** → **"Create new file"**
-3. Name the file using this format: `your-service-name.md`
-   - Use lowercase letters and hyphens
-   - Example: `apply-for-summer-job-programs.md`
-4. Add your content using the markdown format (see formatting guide below)
-5. Click **"Commit new file"**
-
-#### Step 2: Update the Index File
-
-1. Go back to the category folder
-2. Click on `index.yaml`
-3. Click the pencil icon to edit
-4. Add your new service to the list:
+To add a guide that isn't listed yet, also add it to `index.yaml` **on the same
+branch**: after your first commit, open `index.yaml` on your new branch, add an
+entry, and choose **Commit directly to** your branch.
 
 ```yaml
 pages:
-  - name: 'Your Service Name'
-    slug: 'your-service-name'
-    description: 'Brief description of the service.'
+  - name: 'Apply for local scholarships'
+    slug: 'apply-for-local-scholarships'
+    description: 'How to apply for scholarships from the City.'
 ```
 
-5. Save the changes
+Adding a whole new **category** needs code changes; ask in an issue, or see
+[CONTRIBUTING.md](CONTRIBUTING.md#content).
 
-### Method 2: Creating a New Category
+## Office pages and officials
 
-#### Step 1: Create the Category Folder
+- **Office directory:** `content/government/departments/index.yaml` lists every
+  City office with its group, head, and phone numbers. The comment at the top
+  of the file explains each field. Copy phone numbers exactly as the City
+  publishes them.
+- **Office pages:** `content/government/departments/{slug}.md` is the page's
+  text, and the matching `{slug}.json` holds its summary facts (address, hours,
+  email) with their source, and the service guides handled there.
+- **Officials:** names, photos, and contacts are in
+  `content/government/officials/officials.json`.
 
-1. Go to `content/services/`
-2. Click **"Add file"** → **"Create new file"**
-3. Name it: `your-category-name/index.yaml`
-4. Add the basic structure:
+These files are strict about format. If you're unsure, describe the change in
+an issue and a maintainer will make it.
 
-```yaml
-# Your Category Name Pages
-# This file contains all the pages/services available under the Your Category Name category
+## Sources
 
-pages:
-  - name: 'Your First Service'
-    slug: 'your-first-service'
-    description: 'Description of your first service.'
-```
+Every fact a resident relies on (fees, requirements, hours, addresses, phone
+numbers, deadlines, eligibility) needs an official source: the Citizen's
+Charter, the office's page or City Government news on davaocity.gov.ph, or an
+ordinance. See [CONTENT-GUIDE.md](CONTENT-GUIDE.md#sources-come-first) for the
+order to use them in.
 
-#### Step 2: Create Service Content Files
+- Link the source in your pull request.
+- Log it in [docs/data-sources.md](docs/data-sources.md).
+- If you can't confirm something, leave it out or mark it as needing
+  verification. Don't guess.
 
-Follow the same process as Method 1 to add individual service files.
+## Writing titles
 
----
+Start guide titles with what the resident wants to do:
+**[action verb] + [service] + [who or why, if needed]**.
 
-## Adding Government Department Pages
+| ✅ Do                                      | ❌ Avoid                         |
+| ------------------------------------------ | -------------------------------- |
+| Apply for a Health Card for work or study  | Health Card Application Process  |
+| Secure a Sanitary Permit for your business | Sanitary Permit Requirements     |
+| Access educational support programs        | LGU Educational Support Services |
 
-Government department pages live under `content/government/` and follow the same two-file pattern as services.
+Keep titles to about 5–10 words, and descriptions in `index.yaml` to one or two
+sentences.
 
-### Editing an Existing Department Page
-
-1. Navigate to `content/government/departments/`
-2. Click on the department file you want to edit (e.g., `executive.md`)
-3. Click the pencil icon, make your changes, and commit
-
-### Adding a New Department Page
-
-#### Step 1: Create the Content File
-
-1. Navigate to `content/government/departments/`
-2. Click **"Add file"** → **"Create new file"**
-3. Name the file: `your-department-name.md`
-4. Add your content following the department page template (see Content Guide)
-5. Click **"Commit new file"**
-
-#### Step 2: Update the Index File
-
-1. Go back to `content/government/departments/`
-2. Click on `index.yaml`
-3. Click the pencil icon to edit
-4. Add your new department to the list:
-
-```yaml
-pages:
-  - name: 'Your Department Name'
-    slug: 'your-department-name'
-    description: 'Brief description of the department.'
-```
-
-5. Save the changes
-
-### Using Dynamic Data in Department Pages
-
-Department pages support `{PLACEHOLDER}` tokens that are automatically replaced with values from a companion JSON file of the same name. For example, `executive.md` can reference `{MAYOR}` and `{GOVERNMENT_NAME}`, which are defined in `executive.json`:
-
-```json
-{
-  "GOVERNMENT_NAME": "Lapu Lapu City",
-  "MAYOR": "Ma. Cynthia K. Chan",
-  "MAYOR_HE_SHE": "she",
-  "HONORIFIC_TITLE": "Honorable",
-  "VICE_MAYOR": "Celedonio B. Sitoy",
-  "VICE_MAYOR_HE_SHE": "he",
-  "YEAR_ELECTED": "2022"
-}
-```
-
-To update official names or titles, **edit only the JSON file** — the markdown content updates automatically. If no JSON file exists, placeholders fall back to environment variables (`VITE_MAYOR`, etc.) or are left as-is.
-
-> **Note:** Adding a brand-new government _category_ (e.g., a section alongside `departments`) requires a developer to register it in `src/data/government.yaml` and `src/data/yamlLoader.ts`.
-
----
-
-## Markdown Formatting Guide
-
-Markdown is a simple way to format text. Here are the most common formatting options:
-
-### Headers
+## Markdown basics
 
 ```markdown
-# Main Title (largest)
+# Page title (once, at the top)
 
-## Section Title
+## Section heading
 
-### Subsection Title
+### Smaller heading
 
-#### Smaller Title
-```
+**Bold** and _italic_ text
 
-### Text Formatting
+- Bullet point
+- Another bullet point
 
-```markdown
-**Bold text**
-_Italic text_
-`Code or special terms`
-```
+1. Numbered step
+2. Next step
 
-### Lists
-
-```markdown
-- Bullet point 1
-- Bullet point 2
-  - Sub-bullet point
-
-1. Numbered list item 1
-2. Numbered list item 2
-```
-
-### Links
-
-```markdown
 [Link text](https://example.com)
+
+| Column 1 | Column 2 |
+| -------- | -------- |
+| Cell     | Cell     |
+
+> A note or caution
 ```
-
-### Tables
-
-```markdown
-| Column 1     | Column 2     | Column 3     |
-| ------------ | ------------ | ------------ |
-| Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 |
-| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 |
-```
-
-### Horizontal Lines
-
-```markdown
----
-```
-
-### Blockquotes
-
-```markdown
-> This is a quote or important note
-```
-
----
-
-## Best Practices
-
-### Content Writing Tips
-
-1. **Use Clear, Simple Language**
-   - Write for the general public
-   - Avoid technical jargon
-   - Use short sentences and paragraphs
-
-2. **Be Specific and Helpful**
-   - Include exact steps to follow
-   - Mention required documents
-   - Provide contact information when possible
-
-3. **Include Practical Information**
-   - Office hours
-   - Required documents
-   - Processing time
-   - Fees (if any)
-   - Contact details
-
-### Service Title and Description Pattern
-
-When creating services, use this pattern for titles and descriptions to make them more citizen-friendly:
-
-#### ✨ Pattern Formula
-
-**[Action verb] + [service/benefit] + [who/where/why if needed]**
-
-#### Guidelines
-
-- **Start with an action verb**: Get, Access, Go, Join, Apply, Secure, Take, Receive
-- **Keep it short and simple**: usually 5–10 words
-- **Citizen-focused**: written in "you" language, no jargon
-- **Outcome-based**: highlights the benefit or purpose of the service
-
-#### Good Examples
-
-- Apply for a Health Card for work or study
-- Secure a Sanitary Permit for your business
-- Take a free rabies vaccination after an animal bite
-- Get free family planning counseling and services
-- Receive free TB testing and medicines
-- Access educational support programs from the LGU
-- Join health programs for nutrition and dengue control
-- Go to the local hospital for treatment or confinement
-
-#### What to Avoid
-
-❌ "Health Card Application Process" (too technical)
-
-❌ "Sanitary Permit Requirements" (not action-oriented)
-
-❌ "LGU Educational Support Services" (jargon-heavy)
-
-✅ "Apply for a Health Card for work or study"
-
-✅ "Secure a Sanitary Permit for your business"
-
-✅ "Access educational support programs from the LGU"
-
-### File Organization
-
-1. **Use Descriptive File Names**
-   - `apply-for-local-scholarships.md` ✅
-   - `scholarship.md` ❌
-
-2. **Keep Descriptions Short**
-   - Index file descriptions should be 1-2 sentences
-   - Focus on what the service does
-
-3. **Maintain Consistency**
-   - Use the same format for similar services
-   - Follow the existing structure
-
-### Content Structure Template
-
-```markdown
-# Service Name — Location
-
-Brief introduction explaining what this service is for.
-
----
-
-## What You Need to Know
-
-Key information about the service.
-
-## Requirements
-
-- List of required documents
-- Eligibility criteria
-- Any prerequisites
-
-## How to Apply
-
-### Step 1: Prepare Documents
-
-- List required documents
-
-### Step 2: Submit Application
-
-- Where to go
-- What to bring
-- Processing time
-
-### Step 3: Follow Up
-
-- How to check status
-- What happens next
-
-## Important Notes
-
-- Any special considerations
-- Deadlines
-- Contact information
-
-## Related Services
-
-- Links to other relevant services
-```
-
----
 
 ## Troubleshooting
 
-### Common Issues and Solutions
+**The pencil icon is missing or greyed out.** Make sure you're signed in to
+GitHub and viewing a file, not a folder.
 
-#### "I can't find the file I want to edit"
+**My change isn't on the live site.** Changes go live a few minutes after a
+maintainer approves and merges the pull request.
 
-- For service pages: `content/services/[category]/`
-- For government/department pages: `content/government/[category]/`
-- Check if the file exists by looking at the folder contents
-- Remember: the `content` folder is at the root level of the repository, not inside `src`
+**I made a mistake.** Edit the file again on your branch and commit the
+correction; the pull request updates. If it's already merged, open an issue
+describing the mistake.
 
-#### "My changes aren't showing up"
+**The page looks wrong after my edit.** Compare your file with a similar guide
+that works, and check the [Markdown basics](#markdown-basics).
 
-- Make sure you clicked "Commit changes" after editing
-- Check that you're looking at the right file
-- Wait a few minutes for changes to appear on the live site
-
-#### "I made a mistake and want to undo changes"
-
-- Go to the file you edited
-- Click on "History" (clock icon)
-- Find the version before your changes
-- Click "Revert" to undo
-
-#### "I can't create a new file"
-
-- Make sure you have permission to edit the repository
-- Check that you're in the right folder
-- Try refreshing the page and starting over
-
-#### "The formatting looks wrong"
-
-- Check that you're using the correct markdown syntax
-- Make sure there are no extra spaces or characters
-- Compare with existing files that work correctly
-
-### Getting Help
-
-If you're still having trouble:
-
-1. **Check existing files for examples**
-
-- Look at similar files to see how they're formatted
-- Copy the structure of working files
-
-2. **Ask for help**
-
-- Contact the project administrator
-- Ask a colleague who has used GitHub before
-
-3. **Start small**
-
-- Make small changes first to get comfortable
-- Practice with less important content before editing critical information
-
----
-
-## Quick Reference
-
-### Essential Markdown Commands
-
-- `#` = Large header
-- `##` = Medium header
-- `**text**` = Bold
-- `*text*` = Italic
-- `- item` = Bullet point
-- `[link](url)` = Link
-- `---` = Horizontal line
-
-### File Naming Rules
-
-- Use lowercase letters
-- Use hyphens instead of spaces
-- Be descriptive but concise
-- Match the slug in the index file
-
-### Common File Paths
-
-- Education services: `content/services/education/`
-- Health services: `content/services/health-services/`
-- Business services: `content/services/business/`
-- Government departments: `content/government/departments/`
-
-**Note:** The `content` folder is located at the root level of the repository, not inside the `src` folder.
-
----
-
-_This guide is designed to help non-technical users manage content effectively. If you need additional help or have suggestions for improving this guide, please contact the project administrator._
+**I'm stuck.** Open an
+[issue](https://github.com/BetterDavaoCity-ORG/betterdavaocity/issues)
+describing what you're trying to do, and a maintainer will help.

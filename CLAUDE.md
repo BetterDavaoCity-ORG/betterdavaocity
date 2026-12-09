@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev          # Start development server (localhost:5173)
-npm run build        # TypeScript check + Vite production build
+npm run build        # Content check + TypeScript check + Vite production build
+npm run check:content # Validate content files (scripts/check-content.js)
 npm run lint         # Run ESLint
 npm run lint:fix     # Auto-fix ESLint issues
 npm run format       # Format with Prettier
@@ -22,11 +23,15 @@ This is a React 19 + TypeScript + Vite app for Philippine Local Government Units
 
 ### Routing
 
-`src/App.tsx` defines six routes:
+`src/App.tsx` defines these routes:
 
 - `/` — Home page
 - `/services` / `/services/:category` — Services listing
+- `/services/:category/:documentSlug` — Service guide (Document viewer)
 - `/government` / `/government/:category` — Government section listing
+- `/government/:category/:documentSlug` — Government page (Document viewer)
+- `/hotlines` — Emergency and office hotlines
+- `/history` — Short history of the city
 - `/:documentSlug` / `/:lang/:documentSlug` — Document viewer (markdown content, used by both services and government)
 
 ### Content System
@@ -35,7 +40,7 @@ Content is stored as YAML and Markdown files under `content/`. Two parallel cont
 
 #### Services (`content/services/`)
 
-1. **`src/data/services.yaml`** — Top-level service categories (name, slug, icon, description). The `icon` field (a Lucide icon name) is not shown since the civic-blue redesign, which marks topics with their thread colour instead. If icons return, import each Lucide icon by name (never `import * as`, which bundles the whole set); the old name-to-icon map is `src/lib/icons.ts` in git history.
+1. **`src/data/services.yaml`** — Top-level service categories (`category`, `slug`, `description`, `icon`). The `icon` field (a Lucide icon name) is not shown since the civic-blue redesign, which marks topics with their thread colour instead. If icons return, import each Lucide icon by name (never `import * as`, which bundles the whole set); the old name-to-icon map is `src/lib/icons.ts` in git history.
 2. **`content/services/{category-slug}/index.yaml`** — Lists pages under each category (`pages:` array with `name`, `slug`, `description`).
 3. **`content/services/{category-slug}/{page-slug}.md`** — Actual markdown content for each service page.
 
@@ -47,7 +52,7 @@ When adding a new service category, you must:
 
 #### Government (`content/government/`)
 
-1. **`src/data/government.yaml`** — Top-level government categories (name, slug, icon, description).
+1. **`src/data/government.yaml`** — Top-level government categories (`category`, `slug`, `description`, `icon`).
 2. **`content/government/{category-slug}/index.yaml`** — Lists pages under each category.
 3. **`content/government/{category-slug}/{page-slug}.md`** — Markdown content for each department/office page.
 
@@ -55,7 +60,7 @@ When adding a new government category, you must:
 
 - Add an entry to `src/data/government.yaml`
 - Create `content/government/{slug}/index.yaml`
-- Add the static import and mapping entry to `src/data/yamlLoader.ts` (`govCategoryIndexMap`)
+- Add the static import and mapping entry to `src/data/yamlLoader.ts` (`categoryIndexMap`, shared with services)
 
 #### Specialized government pages
 

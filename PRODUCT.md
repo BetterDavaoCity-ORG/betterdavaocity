@@ -52,8 +52,9 @@ verification") than an official portal.
   addresses, contacts, deadlines, and eligibility must be traceable. Reviews are
   saved in `code-reviews/`, and sources are logged in `docs/data-sources.md`
   with a "last checked" date.
-- The project is a fork of `iyanski/betterlocalgov` (the BetterGov.ph-style LGU
-  starter kit). Hosting: Vercel config and Terraform are present.
+- The project is part of the BetterGov.ph movement and is a fork of the
+  `iyanski/betterlocalgov` LGU starter kit. Hosting: Vercel config and
+  Terraform are present.
 
 ## Capabilities and Constraints
 
