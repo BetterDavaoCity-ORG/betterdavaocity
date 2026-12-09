@@ -1,444 +1,173 @@
-# 📝 Content Writing Guide for Local Government Websites
+# Content Guide
 
-This guide helps content contributors create clear, helpful, and accessible content for local government websites.
+How to write BetterDavaoCity's service guides and office pages. For how to
+submit them, see [CONTENT-MANAGEMENT.md](CONTENT-MANAGEMENT.md) (in the
+browser) or [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 🎯 Content Principles
+## Table of contents
 
-### 1. **Citizen-First Approach**
+1. [Who you're writing for](#who-youre-writing-for)
+2. [Sources come first](#sources-come-first)
+3. [Service guides](#service-guides)
+4. [Office pages](#office-pages)
+5. [When sources are unclear](#when-sources-are-unclear)
+6. [Writing style](#writing-style)
+7. [Checklist](#checklist)
 
-- Write for your constituents, not for government officials
-- Use simple, clear language
-- Focus on what citizens need to know and do
-- Include practical, actionable information
+## Who you're writing for
 
-### 2. **Accessibility & Inclusion**
+A Davao City resident on a phone, often on slow or metered data, who wants to
+finish one task: what to bring, how much it costs, where to go, and how long
+it takes. Many readers are seniors, persons with disability, or read with
+difficulty. Write so they can act without calling or queueing just to ask.
 
-- Use plain language (avoid jargon and acronyms)
-- Write in the language your constituents speak
-- Include multiple ways to access information
-- Consider different literacy levels
+## Sources come first
 
-### 3. **Accuracy & Timeliness**
+Every fact a resident relies on (fees, requirements, hours, addresses, phone
+numbers, deadlines, eligibility) must trace to a source. Find the source before
+you write, not after.
 
-- Verify all information before publishing
-- Include dates and update schedules
-- Provide current contact information
-- Update content regularly
+**Use, in this order:**
 
-## 📋 Content Structure
+1. The City's **Citizen's Charter** (2024 revision, Volumes I and II).
+2. The office's own page on **davaocity.gov.ph**.
+3. **City Government of Davao news** on davaocity.gov.ph.
+4. Ordinances and other official documents.
 
-### Department/Office Page Template
+News from outside outlets (SunStar, Edge Davao, and so on) can add context, but
+only in an "as reported" callout (see
+[When sources are unclear](#when-sources-are-unclear)).
 
-```markdown
-# [Department/Office Name] — [City Government of Davao]
+If an official page has been taken down, cite an archived copy from the
+[Wayback Machine](https://web.archive.org/) and say so ("archived copy").
 
-Brief description of the department, its mandate, and who it serves.
+Log every source in [docs/data-sources.md](docs/data-sources.md), and list it
+in the page's Sources line, marking outside outlets "(as reported)".
 
----
+## Service guides
 
-## About the Office
+A guide lives at `content/services/{category}/{slug}.md`, where `slug` matches
+its entry in that category's `index.yaml`.
 
-| Information  | Details             |
-| ------------ | ------------------- |
-| **Head**     | [Name and Position] |
-| **Location** | [Office/Building]   |
-| **Phone**    | [Phone Number]      |
-| **Email**    | [Email Address]     |
-| **Hours**    | [Operating Hours]   |
-
----
-
-## Mandate and Functions
-
-Brief statement of the legal mandate and primary functions.
-
-- [Core function 1]
-- [Core function 2]
-- [Core function 3]
-
----
-
-## Key Programs and Services
-
-### [Program or Service Name]
-
-Short description of the program and who benefits from it.
-
-### [Program or Service Name]
-
-Short description of the program and who benefits from it.
-
----
-
-## Contact Information
-
-- **Address**: [Full Address with Landmarks]
-- **Phone**: [Phone Number]
-- **Email**: [Email Address]
-- **Facebook**: [Facebook Page - if available]
-```
-
-### Service Page Template
+### Structure
 
 ```markdown
-# [Service Name] — [City Government of Davao]
+# Apply for Local Scholarships — Davao City
 
-Brief, clear description of what this service is and who it's for.
-
----
-
-## What You Need to Know
-
-| Information         | Details                |
-| ------------------- | ---------------------- |
-| **Where**           | [Office/Location Name] |
-| **When**            | [Schedule/Hours]       |
-| **Requirements**    | [What to bring]        |
-| **Cost**            | [Fees - if any]        |
-| **Processing Time** | [How long it takes]    |
+One or two sentences: what this is, which office runs it, and how you apply.
 
 ---
 
-## How to Apply
+## 1) Who Can Apply
 
-### Step 1: [Action]
-
-- [Specific instruction]
-- [What to bring/prepare]
-
-### Step 2: [Action]
-
-- [Specific instruction]
-- [Where to go/contact]
-
-### Step 3: [Action]
-
-- [Specific instruction]
-- [What happens next]
+...
 
 ---
 
-## Requirements
+## 2) Documents
 
-### Documents Needed
-
-- [ ] [Document 1] - [Where to get it]
-- [ ] [Document 2] - [Where to get it]
-- [ ] [Document 3] - [Where to get it]
-
-### Eligibility
-
-- [Who can apply]
-- [Age requirements]
-- [Residency requirements]
-- [Other qualifications]
+...
 
 ---
 
-## Contact Information
+## 3) How to Apply
 
-- **Office**: [Office Name]
-- **Address**: [Full Address with Landmarks]
-- **Phone**: [Phone Number]
-- **Email**: [Email Address]
-- **Hours**: [Operating Hours]
-- **Facebook**: [Facebook Page - if available]
+1. First step.
+2. Next step.
 
 ---
 
-## Frequently Asked Questions
+## Contact
 
-**Q: [Common Question]**
-A: [Clear, helpful answer]
-
-**Q: [Common Question]**
-A: [Clear, helpful answer]
+- **Office name**
+  Room, building, street, Davao City
+  Phone: (082) 241-1000 local 247
 
 ---
 
-## Related Services
-
-- [Link to related service 1]
-- [Link to related service 2]
-- [Link to related service 3]
+_Sources: [Citizen's Charter, Volume I (2024 revision)](https://...), pp. 12-14;
+[Office page](https://...). Last verified: 2026-12-10._
 ```
 
-## ✍️ Writing Guidelines
+- **Title:** start with what the resident wants to do, and end with
+  `— Davao City`. See [Writing titles](CONTENT-MANAGEMENT.md#writing-titles).
+- **First paragraph:** it becomes the guide's description in listings and
+  search, so make it stand alone.
+- **Sections:** in the order a resident needs them, separated by `---`. Number
+  them (`## 1) …`) when they're steps in a process. Common sections are who
+  qualifies, documents, fees, how to apply, and processing time.
+- **Contact** comes last, then the **Sources line**, with the page numbers you
+  used and the date you last checked them.
 
-### Language and Tone
+## Office pages
 
-**✅ DO:**
+An office page is `content/government/departments/{slug}.md`, for an office
+listed in that folder's `index.yaml`.
 
-- Use active voice: "You can apply online" not "Applications can be submitted online"
-- Write in second person: "You need to bring..." not "Applicants need to bring..."
-- Use simple words: "help" not "assistance"
-- Be specific: "Bring 2 valid IDs" not "Bring identification"
+- `# Office name`, then a short paragraph on what the office does and what
+  residents go there for.
+- `## Everything the City lists for this office`: the services from its
+  official page or the Citizen's Charter, in plain words.
+- A Sources line, as in service guides.
 
-**❌ DON'T:**
+The office's address, hours, and email go in the matching `{slug}.json`
+(`summary`), with their source, not in the Markdown. Its phone numbers come
+from the directory in `index.yaml`; the comment at the top of that file
+explains each field.
 
-- Use government jargon: "LGU" instead of "local government"
-- Use acronyms without explanation
-- Write in third person
-- Use passive voice unnecessarily
+## When sources are unclear
 
-### Formatting Best Practices
+Never fill a gap with a guess. A resident who trusts a wrong fee or phone
+number makes a wasted trip.
 
-#### Tables
+- **Missing:** say so and point to the office. "The charter does not state an
+  amount. Ask the EBSU."
+- **Ambiguous:** quote the source and say what's unclear.
+- **Sources disagree:** give both, with their dates, and tell readers to
+  confirm.
+- **Dated:** show the year or school year with any amount or schedule from the
+  news ("SY 2025–2026 amounts").
 
-Use tables for structured information:
+**City news about an ongoing program** (such as this year's scholarship
+amounts) goes in the main text, with its year. **One-off events and outside
+outlets** go in a callout, so no one mistakes a past event for a standing
+service:
 
 ```markdown
-| Service         | Location           | Hours            | Contact |
-| --------------- | ------------------ | ---------------- | ------- |
-| Health Check-up | City Health Office | Mon-Fri, 8AM-5PM |         |
+> **As reported by the City Information Office:** the CAgrO gave free
+> fertilizer to 200 durian farmers in April 2024. Confirm with the office.
+
+> **As reported (SunStar Davao, April 2026):** applications ran from April 6
+> to 24, 2026. Confirm with the EBSU office.
 ```
 
-#### Lists
-
-Use numbered lists for steps, bullet points for options:
-
-```markdown
-1. Go to the office
-2. Fill out the form
-3. Submit requirements
-
-- Option 1: Online application
-- Option 2: In-person application
-- Option 3: Mail-in application
-```
-
-#### Headings
-
-Use clear, descriptive headings:
-
-```markdown
-## How to Apply for a Business Permit
-
-## What Documents Do You Need?
-
-## Where to Get Help
-```
-
-### Content Types
-
-#### 0. Department/Office Pages
-
-- Office mandate and legal basis
-- Key officials and contact info
-- Programs and services offered
-- Links to relevant service pages
-
-#### 1. Service Information
-
-- What the service is
-- Who can use it
-- How to access it
-- What it costs
-- How long it takes
-
-#### 2. Step-by-Step Guides
-
-- Clear, numbered steps
-- What to bring to each step
-- Where to go
-- Who to contact
-- What happens next
-
-#### 3. Contact Information
-
-- Office name and location
-- Complete address with landmarks
-- Phone numbers (landline and mobile)
-- Email addresses
-- Operating hours
-- Social media (if official)
-
-#### 4. Requirements Lists
-
-- Documents needed
-- Eligibility criteria
-- Fees and costs
-- Processing times
-
-## 🔧 Dynamic Content with Placeholders
-
-Markdown pages can use `{PLACEHOLDER}` tokens for values that change between LGUs (official names, dates, etc.). Tokens are replaced at load time using a companion JSON file with the same slug.
-
-### How It Works
-
-| File             | Purpose                                                     |
-| ---------------- | ----------------------------------------------------------- |
-| `executive.md`   | Markdown content with `{MAYOR}`, `{GOVERNMENT_NAME}` tokens |
-| `executive.json` | Key-value pairs that supply the token values                |
-
-Resolution order:
-
-1. Value from the companion `.json` file
-2. `VITE_<KEY>` environment variable
-3. Token left unchanged (e.g. `{MAYOR}`)
-
-### When to Use Placeholders
-
-- Official names (mayor, vice mayor, department heads)
-- LGU name and address
-- Dates and election years
-- Any value that differs per deployment
-
-### When NOT to Use Placeholders
-
-- Narrative paragraphs and descriptions — write these directly
-- Content that changes frequently — update the markdown instead
-- Values that don't vary across deployments
-
-### Keeping JSON Files Updated
-
-When officials change, **only update the JSON file** — no need to touch the markdown:
-
-```json
-{
-  "MAYOR": "New Mayor Name",
-  "YEAR_ELECTED": "2025"
-}
-```
-
-## 🌐 Multilingual Content
-
-### Language Considerations
-
-1. **Primary Language**: Write in the language most citizens speak
-2. **Secondary Languages**: Provide translations for key information
-3. **Local Terms**: Use local names for places and services
-4. **Cultural Context**: Consider local customs and practices
-
-### Translation Guidelines
-
-- Translate meaning, not just words
-- Use local terminology
-- Test with native speakers
-- Keep formatting consistent
-- Update all languages when content changes
-
-## 📱 Mobile-Friendly Content
-
-### Formatting for Mobile
-
-- Use short paragraphs (2-3 sentences)
-- Break up long lists
-- Use bullet points and tables
-- Include clear headings
-- Test on mobile devices
-
-### Navigation
-
-- Use descriptive link text
-- Group related information
-- Provide multiple ways to find content
-- Include search functionality
-
-## 🔍 SEO and Discoverability
-
-### Keywords
-
-- Use terms citizens search for
-- Include location names
-- Use service-specific keywords
-- Avoid government jargon
-
-### Meta Information
-
-- Write clear page titles
-- Include helpful descriptions
-- Use relevant keywords
-- Update regularly
-
-## 📊 Content Quality Checklist
-
-Before publishing, verify:
-
-### Content Accuracy
-
-- [ ] All information is current and correct
-- [ ] Contact information is verified
-- [ ] Requirements are accurate
-- [ ] Procedures are up-to-date
-- [ ] Links are working
-
-### Language and Clarity
-
-- [ ] Written in plain language
-- [ ] No unnecessary jargon
-- [ ] Clear and concise
-- [ ] Appropriate for target audience
-- [ ] Free of spelling/grammar errors
-
-### Structure and Formatting
-
-- [ ] Clear headings and sections
-- [ ] Proper use of lists and tables
-- [ ] Consistent formatting
-- [ ] Mobile-friendly layout
-- [ ] Easy to scan and read
-
-### Accessibility
-
-- [ ] Alt text for images
-- [ ] Descriptive link text
-- [ ] Proper heading hierarchy
-- [ ] Good color contrast
-- [ ] Keyboard navigation friendly
-
-## 🎨 Visual Content Guidelines
-
-### Images
-
-- Use high-quality, relevant images
-- Include alt text descriptions
-- Optimize file sizes
-- Use consistent styling
-- Show real people and places when possible
-
-### Icons and Graphics
-
-- Use clear, recognizable icons
-- Maintain consistent style
-- Ensure accessibility
-- Use appropriate colors
-- Test on different devices
-
-## 📈 Content Performance
-
-### Measuring Success
-
-- Track page views and engagement
-- Monitor search queries
-- Collect user feedback
-- Analyze user journeys
-- Identify popular content
-
-### Continuous Improvement
-
-- Regular content audits
-- User testing and feedback
-- A/B testing for important pages
-- Regular updates and maintenance
-- Staff training and development
-
-## 🆘 Getting Help
-
-### Resources
-
-- **Style Guide**: Follow this guide for consistency
-- **Templates**: Use provided templates for new content
-- **Examples**: Review existing content for reference
-- **Training**: Attend content writing workshops
-
-### Support
-
-- **Content Team**: Contact your content team for guidance
-- **Technical Support**: Get help with technical issues
-- **Review Process**: Submit content for review before publishing
-- **Feedback**: Share feedback and suggestions
-
----
-
-**Remember**: Good content helps citizens access government services more easily. Take time to write clearly and test with real users.
+## Writing style
+
+- **Plain words, second person, active voice:** "Bring two valid IDs", not
+  "Applicants are required to present valid identification."
+- **Spell out acronyms** the first time: "Educational Benefit System Unit
+  (EBSU)".
+- **Be specific:** exact amounts (₱1,500), dates, room numbers, and how many
+  copies.
+- **Short paragraphs** and lists that read well on a small screen.
+- **Tables** for comparing options (programs, fees, schedules); numbered lists
+  for steps.
+- **Bold** only the facts people scan for: amounts, deadlines, places.
+- **Phone numbers** with the area code: `(082) 241-1000 local 247`.
+- **Link** to official portals and forms where residents act.
+- Keep it clear the site is independent: describe the City's services, but
+  don't write as if you speak for the City.
+
+## Checklist
+
+Before opening a pull request:
+
+- [ ] Every fact has an official source, listed in the Sources line and logged
+      in `docs/data-sources.md`.
+- [ ] Gaps and conflicts are stated, not guessed; dated news shows its year.
+- [ ] The title starts with an action and ends with `— Davao City`.
+- [ ] The first paragraph makes sense on its own.
+- [ ] Plain language; acronyms spelled out.
+- [ ] Links work, and phone numbers match the source exactly.
+- [ ] The page reads well at phone width (`npm run dev`, or the pull request's
+      preview).
