@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "A. Pichon St. (at the back of the City Hall Annex Building), Davao City",
+        "map": "https://www.google.com/maps/place/City+Social+Welfare+and+Development+Office/@7.0632679,125.6085288,17z/data=!4m15!1m8!3m7!1s0x32f96d78c3b74ad1:0xca167ddb783330bc!2sCity+Social+Welfare+and+Development+Office!8m2!3d7.0632679!4d125.6085288!10e1!16s%2Fg%2F1hc0x8r13!3m5!1s0x32f96d78c3b74ad1:0xca167ddb783330bc!8m2!3d7.0632679!4d125.6085288!16s%2Fg%2F1hc0x8r13"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "cswdo@davaocity.gov.ph",
+        "href": "mailto:cswdo@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/cswdodavaocity",
+        "href": "https://www.facebook.com/cswdodavaocity"
+      }
+    ],
+    "source": {
+      "label": "City Social Welfare and Development Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "social-welfare",
+      "slug": "apply-for-senior-citizen-solo-parent-or-pwd-assistance"
+    },
+    {
+      "category": "social-welfare",
+      "slug": "get-family-and-community-welfare-support"
+    },
+    {
+      "category": "social-welfare",
+      "slug": "join-livelihood-or-skills-training-programs"
+    },
+    {
+      "category": "social-welfare",
+      "slug": "receive-relief-goods-or-cash-aid-during-disasters"
+    }
+  ]
+}

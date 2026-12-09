@@ -26,8 +26,9 @@ import {
 import SEO from '../components/SEO';
 import GuideSummary from '../components/GuideSummary';
 import { getGuideSummary } from '../lib/guideSummary';
-import { correctionIssueUrl } from '../data/repo';
+import IndependentGuideNote from '../components/IndependentGuideNote';
 import { threadClass } from '../lib/threads';
+import OfficePage from './OfficePage';
 
 // Maps document slugs to specialized page components.
 // Add entries here when a document needs a dedicated layout beyond generic markdown.
@@ -39,6 +40,19 @@ const SPECIALIZED_PAGES: Record<
     documentSlug: string;
   }>
 > = {};
+
+// Maps government category slugs to the component that renders each of
+// their documents, e.g. every office page under /government/departments.
+const SPECIALIZED_CATEGORY_PAGES: Record<
+  string,
+  React.ComponentType<{
+    markdownContent: MarkdownContent;
+    breadcrumbs: { label: string; href: string }[];
+    documentSlug: string;
+  }>
+> = {
+  departments: OfficePage,
+};
 
 interface DocumentProps {
   theme?: string;
@@ -185,6 +199,16 @@ export default function Document({
               followed a link from this site, check your connection and reload.
             </p>
             <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+              {categoryType === 'government' && category === 'departments' && (
+                // An office without its own page is still in the directory,
+                // with its phone numbers.
+                <Link
+                  to="/government/departments"
+                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                >
+                  See all departments and offices
+                </Link>
+              )}
               {category && categoryType === 'service' && (
                 <Link
                   to={`/services/${category}`}
@@ -254,8 +278,15 @@ export default function Document({
         p => p.categorySlug === relatedTopic.slug && p.slug !== documentSlug
       )
     : [];
+  // Without related guides there is no side column, so the article takes
+  // the full width rather than leaving an empty quarter.
+  const hasSide = related.length > 0;
 
-  const SpecializedPage = SPECIALIZED_PAGES[documentSlug ?? ''];
+  const SpecializedPage =
+    SPECIALIZED_PAGES[documentSlug ?? ''] ??
+    (categoryType === 'government'
+      ? SPECIALIZED_CATEGORY_PAGES[category ?? '']
+      : undefined);
   if (SpecializedPage) {
     return (
       <SpecializedPage
@@ -278,10 +309,15 @@ export default function Document({
       />
       <div className="site-container py-6 md:py-10">
         <Breadcrumbs className="mb-4" items={breadcrumbs} collapseOnPhone />
-        {/* --guide-w is the article's measure: it caps the grid column on lg
-            and the article itself on smaller screens. */}
-        <div className="[--guide-w:52rem] grid grid-cols-1 lg:grid-cols-[minmax(0,var(--guide-w))_18rem] gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6">
-          <article className="markdown-content min-w-0 max-w-[var(--guide-w)]">
+        {/* From lg the side column takes a quarter of the width (at least
+            18rem) and the article the rest; prose lines stay capped at 72ch
+            by .markdown-content. Below lg the article caps at 52rem. */}
+        <div
+          className={`grid grid-cols-1 gap-x-12 gap-y-10 border-t-[3px] border-navy-900 pt-5 md:pt-6 ${
+            hasSide ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,25%)]' : ''
+          }`}
+        >
+          <article className="markdown-content min-w-0 max-w-[52rem] lg:max-w-none">
             {(() => {
               const summary = getGuideSummary(markdownContent.data);
               const md = (text: string) => (
@@ -311,34 +347,16 @@ export default function Document({
                 </>
               );
             })()}
-            <aside aria-labelledby="independent-title" className="mt-12">
-              <SheetBand
-                id="independent-title"
-                title="This is an independent guide"
-              />
-              <p className="px-4 sm:px-5 py-4 bg-primary-50 rounded-sm text-base leading-relaxed text-navy-800">
-                Always confirm fees and requirements with the official source
-                linked on this page. Spotted something outdated?{' '}
-                <a
-                  href={correctionIssueUrl(
-                    markdownContent.title ?? documentSlug
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
-                >
-                  Report a mistake
-                </a>
-                .
-              </p>
-            </aside>
+            <IndependentGuideNote
+              pageTitle={markdownContent.title ?? documentSlug ?? ''}
+            />
           </article>
-          {related.length > 0 && relatedTopic && (
+          {hasSide && relatedTopic && (
             <aside
               aria-labelledby="related-title"
               className="lg:sticky lg:top-24 lg:self-start"
             >
-              <SheetBand id="related-title" title="More in this topic" />
+              <SheetBand id="related-title" title="More in this topic" dense />
               <p className="slug flex items-center gap-2 pb-1 text-navy-600">
                 <span
                   className={`size-2.5 ${threadClass(relatedTopic.slug)}`}
@@ -347,6 +365,7 @@ export default function Document({
                 {relatedTopic.category}
               </p>
               <RuledList
+                dense
                 items={related.map(page => ({
                   key: page.slug,
                   title: page.name,

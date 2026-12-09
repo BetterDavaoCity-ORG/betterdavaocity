@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Ground Floor, Sangguniang Panlungsod Building, San Pedro St., Davao City",
+        "map": "Sangguniang Panlungsod ng Dabaw, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "casso@davaocity.gov.ph",
+        "href": "mailto:casso@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/DavaoCityAssessorsOffice",
+        "href": "https://www.facebook.com/DavaoCityAssessorsOffice/"
+      }
+    ],
+    "source": {
+      "label": "City Assessor's Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "housing-land-use",
+      "slug": "apply-for-socialized-housing-or-relocation-projects"
+    }
+  ]
+}

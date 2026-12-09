@@ -16,6 +16,30 @@ function interpolate(
   });
 }
 
+// Blocks that are not prose: headings, lists, tables, images, HTML
+// (comments included), rules and code fences.
+const NON_PARAGRAPH = /^(#|[-*+]\s|\d+[.)]\s|\||!\[|<|---|\*\*\*|```|~~~)/;
+
+/** Inline Markdown reduced to its text, for meta tags and plain intros. */
+function stripInlineMarkdown(text: string): string {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/(^|[^\w*])[*_](?!\s)(.+?)(?<!\s)[*_](?![\w*])/g, '$1$2');
+}
+
+/** The first prose paragraph of `body`, as plain text. */
+function extractDescription(body: string): string | undefined {
+  for (const block of body.split(/\n\s*\n/)) {
+    const text = block.replace(/^>\s?/gm, '').trim();
+    if (!text || NON_PARAGRAPH.test(text)) continue;
+    return stripInlineMarkdown(text).replace(/\s+/g, ' ').trim();
+  }
+  return undefined;
+}
+
 export interface MarkdownContent {
   content: string;
   title?: string;
@@ -58,9 +82,10 @@ export async function loadMarkdownContent(
     const titleMatch = content.match(/^#\s+(.+)$/m);
     const title = titleMatch ? titleMatch[1] : undefined;
 
-    const descriptionMatch = content.match(/^#\s+.+$\n\n(.+?)(?:\n\n|$)/s);
-    const description = descriptionMatch
-      ? descriptionMatch[1].replace(/^>\s*/, '').trim()
+    const description = titleMatch
+      ? extractDescription(
+          content.slice((titleMatch.index ?? 0) + titleMatch[0].length)
+        )
       : undefined;
 
     return { content, title, description, data };

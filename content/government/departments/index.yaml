@@ -1,4 +1,797 @@
-# Department Pages
-# This file contains all the pages/governments available under the Department
+# Departments and offices: the directory of City Government offices.
+#
+# Spec: https://claude.ai/artifact/8oBoXKayYLcYaAutPy3iJv
+#
+# Every office on either City list appears here (the Directory of Department
+# Heads and the City's Departments page). Names, heads and phones trace to
+# those pages; see docs/data-sources.md.
+#
+# Field rules:
+# - `contact` is the Directory's "Telephone No." text, copied exactly, so the
+#   split in `phones` can be checked against it. Update both together.
+# - `phones` uses the (082) area code and E.164 `tel`, like officials.json.
+# - `heads` copies the Directory's name and designation. Left out where the
+#   Directory and the office's own City page name different people (listed
+#   under "Needs verification" in docs/data-sources.md).
+# - `aliases` holds other names for the same office, matched by search.
+# - `topic` is a service-category slug from src/data/services.yaml; set only
+#   when the office's work matches that topic.
+# - `link` sends the row somewhere other than an office page.
+# - `description` is added with its own source when the office page is
+#   written, and is cited in that page's Sources line.
+# - `phoneCaveat` is shown to residents under the phones while a number is in
+#   doubt (listed under "Needs verification" in docs/data-sources.md). Remove
+#   it once the office confirms.
 
-pages: []
+title: 'Departments and offices'
+description: 'Every City Government office, with the phone numbers the City publishes.'
+asOf: '2026-12-07'
+sources:
+  - label: 'Directory of Davao City Government Department Heads'
+    url: 'https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/'
+  - label: 'Davao City Departments'
+    url: 'https://davaocity.gov.ph/departments/'
+
+pages:
+  # ---------------------------------------------------------------- permits
+  # The Directory's Business Permits and Licenses Division: the 2024 Citizen's
+  # Charter lists the Bureau's business permits under "City Mayor's Office -
+  # Permits & Licenses Division" (see docs/data-sources.md).
+  - name: 'Business Bureau'
+    slug: 'business-bureau'
+    aliases:
+      [
+        'Business Permits and Licenses Division',
+        'Permits & Licenses Division',
+        'BPLD',
+      ]
+    group: 'permits'
+    topic: 'business'
+    description: "Issues and renews business permits (Mayor's Permits)."
+    officePage: 'https://davaocity.gov.ph/business-bureau/'
+    heads:
+      - name: 'Ms. Maribel T. Paguican'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 377/378'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 377 or 378'
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 380 or 381, business permit questions'
+
+  - name: "City Treasurer's Office"
+    slug: 'city-treasurers-office'
+    acronym: 'CTO'
+    group: 'permits'
+    topic: 'business'
+    description: 'Collects real property tax, business taxes and fees, market fees, and issues community tax certificates (cedula).'
+    officePage: 'https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/'
+    heads:
+      - name: 'Atty. Lawrence D. Bantiding'
+        position: 'City Treasurer'
+    contact: '241-1000 Local 232/382'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 232 or 382'
+      # From the office's City page ("225-02-00 (hotline)"), not the Directory.
+      - display: '(082) 225-0200'
+        tel: '+63822250200'
+        note: 'hotline'
+
+  - name: "City Assessor's Office"
+    slug: 'city-assessors-office'
+    aliases: ['Assessor', 'tax declaration']
+    group: 'permits'
+    topic: 'housing-land-use'
+    description: 'Values land, buildings and machinery for real property tax, and issues tax declarations and landholding certifications.'
+    officePage: 'https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/'
+    heads:
+      - name: 'Engr. Jaime G. Adalin'
+        position: 'City Assessor'
+    contact: '241-1000 Local 370'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 370'
+    phoneCaveat: "The office's own City page gives local 372."
+
+  - name: "City Civil Registrar's Office"
+    slug: 'city-civil-registrars-office'
+    aliases: ["Civil Registrar's Office", 'CCRO', 'civil registry']
+    group: 'permits'
+    description: 'Registers births, marriages and deaths, issues marriage licenses and copies of civil registry documents, and handles corrections.'
+    officePage: 'https://davaocity.gov.ph/city-civil-registrars-office/'
+    heads:
+      - name: 'Atty. Leo Anthony R. Braceros'
+        position: 'City Civil Registrar'
+    contact: '241-1000 Local 364/365'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 364 or 365'
+
+  - name: 'Office of the City Building Official'
+    slug: 'office-of-the-city-building-official'
+    acronym: 'OCBO'
+    group: 'permits'
+    topic: 'infrastructure-public-works'
+    heads:
+      - name: 'Arch. Khashayar L. Toghyani'
+        position: 'Officer-In-Charge'
+    contact: '225-0932/224-4144/300-0226'
+    phones:
+      - display: '(082) 225-0932'
+        tel: '+63822250932'
+      - display: '(082) 224-4144'
+        tel: '+63822244144'
+      - display: '(082) 300-0226'
+        tel: '+63823000226'
+
+  # ---------------------------------------------------------- health-social
+  - name: 'City Health Office'
+    slug: 'city-health-office'
+    acronym: 'CHO'
+    group: 'health-social'
+    topic: 'health-services'
+    description: 'Runs public health services: check-ups, vaccines, maternal and dental care, and disease programs; issues health certificates and sanitary permits.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/city-health-office/'
+    # `heads` left out: the Directory lists Dr. Margie R. Rubio (Officer-In-
+    # Charge) and Dr. Ma. Rosalita B. Domingo (Asst. City Health Officer for
+    # Administration), but the office's City page names Dr. Tomas Miguel S.
+    # Ababon. See "Needs verification" in docs/data-sources.md.
+    contact: '241-1000 Local 630'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 630'
+      # From the office's City page ("09266861531/ 09999380540"), not the
+      # Directory.
+      - display: '0926 686 1531'
+        tel: '+639266861531'
+      - display: '0999 938 0540'
+        tel: '+639999380540'
+
+  - name: 'City Social Welfare and Development Office'
+    slug: 'city-social-welfare-and-development-office'
+    acronym: 'CSWDO'
+    aliases: ["City Social Welfare & Dev't. Office", 'social welfare']
+    group: 'health-social'
+    topic: 'social-welfare'
+    description: 'Gives social welfare help and programs to families, children and youth, women, older persons, persons with disability, and people hit by emergencies.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/'
+    heads:
+      - name: 'Ms. Julie P. Dayaday, RSW, MSSW'
+        position: 'Department Head II'
+    contact: '225-0417 / 227-1617 / 295-3500'
+    phones:
+      # The office's City page marks 225-0417 "(Telefax)".
+      - display: '(082) 225-0417'
+        tel: '+63822250417'
+        note: 'telefax'
+      - display: '(082) 227-1617'
+        tel: '+63822271617'
+      - display: '(082) 295-3500'
+        tel: '+63822953500'
+
+  - name: 'Davao City Housing Office'
+    slug: 'davao-city-housing-office'
+    group: 'health-social'
+    topic: 'housing-land-use'
+    heads:
+      - name: 'Ms. Estela D. Malate, Enp'
+        position: 'Acting Department Head'
+    contact: '241-1000 Local 241/242'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 241 or 242'
+    phoneCaveat: "The City's Directory gives the City Planning and Development Office the same locals. Ask the operator for the Housing Office."
+
+  - name: 'Davao City Treatment and Rehabilitation Center for Drug Dependents'
+    slug: 'davao-city-treatment-and-rehabilitation-center'
+    group: 'health-social'
+    topic: 'health-services'
+    heads:
+      - name: 'Dr. Michelle Maville B. Schlosser'
+        position: 'Officer-In-Charge'
+    contact: '(082) 226-3664'
+    phones:
+      - display: '(082) 226-3664'
+        tel: '+63822263664'
+
+  - name: 'Integrated Gender and Development Division'
+    slug: 'integrated-gender-and-development-division'
+    group: 'health-social'
+    topic: 'social-welfare'
+    heads:
+      - name: 'Ms. Lorna B. Mandin'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 205/339'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 205 or 339'
+
+  - name: 'City Anti-Drug Abuse Council'
+    slug: 'city-anti-drug-abuse-council'
+    acronym: 'CADAC'
+    group: 'health-social'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/cmo-sports-cadac/'
+    # Heads left out: the Directory names Jaffar U. Marohomsalic, the
+    # office's City page names Michael Denton P. Aportadera.
+    contact: '225-1216'
+    phones:
+      - display: '(082) 225-1216'
+        tel: '+63822251216'
+    phoneCaveat: "The office's own City page lists (082) 221-0031 instead."
+
+  - name: 'Office for Senior Citizens Affairs'
+    slug: 'office-for-senior-citizens-affairs'
+    acronym: 'OSCA'
+    group: 'health-social'
+    topic: 'social-welfare'
+    # Departments page only; no phone on either City list.
+
+  - name: 'Lingap'
+    slug: 'lingap'
+    group: 'health-social'
+    topic: 'social-welfare'
+    # Departments page only; no phone on either City list.
+
+  # ----------------------------------------------------------------- safety
+  - name: 'Davao City Central 911 Emergency'
+    slug: 'davao-city-central-911'
+    aliases: ['Central 911']
+    group: 'safety'
+    link: '/hotlines'
+
+  - name: 'Peace 911'
+    slug: 'peace-911'
+    group: 'safety'
+
+  - name: 'Davao City Local Disaster Risk Reduction and Management Office'
+    slug: 'disaster-risk-reduction-and-management-office'
+    acronym: 'CDRRMO'
+    aliases: ['Disaster Risk Reduction and Management Office']
+    group: 'safety'
+    topic: 'disaster-preparedness'
+    heads:
+      - name: 'LtCol. Alfredo D. Baloran (Ret)'
+        position: 'Department Head II'
+    contact: '295-2387 /224-2535 / 285-8984'
+    phones:
+      - display: '(082) 295-2387'
+        tel: '+63822952387'
+      - display: '(082) 224-2535'
+        tel: '+63822242535'
+      - display: '(082) 285-8984'
+        tel: '+63822858984'
+
+  - name: 'Public Safety and Security Office'
+    slug: 'public-safety-and-security-office'
+    acronym: 'PSSO'
+    aliases: ['Public Safety and Security Command Office']
+    group: 'safety'
+    officePage: 'https://davaocity.gov.ph/public-safety-and-security-office/'
+    heads:
+      - name: 'PLtCol. Angel B. Sumagaysay (Ret)'
+        position: 'Acting Department Head'
+    contact: '295-7722/295-3636'
+    phones:
+      - display: '(082) 295-7722'
+        tel: '+63822957722'
+      - display: '(082) 295-3636'
+        tel: '+63822953636'
+
+  - name: 'City Transport and Traffic Management Office'
+    slug: 'city-transport-and-traffic-management-office'
+    acronym: 'CTTMO'
+    aliases: ['City Transportation and Traffic Management Office']
+    group: 'safety'
+    heads:
+      - name: 'Atty. Tristan Dwight P. Domingo'
+        position: 'Acting Department Head'
+    contact: '298-3602 / 301-1313'
+    phones:
+      - display: '(082) 298-3602'
+        tel: '+63822983602'
+      - display: '(082) 301-1313'
+        tel: '+63823011313'
+
+  - name: 'Vices Regulation Unit'
+    slug: 'vices-regulation-unit'
+    acronym: 'VRU'
+    group: 'safety'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/'
+    # Heads left out: the Directory names Jacy Jay B. Francia, the office's
+    # City page names Hernando Q. Las.
+    contact: '224-0079'
+    phones:
+      - display: '(082) 224-0079'
+        tel: '+63822240079'
+
+  # ----------------------------------------------------------- public-works
+  - name: "City Engineer's Office"
+    slug: 'city-engineers-office'
+    acronym: 'CEO'
+    group: 'public-works'
+    topic: 'infrastructure-public-works'
+    officePage: 'https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/'
+    # Heads left out: the Directory names Atty. Janis Louis H. Esparcia, the
+    # office's City page names Atty. Joseph Dominic S. Felizarta.
+    contact: '224-4144'
+    phones:
+      - display: '(082) 224-4144'
+        tel: '+63822244144'
+
+  - name: 'Ancillary Services Unit'
+    slug: 'ancillary-services-unit'
+    acronym: 'ASU'
+    aliases: ['Ancillary Service Unit']
+    group: 'public-works'
+    topic: 'infrastructure-public-works'
+    officePage: 'https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/'
+    heads:
+      - name: 'Mr. Paul Previldo E. Bermejo'
+        position: 'Officer-In-Charge'
+    contact: '225-1534/224-2195'
+    phones:
+      - display: '(082) 225-1534'
+        tel: '+63822251534'
+      - display: '(082) 224-2195'
+        tel: '+63822242195'
+
+  # ------------------------------------------------------------- livelihood
+  - name: "City Agriculturist's Office"
+    slug: 'city-agriculturists-office'
+    group: 'livelihood'
+    topic: 'agriculture-fisheries'
+    heads:
+      - name: 'Mr. Antonio R. Obsioma'
+        position: 'Acting Department Head'
+    contact: '241-1000 Local 359/360'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 359 or 360'
+
+  - name: "City Veterinarian's Office"
+    slug: 'city-veterinarians-office'
+    acronym: 'CVO'
+    group: 'livelihood'
+    topic: 'agriculture-fisheries'
+    # The Departments page link is malformed ("https:https://"); fixed here.
+    officePage: 'https://davaocity.gov.ph/city-veterinarians-office/'
+    heads:
+      - name: 'Dr. Gay Z. Pallar'
+        position: 'Acting Head'
+    contact: '241-1000 Local 351/349'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 351 or 349'
+
+  - name: 'City Environment and Natural Resources Office'
+    slug: 'city-environment-and-natural-resources-office'
+    acronym: 'CENRO'
+    group: 'livelihood'
+    topic: 'environment'
+    officePage: 'https://davaocity.gov.ph/city-environment-and-natural-resources-office/'
+    heads:
+      - name: 'Ms. Dolores B. Remojo'
+        position: 'Officer-In-Charge'
+    contact: '227-2655'
+    phones:
+      - display: '(082) 227-2655'
+        tel: '+63822272655'
+
+  - name: 'City Cooperative Development Office'
+    slug: 'city-cooperative-development-office'
+    aliases: ['City Cooperative and Development Office']
+    group: 'livelihood'
+    topic: 'business'
+    heads:
+      - name: 'Ms. Donna P. España'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 354/357'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 354 or 357'
+
+  - name: 'Davao City Investment Promotion Center'
+    slug: 'davao-city-investment-promotion-center'
+    acronym: 'DCIPC'
+    group: 'livelihood'
+    topic: 'business'
+    heads:
+      - name: 'Ms. April Marie C. Dayap'
+        position: 'Officer-In-Charge'
+    contact: '227-2860'
+    phones:
+      - display: '(082) 227-2860'
+        tel: '+63822272860'
+
+  - name: 'City Economic Enterprise Office'
+    slug: 'city-economic-enterprise-office'
+    aliases: ['City Economic Enterprises']
+    group: 'livelihood'
+    topic: 'business'
+    heads:
+      - name: 'Mr. Maximo P. Macalipes, Jr. MPA, MPM'
+        position: 'Economic Enterprise Manager'
+    contact: '241-1000 Local 218'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 218'
+
+  - name: 'City Tourism Operations Office'
+    slug: 'city-tourism-operations-office'
+    group: 'livelihood'
+    heads:
+      - name: 'Mr. Willenito P. Tormis, Jr.'
+        position: 'Office-In-Charge'
+    contact: '222-1956-59'
+    phones:
+      - display: '(082) 222-1956'
+        tel: '+63822221956'
+        note: 'or any line up to 222-1959'
+
+  - name: 'Public Employment Service Office'
+    slug: 'public-employment-service-office'
+    acronym: 'PESO'
+    group: 'livelihood'
+    officePage: 'https://davaocity.gov.ph/public-employment-and-service-office/'
+    heads:
+      - name: 'Ms. Lilibeth D. Pantinople'
+        position: 'Officer-In-Charge'
+    contact: '225-0198'
+    phones:
+      - display: '(082) 225-0198'
+        tel: '+63822250198'
+    phoneCaveat: "The office's own City page lists a different number. If this one doesn't connect, call City Hall at (082) 241-1000 and ask for PESO."
+
+  # -------------------------------------------------------------- community
+  - name: 'City College of Davao'
+    slug: 'city-college-of-davao'
+    group: 'community'
+    topic: 'education'
+    officePage: 'https://davaocity.gov.ph/city-college-of-davao/'
+    heads:
+      - name: 'Dr. Wenefredo E. Cagape, EdD, PhD'
+        position: 'College President'
+    contact: '(082) 308 9147'
+    phones:
+      - display: '(082) 308-9147'
+        tel: '+63823089147'
+
+  - name: 'City Library and Information Center'
+    slug: 'city-library-and-information-center'
+    group: 'community'
+    topic: 'education'
+    officePage: 'https://davaocity.gov.ph/davao-city-library-information-center/'
+    heads:
+      - name: 'Ms. Salome M. Enoc'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 390/391'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 390 or 391'
+    phoneCaveat: "The library's own City page lists (082) 285-5599 and 0968 440 7981 instead."
+
+  - name: 'Educational Benefit System Unit'
+    slug: 'educational-benefit-system-unit'
+    acronym: 'EBSU'
+    group: 'community'
+    topic: 'education'
+    # Departments page only; no phone on either City list.
+
+  - name: 'Museo Dabawenyo'
+    slug: 'museo-dabawenyo'
+    group: 'community'
+    heads:
+      - name: 'Mr. Jason Maverick U. Arceo'
+        position: 'Officer-In-Charge'
+    contact: '222-6011'
+    phones:
+      - display: '(082) 222-6011'
+        tel: '+63822226011'
+
+  - name: 'Davao City Culture and the Arts Office'
+    slug: 'davao-city-culture-and-the-arts-office'
+    group: 'community'
+    heads:
+      - name: 'Mr. Oscar G. Casaysay'
+        position: 'Officer-in-Charge'
+    contact: '09175055674'
+    phones:
+      - display: '0917 505 5674'
+        tel: '+639175055674'
+        note: 'mobile'
+
+  - name: 'Sports Development Division'
+    slug: 'sports-development-division'
+    group: 'community'
+    heads:
+      - name: 'Mr. Michael Denton P. Aportadera'
+        position: 'Acting Head'
+    # The Directory row reads "Sports Development Division/City Anti-Drug
+    # Abuse Council"; the Departments page lists the two separately.
+    contact: '221-0031'
+    phones:
+      - display: '(082) 221-0031'
+        tel: '+63822210031'
+
+  - name: 'Davao City Muslim Affairs Office'
+    slug: 'davao-city-muslim-affairs-office'
+    acronym: 'DCMAO'
+    group: 'community'
+    # Heads left out: the Directory gives "Mr. Gabriel F. Nakan,
+    # Chairman-Council of 11 Tribal Deputy Mayors", which does not read as
+    # this office's head.
+    contact: '293-6065'
+    phones:
+      - display: '(082) 293-6065'
+        tel: '+63822936065'
+
+  - name: 'Barangay and Cultural Communities Affairs Division'
+    slug: 'barangay-and-cultural-communities-affairs-division'
+    acronym: 'BCCAD'
+    aliases: ['Barangay Cultural Community Affairs Office']
+    group: 'community'
+    heads:
+      - name: 'Mr. Julius I. Villafuerte'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 245/246'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 245 or 246'
+
+  - name: 'Madrasah Comprehensive Development and Promotion Unit'
+    slug: 'madrasah-comprehensive-development-and-promotion-unit'
+    group: 'community'
+    officePage: 'https://davaocity.gov.ph/madrasah-comprehensive-development-and-promotion-unit/'
+    heads:
+      - name: 'Mr. Alim Jamal S. Munib'
+        position: 'Executive Program Director'
+    contact: '240-9450'
+    phones:
+      - display: '(082) 240-9450'
+        tel: '+63822409450'
+
+  # ------------------------------------------------------------- leadership
+  - name: 'Office of the City Mayor'
+    slug: 'office-of-the-city-mayor'
+    group: 'leadership'
+    link: '/government/officials'
+    heads:
+      - name: 'Sebastian Z. Duterte'
+        position: 'City Mayor'
+      # The Directory's separate "City Mayor's Office" row.
+      - name: 'Mr. Vince Jul O. Malicay'
+        position: 'Chief-of-Staff'
+    contact: '241-1000 Local 265/266; 241-1000 Local 292'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 265 or 266'
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 292, Chief of Staff'
+
+  - name: 'Office of the Vice Mayor'
+    slug: 'office-of-the-vice-mayor'
+    group: 'leadership'
+    link: '/government/officials'
+    heads:
+      - name: 'Rodrigo S. Duterte II'
+        position: 'Vice Mayor'
+    contact: '222-0855 to 63/ 221-9991 Local 228/428'
+    phones:
+      - display: '(082) 222-0855'
+        tel: '+63822220855'
+        note: 'or any line up to 222-0863; local 228 or 428'
+      - display: '(082) 221-9991'
+        tel: '+63822219991'
+        note: 'local 228 or 428'
+
+  - name: "City Administrator's Office"
+    slug: 'city-administrators-office'
+    group: 'leadership'
+    heads:
+      - name: 'Atty. Francis Mark H. Layog'
+        position: 'City Administrator'
+      - name: 'Atty. Jonah Margarette F. Presto'
+        position: 'Acting Asst. City Administrator (Admin)'
+      - name: 'Atty. Joseph Dominic S. Felizarta'
+        position: 'Acting Asst. City Administrator (Operation)'
+    contact: '241-1000 Local 295; 241-1000 Local 293/308-1153; 241-1000 Local 294'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 295'
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 293, Assistant City Administrator for Administration'
+      - display: '(082) 308-1153'
+        tel: '+63823081153'
+        note: 'Assistant City Administrator for Administration'
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 294, Assistant City Administrator for Operations'
+
+  - name: 'Sangguniang Panlungsod'
+    slug: 'sangguniang-panlungsod'
+    aliases: ['City Council', 'Sangguniang Panglungsod']
+    group: 'leadership'
+    link: '/government/officials'
+    officePage: 'https://sp.davaocity.gov.ph/'
+    heads:
+      - name: 'Ms. Ma. Theresa A. Reyes'
+        position: 'Acting SP-Secretary'
+    contact: '222-0855 to 63 Local 396'
+    phones:
+      - display: '(082) 222-0855'
+        tel: '+63822220855'
+        note: 'or any line up to 222-0863; local 396'
+
+  # ------------------------------------------------------------------ admin
+  - name: "City Accountant's Office"
+    slug: 'city-accountants-office'
+    group: 'admin'
+    heads:
+      - name: 'Ms. Vingelin A. Bajan'
+        position: 'City Accountant'
+    contact: '241-1000 Local 255'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 255'
+
+  - name: 'City Budget Office'
+    slug: 'city-budget-office'
+    group: 'admin'
+    heads:
+      - name: 'Ms. Elena M. Pesaña'
+        position: 'Acting Department Head'
+    contact: '241-1000 Local 210'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 210'
+
+  - name: 'City General Services Office'
+    slug: 'city-general-services-office'
+    group: 'admin'
+    heads:
+      - name: 'Atty. Elmer B. Rañon'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 256/257'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 256 or 257'
+
+  - name: 'Human Resource Management Office'
+    slug: 'human-resource-management-office'
+    acronym: 'HRMO'
+    group: 'admin'
+    heads:
+      - name: 'Ms. Melody C. Herrera'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 228/244'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 228 or 244'
+
+  - name: 'City Legal Office'
+    slug: 'city-legal-office'
+    group: 'admin'
+    heads:
+      - name: 'Atty. Osmundo P. Villanueva, Jr.'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 227/297/267'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 227, 297 or 267'
+
+  - name: 'City Planning and Development Office'
+    slug: 'city-planning-and-development-office'
+    acronym: 'CPDO'
+    aliases: ["City Planning and Dev't. Office"]
+    group: 'admin'
+    officePage: 'https://davaocity.gov.ph/city-planning-and-development-office/'
+    heads:
+      - name: 'Engr. Ivan C. Cortez, Enp'
+        position: 'City Planning and Development Coordinator'
+    contact: '241-1000 Local 241/242'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 241 or 242'
+    phoneCaveat: "The City's Directory gives the Davao City Housing Office the same locals. Ask the operator for the City Planning and Development Office."
+
+  - name: 'City Information Technology Center'
+    slug: 'city-information-technology-center'
+    acronym: 'CITC'
+    group: 'admin'
+    officePage: 'https://davaocity.gov.ph/city-information-technology-center/'
+    heads:
+      - name: 'Mr. Nepthaly C. Talavera, MIM'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 291/243/200'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 291, 243 or 200'
+
+  - name: 'Internal Audit Service Division'
+    slug: 'internal-audit-service-division'
+    group: 'admin'
+    heads:
+      - name: 'Atty. Sarah Phoebe L. Paclibar'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 286'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 286'
+
+  # Merge unconfirmed: see "Needs verification" in docs/data-sources.md.
+  - name: 'City Information Office'
+    slug: 'city-information-office'
+    acronym: 'CIO'
+    aliases: ['Public Information & Production Division']
+    group: 'admin'
+    officePage: 'https://davaocity.gov.ph/city-information-office/'
+    heads:
+      - name: 'Mr. Harvey James C. Lanticse'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 219/264'
+    phones:
+      # From the office's City page, not the Directory.
+      - display: '(082) 227-2500'
+        tel: '+63822272500'
+      # Local 219 is on the office's City page. The Directory's "219/264" is
+      # from its Public Information & Production Division row, so 264 waits
+      # for the merge to be confirmed.
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 219'
+    phoneCaveat: "The City's Directory also lists local 264, for its Public Information & Production Division."
+
+  - name: 'City Archives and Records Office'
+    slug: 'city-archives-and-records-office'
+    acronym: 'CARO'
+    group: 'admin'
+    # Shares one Directory row with the Records and Correspondence
+    # Division; the Departments page lists the two separately.
+    heads:
+      - name: 'Ms. Mari Grace P. Nabong'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 222/223'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 222 or 223'
+
+  - name: 'Records and Correspondence Division'
+    slug: 'records-and-correspondence-division'
+    aliases: ['Correspondence and Record Division']
+    group: 'admin'
+    heads:
+      - name: 'Ms. Mari Grace P. Nabong'
+        position: 'Officer-In-Charge'
+    contact: '241-1000 Local 222/223'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 222 or 223'

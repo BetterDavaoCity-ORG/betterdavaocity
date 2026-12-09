@@ -112,7 +112,7 @@ export function ServiceSearch() {
   return (
     <div>
       <label htmlFor={inputId} className="block font-bold text-base mb-2">
-        Search services
+        Search services and offices
       </label>
 
       <div className="relative">
@@ -162,7 +162,11 @@ export function ServiceSearch() {
               : 'hidden'
           }
         >
-          <ul id={listId} role="listbox" aria-label="Matching services">
+          <ul
+            id={listId}
+            role="listbox"
+            aria-label="Matching services and offices"
+          >
             {isOpen &&
               results.map((item, i) => (
                 <SearchResultItem

@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Magallanes Street, Davao City",
+        "map": "Davao City Health Office"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "",
+        "lines": [
+          {
+            "value": "cho@davaocity.gov.ph",
+            "href": "mailto:cho@davaocity.gov.ph"
+          },
+          {
+            "value": "davaohealth@yahoo.com",
+            "href": "mailto:davaohealth@yahoo.com"
+          }
+        ]
+      },
+      {
+        "label": "Facebook",
+        "value": "DAVAO City Health Office",
+        "href": "https://www.facebook.com/people/DAVAO-City-Health-Office/100090763330827/"
+      }
+    ],
+    "source": {
+      "label": "City Health Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/city-health-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "health-services",
+      "slug": "get-free-check-ups-basic-medicines-and-vaccines"
+    }
+  ]
+}

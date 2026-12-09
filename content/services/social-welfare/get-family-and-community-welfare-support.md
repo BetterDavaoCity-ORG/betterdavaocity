@@ -51,8 +51,6 @@ The social worker will tell you what is needed for each program. The 2024 Citize
   Phone: (082) 225-0417, 227-1617 or 295-3500
   Email: cswdo@davaocity.gov.ph
 
-> The CSWDO's own department page gives both A. Pichon St. and the Old City Library Building, Bolton St. Call ahead to confirm where to go.
-
 ---
 
 _Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [solo parent subsidies, May 2025](https://davaocity.gov.ph/social-services/cswdo-continues-giving-subsidies-to-4k-solo-parents/). Last verified: 2026-11-23._

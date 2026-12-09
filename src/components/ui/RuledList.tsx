@@ -26,10 +26,13 @@ export default function RuledList({
   items,
   columns = 1,
   headingLevel = 'h3',
+  dense = false,
 }: {
   items: RuledItem[];
   columns?: 1 | 2;
   headingLevel?: 'h2' | 'h3';
+  /** Smaller titles and tighter rows, for a side column. */
+  dense?: boolean;
 }) {
   const Title = headingLevel;
   const hasSwatch = items.some(i => i.swatch);
@@ -54,7 +57,8 @@ export default function RuledList({
             )}
             <Title
               className={cn(
-                'min-w-0 break-words text-lg font-bold leading-snug text-balance',
+                'min-w-0 break-words leading-snug text-balance',
+                dense ? 'text-base font-semibold' : 'text-lg font-bold',
                 item.href
                   ? 'text-navy-900 group-hover:text-primary-700 group-hover:underline underline-offset-4'
                   : 'text-navy-600'
@@ -90,7 +94,9 @@ export default function RuledList({
           </>
         );
         const cls = cn(
-          'grid content-start items-baseline gap-x-3.5 gap-y-1 h-full py-4',
+          'grid content-start items-baseline gap-x-3.5 gap-y-1 h-full',
+          // Dense rows pad 0.625rem; min-h-11 keeps the 44px tap target.
+          dense ? 'min-h-11 py-2.5' : 'py-4',
           hasSwatch
             ? 'grid-cols-[0.625rem_minmax(0,1fr)_auto]'
             : 'grid-cols-[minmax(0,1fr)_auto]'

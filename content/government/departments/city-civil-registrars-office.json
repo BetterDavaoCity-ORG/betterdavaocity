@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Ground Floor, Sangguniang Panlungsod Building, A. Pichon Magallanes Street, Davao City",
+        "map": "Sangguniang Panlungsod ng Dabaw, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "",
+        "lines": [
+          {
+            "value": "lcr@davaocity.gov.ph",
+            "href": "mailto:lcr@davaocity.gov.ph"
+          },
+          {
+            "value": "ccrodavaocity@gmail.com",
+            "href": "mailto:ccrodavaocity@gmail.com",
+            "verified": false
+          }
+        ]
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/CCRO.davao",
+        "href": "https://www.facebook.com/CCRO.davao"
+      }
+    ],
+    "source": {
+      "label": "City Civil Registrar's Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/city-civil-registrars-office/"
+    }
+  }
+}

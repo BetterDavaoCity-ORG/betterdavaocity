@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Ground Floor, Sangguniang Panlungsod Building, San Pedro St., Davao City",
+        "map": "Sangguniang Panlungsod ng Dabaw, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "busbureau@davaocity.gov.ph",
+        "href": "mailto:busbureau@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/busbureaudavao",
+        "href": "https://www.facebook.com/busbureaudavao"
+      }
+    ],
+    "source": {
+      "label": "Business Bureau, City Government of Davao",
+      "url": "https://davaocity.gov.ph/business-bureau/"
+    },
+    "action": {
+      "label": "Open the Online BPLS",
+      "url": "https://appbts.davaocity.gov.ph/"
+    }
+  },
+  "services": [
+    {
+      "category": "business",
+      "slug": "apply-for-barangay-clearance-and-mayors-business-permits"
+    },
+    {
+      "category": "business",
+      "slug": "renew-permits-and-pay-local-business-taxes"
+    }
+  ]
+}

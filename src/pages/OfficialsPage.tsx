@@ -7,8 +7,10 @@ import { getTypographyTheme } from '../lib/typographyThemes';
 import { type MarkdownContent } from '../lib/markdownLoader';
 import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
-import { ArrowRight, Phone } from 'lucide-react';
+import PhoneLines from '../components/ui/PhoneLines';
+import { ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import type { PhoneLine } from '../data/yamlLoader';
 import BarangayFinder, {
   type DistrictArea,
 } from '../components/officials/BarangayFinder';
@@ -17,14 +19,6 @@ interface OfficialsPageProps {
   markdownContent: MarkdownContent;
   breadcrumbs: { label: string; href: string }[];
   documentSlug: string;
-}
-
-/** One office phone line: what to show, what to dial, and any local. */
-interface PhoneLine {
-  display: string;
-  /** E.164 number for the tel: link, e.g. +63822411000. */
-  tel: string;
-  note?: string;
 }
 
 interface CongressionalRep {
@@ -256,30 +250,11 @@ function PersonRow({
           {name}
         </h3>
         <p className="text-sm text-navy-700">{role}</p>
-        {phones.length > 0 && (
-          <ul className="mt-2 space-y-0.5 text-sm text-navy-700">
-            {phones.map(line => (
-              <li
-                key={line.tel}
-                className="flex flex-wrap items-center gap-x-2"
-              >
-                <a
-                  href={`tel:${line.tel}`}
-                  className="group inline-flex min-h-11 items-center gap-2 font-mono text-base font-medium tabular-nums text-navy-900 hover:text-primary-700"
-                >
-                  <Phone
-                    className="h-4 w-4 shrink-0 text-hotline"
-                    aria-hidden="true"
-                  />
-                  <span className="underline decoration-navy-200 underline-offset-4 group-hover:decoration-primary-700">
-                    {line.display}
-                  </span>
-                </a>
-                {line.note && <span>{line.note}</span>}
-              </li>
-            ))}
-          </ul>
-        )}
+        <PhoneLines
+          phones={phones}
+          label={`${role}, ${name}`}
+          className="mt-1"
+        />
       </div>
     </div>
   );

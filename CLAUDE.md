@@ -57,9 +57,17 @@ When adding a new government category, you must:
 - Create `content/government/{slug}/index.yaml`
 - Add the static import and mapping entry to `src/data/yamlLoader.ts` (`govCategoryIndexMap`)
 
+#### Specialized government pages
+
+`officials` and `departments` render their own page components at `/government/{slug}` (`SPECIALIZED_CATEGORIES` in `src/pages/Government.tsx`) instead of the generic listing. Their `{slug}.md` supplies only the title and intro.
+
+- **Departments** (`DepartmentsPage.tsx`): offices come from `content/government/departments/index.yaml`, read by `getOffices()` and typed as `OfficeEntry` in `yamlLoader.ts`. Its header comment lists the field rules (`group`, `phones`, `contact`, `aliases`, `topic`, `link`, `hidden`, `descriptionVerified`, `phoneCaveat`). `group` must be an id in `OFFICE_GROUPS`; an unknown one logs a dev warning and lands under "Other offices". Every office is also searchable from the home search.
+- **Office pages** (`OfficePage.tsx`): `/government/departments/{slug}` renders `content/government/departments/{slug}.md` (intro, then sections) with an optional `{slug}.json`. The JSON's `summary` (see `src/lib/guideSummary.ts`; a fact's `href` makes it a link; `lines` puts several answers, such as two emails, in one row) follows the directory's phone and head, and `services` (`{ category, slug }`) lists the service guides done at the office. Bad shapes and unknown services log dev warnings.
+- **Officials** (`OfficialsPage.tsx`): data in `officials.json`.
+
 YAML files are parsed at build time (`yamlAsData` in `vite.config.ts`): import them without `?raw` and use the data directly; `js-yaml` never ships to the browser.
 
-Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. `rehype-raw` (a large HTML parser) is fetched only for Markdown that contains HTML tags. The title is extracted from the first `# Heading` and the description from the first paragraph.
+Markdown files are loaded dynamically via `import()` in `src/lib/markdownLoader.ts`. `rehype-raw` (a large HTML parser) is fetched only for Markdown that contains HTML tags. The title is extracted from the first `# Heading` and the description from the first prose paragraph after it, with inline Markdown stripped.
 
 #### Home page data
 
@@ -89,7 +97,7 @@ The app uses `VITE_GOVERNMENT_NAME` (referenced in `Services.tsx`) for branding.
 
 ### UI Components
 
-Reusable primitives live in `src/components/ui/`: `Section`, `Heading`, `Text`, `Card`, `ListItem`, `Breadcrumbs`, `ScrollToTop`. Use these instead of raw HTML elements for consistency.
+Reusable primitives live in `src/components/ui/`: `Section`, `Heading`, `Text`, `Card`, `ListItem`, `Breadcrumbs`, `ScrollToTop`, `PhoneLines` (tappable `tel:` lists of `PhoneLine`s; pass `label` so screen readers can tell links apart). Use these instead of raw HTML elements for consistency.
 
 ### Code Style
 

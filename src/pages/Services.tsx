@@ -9,47 +9,12 @@ import { Banner } from '@bettergov/kapwa/banner';
 import Section from '../components/ui/Section';
 import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
-import RuledList, { type RuledItem } from '../components/ui/RuledList';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import ServicesSection from '../components/home/ServicesSection';
 import SEO from '../components/SEO';
-import {
-  serviceCategories,
-  getAllServicePages,
-  type ServicePage,
-} from '../data/yamlLoader';
+import ServiceList from '../components/ServiceList';
+import { serviceCategories, getAllServicePages } from '../data/yamlLoader';
 import { searchResultsPath } from '../lib/search';
-import { threadClass } from '../lib/threads';
-
-/**
- * Services as ruled rows. A service whose guide is not written yet is listed
- * but not linked, so nobody lands on an empty page.
- */
-function ServiceList({
-  pages,
-  showCategory = false,
-}: {
-  pages: ServicePage[];
-  showCategory?: boolean;
-}) {
-  const items: RuledItem[] = pages.map(page => ({
-    key: `${page.categorySlug}/${page.slug}`,
-    title: page.name,
-    description: page.description,
-    href: page.hasGuide
-      ? `/services/${page.categorySlug}/${page.slug}`
-      : undefined,
-    // Swatches tell topics apart, so they only appear when topics are mixed.
-    swatch: showCategory
-      ? page.hasGuide
-        ? threadClass(page.categorySlug)
-        : 'bg-navy-200'
-      : undefined,
-    slug: showCategory ? page.categoryName : undefined,
-    status: 'Guide being written',
-  }));
-  return <RuledList items={items} />;
-}
 
 const Services: React.FC = () => {
   const { category } = useParams();
