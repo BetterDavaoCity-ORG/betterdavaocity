@@ -6,6 +6,7 @@ import { footerNavigation } from '../../data/navigation';
 import { FACEBOOK_URL, REPO_URL } from '../../data/repo';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { INSIGHTS_ENABLED } from './SiteInsights';
 
 const FOOTER_LINK =
   'inline-flex items-center min-h-11 text-navy-200 hover:text-white hover:underline underline-offset-4 text-sm transition-colors';
@@ -183,6 +184,30 @@ const Footer: React.FC = () => {
                 </a>
                 ), simplified.
               </p>
+              {INSIGHTS_ENABLED && (
+                <p className="mt-1 text-xs">
+                  We count visits and measure page speed with Vercel{' '}
+                  <a
+                    href="https://vercel.com/docs/analytics/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-white"
+                  >
+                    Web Analytics
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="https://vercel.com/docs/speed-insights/privacy-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-white"
+                  >
+                    Speed Insights
+                  </a>
+                  . They use no cookies and do not identify you. What you type
+                  in search is not sent.
+                </p>
+              )}
             </div>
             <ul className="flex flex-wrap items-start gap-x-6">
               {FACEBOOK_URL && (

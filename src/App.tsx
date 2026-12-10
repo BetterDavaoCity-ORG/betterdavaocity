@@ -4,9 +4,14 @@ import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import BetaBanner from './components/layout/BetaBanner';
+import SiteInsights from './components/layout/SiteInsights';
 import Home from './pages/Home';
 import ScrollToTop from './components/ui/ScrollToTop';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import {
+  BrowserRouter as Router,
+  useRoutes,
+  type RouteObject,
+} from 'react-router-dom';
 
 // Home ships in the main bundle; every other page loads on demand so a
 // resident on a slow connection only downloads what they open.
@@ -15,6 +20,31 @@ const Document = lazy(() => import('./pages/Document'));
 const Government = lazy(() => import('./pages/Government'));
 const Hotlines = lazy(() => import('./pages/Hotlines'));
 const History = lazy(() => import('./pages/History'));
+
+// One list for rendering and for SiteInsights' route patterns.
+const routes: RouteObject[] = [
+  { path: '/', element: <Home /> },
+  { path: '/services/:category', element: <Services /> },
+  { path: '/services', element: <Services /> },
+  {
+    path: '/services/:category/:documentSlug',
+    element: <Document categoryType="service" />,
+  },
+  { path: '/government/:category', element: <Government /> },
+  { path: '/government', element: <Government /> },
+  {
+    path: '/government/:category/:documentSlug',
+    element: <Document categoryType="government" />,
+  },
+  { path: '/hotlines', element: <Hotlines /> },
+  { path: '/history', element: <History /> },
+  { path: '/:lang/:documentSlug', element: <Document /> },
+  { path: '/:documentSlug', element: <Document /> },
+];
+
+function AppRoutes() {
+  return useRoutes(routes);
+}
 
 function PageFallback() {
   return (
@@ -45,32 +75,12 @@ function App() {
               className="flex-grow flex flex-col focus:outline-none"
             >
               <Suspense fallback={<PageFallback />}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/services/:category" element={<Services />} />
-                  <Route path="/services" element={<Services />} />
-                  <Route
-                    path="/services/:category/:documentSlug"
-                    element={<Document categoryType="service" />}
-                  />
-                  <Route
-                    path="/government/:category"
-                    element={<Government />}
-                  />
-                  <Route path="/government" element={<Government />} />
-                  <Route
-                    path="/government/:category/:documentSlug"
-                    element={<Document categoryType="government" />}
-                  />
-                  <Route path="/hotlines" element={<Hotlines />} />
-                  <Route path="/history" element={<History />} />
-                  <Route path="/:lang/:documentSlug" element={<Document />} />
-                  <Route path="/:documentSlug" element={<Document />} />
-                </Routes>
+                <AppRoutes />
               </Suspense>
             </main>
             <Footer />
           </div>
+          <SiteInsights routes={routes} />
         </NuqsAdapter>
       </Router>
     </HelmetProvider>

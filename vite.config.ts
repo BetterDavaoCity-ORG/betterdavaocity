@@ -61,6 +61,9 @@ function contentUpdatedAt(): string {
 export default defineConfig({
   define: {
     __CONTENT_UPDATED_AT__: JSON.stringify(contentUpdatedAt()),
+    // Vercel sets VERCEL=1 in its builds. Elsewhere (local dev, S3, Netlify)
+    // the /_vercel/* analytics scripts do not exist, so SiteInsights stays off.
+    __VERCEL_INSIGHTS__: JSON.stringify(process.env.VERCEL === '1'),
   },
   plugins: [yamlAsData(), react(), tailwindcss()],
   assetsInclude: ['**/*.md'],
