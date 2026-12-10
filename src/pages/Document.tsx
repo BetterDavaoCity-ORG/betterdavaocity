@@ -204,7 +204,7 @@ export default function Document({
                 // with its phone numbers.
                 <Link
                   to="/government/departments"
-                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
                 >
                   See all departments and offices
                 </Link>
@@ -212,14 +212,14 @@ export default function Document({
               {category && categoryType === 'service' && (
                 <Link
                   to={`/services/${category}`}
-                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
                 >
                   Back to this topic
                 </Link>
               )}
               <Link
                 to={categoryType === 'government' ? '/government' : '/services'}
-                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 {categoryType === 'government'
                   ? 'All government pages'

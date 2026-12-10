@@ -76,7 +76,7 @@ export default function HistorySection() {
                 href="https://davaocity.gov.ph/wp-content/uploads/2018/09/Davao-History.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 Davao: A Brief History (PDF)
               </a>
@@ -100,7 +100,7 @@ export default function HistorySection() {
               href={ARTWORK_SOURCE}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-primary-700"
+              className="underline underline-offset-4 hover:text-primary-700 hover:decoration-2"
             >
               “{ARTWORK_TITLE}”
             </a>{' '}

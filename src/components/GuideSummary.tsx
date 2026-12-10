@@ -70,7 +70,7 @@ function FactText({
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="break-words text-primary-700 underline underline-offset-4 hover:text-primary-900"
+      className="break-words text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
     >
       {value}
       {external && (
@@ -166,10 +166,10 @@ export default function GuideSummary({
                       // Starts with the visible text, so voice control can
                       // click it by what it says (WCAG 2.5.3).
                       aria-label={`Open in Google Maps: ${map.name} (opens in a new tab)`}
-                      className="mt-1 flex w-fit min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-900"
+                      className="group mt-1 flex w-fit min-h-11 items-center gap-1.5 text-base font-semibold text-primary-700 hover:text-primary-900"
                     >
                       <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span className="underline underline-offset-4">
+                      <span className="underline underline-offset-4 group-hover:decoration-2">
                         Open in Google Maps
                       </span>
                       <ArrowUpRight
@@ -193,7 +193,7 @@ export default function GuideSummary({
                   href={summary.source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                  className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
                 >
                   {summary.source.label}
                 </a>

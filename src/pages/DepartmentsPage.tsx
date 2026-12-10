@@ -41,7 +41,7 @@ function formatDate(iso?: string): string | null {
 }
 
 const linkClass =
-  'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900';
+  'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2';
 
 // "Call a hotline" links are the one place hotline red marks a link.
 const hotlineLinkClass =

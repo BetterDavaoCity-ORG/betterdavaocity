@@ -143,7 +143,7 @@ export function ServiceSearch() {
               onFocus={() => setShowDropdown(true)}
               onKeyDown={onKeyDown}
               placeholder="e.g. permit, scholarship"
-              className="w-full h-13 bg-white rounded-l-sm border-0 pl-10 pr-3 text-base text-navy-900 placeholder:text-navy-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="w-full h-13 bg-white rounded-l-sm border border-r-0 border-navy-900 pl-10 pr-3 text-base text-navy-900 placeholder:text-navy-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
             />
           </div>
           <button

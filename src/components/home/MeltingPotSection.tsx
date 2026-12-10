@@ -75,7 +75,7 @@ export default function MeltingPotSection() {
           </ul>
           <Link
             to="/history"
-            className="inline-flex items-center self-start min-h-11 mt-4 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+            className="inline-flex items-center self-start min-h-11 mt-4 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
           >
             Read the city's history, 1620 to today
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />

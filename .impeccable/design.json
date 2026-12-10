@@ -1,127 +1,127 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T12:00:00.000Z",
+  "generatedAt": "2026-12-10T18:03:34.817Z",
   "title": "Design System: BetterDavaoCity",
   "extensions": {
     "colorMeta": {
-      "royal-blue": {
+      "logo-navy": {
         "role": "primary",
-        "displayName": "Royal Blue",
-        "canonical": "#1d4ed8",
+        "displayName": "Logo Navy",
+        "canonical": "#0d2859",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-blue-deep": {
+      "logo-navy-deep": {
         "role": "primary",
-        "displayName": "Royal Blue Deep",
-        "canonical": "#1a3fb0",
+        "displayName": "Logo Navy Deep",
+        "canonical": "#061a3f",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-blue-ink": {
+      "logo-navy-ink": {
         "role": "primary",
-        "displayName": "Royal Blue Ink",
-        "canonical": "#132a6b",
+        "displayName": "Logo Navy Ink",
+        "canonical": "#040e24",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-blue-bright": {
+      "logo-navy-bright": {
         "role": "primary",
-        "displayName": "Royal Blue Bright",
-        "canonical": "#2f5fe3",
+        "displayName": "Logo Navy Bright",
+        "canonical": "#2c4d8c",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-blue-rule": {
+      "logo-navy-rule": {
         "role": "primary",
-        "displayName": "Royal Blue Rule",
-        "canonical": "#5b82ef",
+        "displayName": "Logo Navy Rule",
+        "canonical": "#5673ae",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-blue-light": {
+      "logo-navy-light": {
         "role": "primary",
-        "displayName": "Royal Blue Light",
-        "canonical": "#8eabf8",
+        "displayName": "Logo Navy Light",
+        "canonical": "#8aa0cc",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-mist": {
+      "logo-mist": {
         "role": "primary",
-        "displayName": "Royal Mist",
-        "canonical": "#dbe5ff",
+        "displayName": "Logo Mist",
+        "canonical": "#dce4f2",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
-      "royal-wash": {
+      "logo-wash": {
         "role": "primary",
-        "displayName": "Royal Wash",
-        "canonical": "#eef3ff",
+        "displayName": "Logo Wash",
+        "canonical": "#eef2f9",
         "tonalRamp": [
-          "#132a6b",
-          "#17338a",
-          "#1a3fb0",
-          "#1d4ed8",
-          "#2f5fe3",
-          "#8eabf8",
-          "#dbe5ff",
-          "#eef3ff"
+          "#040e24",
+          "#05132f",
+          "#061a3f",
+          "#0d2859",
+          "#2c4d8c",
+          "#8aa0cc",
+          "#dce4f2",
+          "#eef2f9"
         ]
       },
       "board-navy": {
@@ -304,21 +304,6 @@
           "oklch(96% 0.02 20)"
         ]
       },
-      "white": {
-        "role": "neutral",
-        "displayName": "White",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#07142f",
-          "#0b1f4d",
-          "#142755",
-          "#1f3260",
-          "#4a5a80",
-          "#9eaed0",
-          "#e3e9f6",
-          "#f3f6fc"
-        ]
-      },
       "thread-red": {
         "role": "data",
         "displayName": "Thread Red (from the artwork)",
@@ -468,6 +453,36 @@
           "color-mix(in oklch, #c4561c 20%, white)",
           "color-mix(in oklch, #c4561c 8%, white)"
         ]
+      },
+      "thread-husk": {
+        "role": "data",
+        "displayName": "Durian Husk",
+        "canonical": "#6b6f24",
+        "tonalRamp": [
+          "#2c2e0f",
+          "#3f4116",
+          "#55581d",
+          "#6b6f24",
+          "#868a48",
+          "#a5a874",
+          "#c9cbaa",
+          "#ecedde"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#07142f",
+          "#0b1f4d",
+          "#142755",
+          "#1f3260",
+          "#4a5a80",
+          "#9eaed0",
+          "#e3e9f6",
+          "#f3f6fc"
+        ]
       }
     },
     "typographyMeta": {
@@ -546,7 +561,7 @@
     ],
     "focus": {
       "value": "outline: 2px solid var(--color-primary-500); outline-offset: 2px",
-      "onDark": "outline-color: #ffffff inside [data-hotline-bar] and [data-dark-surface]"
+      "onDark": "outline-color: #ffffff inside [data-hotline-bar] and [data-dark-surface] (hotline bar, footer)"
     },
     "textSize": {
       "lg": "html font-size 112.5%",
@@ -566,9 +581,9 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Royal blue: the only action colour.",
+      "description": "logo navy: the only action colour.",
       "html": "<button class=\"ds-btn-primary\">Report a mistake</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: 4px; background: var(--color-primary-600, #1d4ed8); color: #fff; font: 700 1rem/1.5 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: var(--color-primary-700, #1a3fb0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: 4px; background: var(--color-primary-600, #0d2859); color: #fff; font: 700 1rem/1.5 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: var(--color-primary-700, #061a3f); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Secondary Button",
@@ -576,15 +591,15 @@
       "refersTo": "button-secondary",
       "description": "White with a 1px navy border, beside a primary button.",
       "html": "<button class=\"ds-btn-secondary\">Help write a guide</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 700 1rem/1.5 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: var(--color-primary-100, #dbe5ff); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 700 1rem/1.5 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: var(--color-primary-100, #dce4f2); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Search Field",
       "kind": "input",
       "refersTo": "input-search",
-      "description": "Flat white field joined to the navy Search button on the royal-blue lead band; gold rule on button hover.",
+      "description": "Flat white field with a 1px Board Navy border (none on the right), joined to the navy Search button on the light Navy Wash lead band; gold rule on button hover.",
       "html": "<div class=\"ds-search-ground\"><form class=\"ds-search\" role=\"search\" onsubmit=\"return false\"><span class=\"ds-search-field\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-search-input\" type=\"search\" placeholder=\"e.g. permit, scholarship\" aria-label=\"Search services\"></span><button class=\"ds-search-btn\" type=\"submit\">Search</button></form></div>",
-      "css": ".ds-search-ground { background: var(--color-primary-600, #1d4ed8); padding: 1.5rem; } .ds-search { display: flex; } .ds-search-field { position: relative; flex: 1; min-width: 0; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-navy-500, #4a5a80); pointer-events: none; } .ds-search-input { width: 100%; height: 52px; padding: 0 12px 0 40px; border: 0; border-radius: 4px 0 0 4px; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 400 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-search-input::placeholder { color: var(--color-navy-500, #4a5a80); } .ds-search-input:focus { outline: none; } .ds-search-input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; } .ds-search-btn { height: 52px; padding: 0 1.75rem; border: 0; border-radius: 0 4px 4px 0; background: var(--color-navy-900, #0b1f4d); color: #fff; font: 700 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; } .ds-search-btn:hover { background: var(--color-navy-800, #142755); box-shadow: inset 0 -3px 0 var(--color-accent-500, #d4af37); } .ds-search-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+      "css": ".ds-search-ground { background: var(--color-navy-50, #f3f6fc); padding: 1.5rem; } .ds-search { display: flex; } .ds-search-field { position: relative; flex: 1; min-width: 0; } .ds-search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-navy-500, #4a5a80); pointer-events: none; } .ds-search-input { width: 100%; height: 52px; padding: 0 12px 0 40px; border: 1px solid var(--color-navy-900, #0b1f4d); border-right: 0; border-radius: 4px 0 0 4px; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 400 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-search-input::placeholder { color: var(--color-navy-500, #4a5a80); } .ds-search-input:focus { outline: none; } .ds-search-input:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; } .ds-search-btn { height: 52px; padding: 0 1.75rem; border: 0; border-radius: 0 4px 4px 0; background: var(--color-navy-900, #0b1f4d); color: #fff; font: 700 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; } .ds-search-btn:hover { background: var(--color-navy-800, #142755); box-shadow: inset 0 -3px 0 var(--color-accent-500, #d4af37); } .ds-search-btn:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Header Search",
@@ -592,15 +607,15 @@
       "refersTo": "header-search",
       "description": "Masthead search from lg and at the top of the mobile menu: white field, 1px navy border, 4px corners, navy icon button; goes to /services?q=.",
       "html": "<form class=\"ds-hs\" role=\"search\" onsubmit=\"return false\"><input class=\"ds-hs-input\" type=\"search\" placeholder=\"Search\" aria-label=\"Search the guide\"><button class=\"ds-hs-btn\" type=\"submit\" aria-label=\"Search\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></button></form>",
-      "css": ".ds-hs { display: flex; width: 20rem; max-width: 100%; height: 44px; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; background: #fff; } .ds-hs-input { flex: 1; min-width: 0; padding: 0 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 400 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-hs-input::placeholder { color: var(--color-navy-500, #4a5a80); } .ds-hs-input:focus { outline: none; } .ds-hs-input:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: -2px; } .ds-hs-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; flex-shrink: 0; border: 0; background: var(--color-navy-900, #0b1f4d); color: #fff; cursor: pointer; transition: background-color 150ms ease; } .ds-hs-btn:hover { background: var(--color-navy-800, #142755); } .ds-hs-btn:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-hs { display: flex; width: 20rem; max-width: 100%; height: 44px; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; background: #fff; } .ds-hs-input { flex: 1; min-width: 0; padding: 0 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 400 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-hs-input::placeholder { color: var(--color-navy-500, #4a5a80); } .ds-hs-input:focus { outline: none; } .ds-hs-input:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: -2px; } .ds-hs-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; flex-shrink: 0; border: 0; background: var(--color-navy-900, #0b1f4d); color: #fff; cursor: pointer; transition: background-color 150ms ease; } .ds-hs-btn:hover { background: var(--color-navy-800, #142755); } .ds-hs-btn:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Quick Link Pills",
       "kind": "chip",
       "refersTo": "quick-link",
-      "description": "The one sanctioned pill shape: hero quick links with a royal-blue-light border, white text, white fill with deep-blue text on hover.",
+      "description": "The one sanctioned pill shape: hero quick links on the Navy Wash lead, white with a Logo Navy Light border and Logo Navy Deep text, turning solid Logo Navy with white text on hover.",
       "html": "<div class=\"ds-ql-ground\"><ul class=\"ds-ql\"><li><a class=\"ds-ql-pill\" href=\"#\">Business permit</a></li><li><a class=\"ds-ql-pill\" href=\"#\">Garbage schedule</a></li><li><a class=\"ds-ql-pill\" href=\"#\">Hotlines</a></li></ul></div>",
-      "css": ".ds-ql-ground { background: var(--color-primary-600, #1d4ed8); padding: 1.5rem; } .ds-ql { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-ql-pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--color-primary-300, #8eabf8); border-radius: 9999px; color: #fff; font: 600 0.875rem 'Figtree', ui-sans-serif, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-ql-pill:hover { background: #fff; border-color: #fff; color: var(--color-primary-700, #1a3fb0); } .ds-ql-pill:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+      "css": ".ds-ql-ground { background: var(--color-navy-50, #f3f6fc); padding: 1.5rem; } .ds-ql { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-ql-pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--color-primary-300, #8aa0cc); border-radius: 9999px; background: #fff; color: var(--color-primary-700, #061a3f); font: 600 0.875rem 'Figtree', ui-sans-serif, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-ql-pill:hover { background: var(--color-primary-600, #0d2859); border-color: var(--color-primary-600, #0d2859); color: #fff; } .ds-ql-pill:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Topic Card",
@@ -608,29 +623,29 @@
       "refersTo": "topic-card",
       "description": "White card, 1px navy-rule border, 4px corners; swatch and title, description, footer rule with the mono guide count and Explore. Border turns navy on hover.",
       "html": "<a class=\"ds-tc\" href=\"#\"><span class=\"ds-tc-head\"><span class=\"ds-tc-sw\"></span><span class=\"ds-tc-title\">Business and Livelihood</span></span><span class=\"ds-tc-desc\">What permits and clearances you need, where to pay taxes or renew permits.</span><span class=\"ds-tc-foot\"><span class=\"ds-tc-count\">4 guides</span><span class=\"ds-tc-go\">Explore <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></span></a>",
-      "css": ".ds-tc { display: flex; flex-direction: column; max-width: 24rem; padding: 1.25rem; border: 1px solid var(--color-navy-200, #c9d3ea); border-radius: 4px; background: #fff; text-decoration: none; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; transition: border-color 150ms ease; } .ds-tc:hover { border-color: var(--color-navy-900, #0b1f4d); } .ds-tc:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-tc-head { display: flex; align-items: baseline; gap: 0.75rem; } .ds-tc-sw { width: 10px; height: 10px; flex-shrink: 0; background: var(--color-thread-indigo, #2b3a8a); } .ds-tc-title { font-size: 1.125rem; font-weight: 700; line-height: 1.375; color: var(--color-navy-900, #0b1f4d); } .ds-tc:hover .ds-tc-title { color: var(--color-primary-700, #1a3fb0); } .ds-tc-desc { margin-top: 0.5rem; flex: 1; font-size: 0.875rem; line-height: 1.625; color: var(--color-navy-700, #1f3260); } .ds-tc-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--color-navy-100, #e3e9f6); } .ds-tc-count { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-navy-700, #1f3260); } .ds-tc-go { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--color-primary-700, #1a3fb0); text-underline-offset: 4px; } .ds-tc-go svg { transition: transform 150ms ease; } .ds-tc:hover .ds-tc-go { text-decoration: underline; } .ds-tc:hover .ds-tc-go svg { transform: translateX(2px); } @media (prefers-reduced-motion: reduce) { .ds-tc:hover .ds-tc-go svg { transform: none; } }"
+      "css": ".ds-tc { display: flex; flex-direction: column; max-width: 24rem; padding: 1.25rem; border: 1px solid var(--color-navy-200, #c9d3ea); border-radius: 4px; background: #fff; text-decoration: none; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; transition: border-color 150ms ease; } .ds-tc:hover { border-color: var(--color-navy-900, #0b1f4d); } .ds-tc:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; } .ds-tc-head { display: flex; align-items: baseline; gap: 0.75rem; } .ds-tc-sw { width: 10px; height: 10px; flex-shrink: 0; background: var(--color-thread-indigo, #2b3a8a); } .ds-tc-title { font-size: 1.125rem; font-weight: 700; line-height: 1.375; color: var(--color-navy-900, #0b1f4d); } .ds-tc:hover .ds-tc-title { color: var(--color-primary-700, #061a3f); } .ds-tc-desc { margin-top: 0.5rem; flex: 1; font-size: 0.875rem; line-height: 1.625; color: var(--color-navy-700, #1f3260); } .ds-tc-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--color-navy-100, #e3e9f6); } .ds-tc-count { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-navy-700, #1f3260); } .ds-tc-go { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; color: var(--color-primary-700, #061a3f); text-underline-offset: 4px; } .ds-tc-go svg { transition: transform 150ms ease; } .ds-tc:hover .ds-tc-go { text-decoration: underline; } .ds-tc:hover .ds-tc-go svg { transform: translateX(2px); } @media (prefers-reduced-motion: reduce) { .ds-tc:hover .ds-tc-go svg { transform: none; } }"
     },
     {
       "name": "Verb Tabs",
       "kind": "custom",
       "refersTo": "tab",
-      "description": "3 x 2 ruled grid of verbs in a navy box with 4px corners; the selected tab is solid royal blue. The Report verb's panel ends with the Davao City Reports numbers as tel: links under \"Or call or text Davao City Reports:\".",
+      "description": "3 x 2 ruled grid of verbs in a navy box with 4px corners; the selected tab is solid Logo Navy. The Report verb's panel ends with the Davao City Reports numbers as tel: links under \"Or call or text Davao City Reports:\".",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Apply</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Pay and renew</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Request</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Report</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Get care and aid</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Learn how</button></div>",
-      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; } .ds-tab { min-height: 48px; padding: 0.5rem 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 600 1rem/1.25 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-tab:not(:nth-child(3n+1)) { border-left: 1px solid var(--color-navy-200, #c9d3ea); } .ds-tab:nth-child(n+4) { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-tab:hover { background: var(--color-primary-50, #eef3ff); } .ds-tab[aria-selected=\"true\"] { background: var(--color-primary-600, #1d4ed8); color: #fff; } .ds-tab:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; } .ds-tab { min-height: 48px; padding: 0.5rem 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 600 1rem/1.25 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-tab:not(:nth-child(3n+1)) { border-left: 1px solid var(--color-navy-200, #c9d3ea); } .ds-tab:nth-child(n+4) { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-tab:hover { background: var(--color-primary-50, #eef2f9); } .ds-tab[aria-selected=\"true\"] { background: var(--color-primary-600, #0d2859); color: #fff; } .ds-tab:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Task Row",
       "kind": "custom",
       "description": "Swatch, task title, arrow; the guide's one-line description (640px and up) then the mono topic slug.",
       "html": "<a class=\"ds-task\" href=\"#\"><span class=\"ds-task-swatch\"></span><span class=\"ds-task-title\">Get a Mayor's business permit</span><svg class=\"ds-task-arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg><span class=\"ds-task-desc\">What to bring and where to file a new or renewed permit.</span><span class=\"ds-task-topic\">Business and Livelihood</span></a>",
-      "css": ".ds-task { display: grid; grid-template-columns: 0.625rem 1fr auto; align-items: center; column-gap: 0.875rem; row-gap: 0.25rem; min-height: 64px; padding: 0.875rem 0; border-bottom: 1px solid var(--color-navy-200, #c9d3ea); background: #fff; text-decoration: none; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; transition: background-color 150ms ease; } .ds-task:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-task-swatch { width: 10px; height: 10px; background: var(--color-thread-indigo, #2b3a8a); } .ds-task-title { font-size: 1.125rem; font-weight: 600; line-height: 1.375; color: var(--color-navy-900, #0b1f4d); text-underline-offset: 4px; } .ds-task:hover .ds-task-title { color: var(--color-primary-700, #1a3fb0); text-decoration: underline; } .ds-task-arrow { color: var(--color-primary-600, #1d4ed8); transition: transform 150ms ease; } .ds-task:hover .ds-task-arrow { transform: translateX(2px); } .ds-task-desc { grid-column: 2; font-size: 0.875rem; line-height: 1.375; color: var(--color-navy-700, #1f3260); } @media (max-width: 639px) { .ds-task-desc { display: none; } } .ds-task-topic { grid-column: 2; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-navy-500, #4a5a80); } @media (prefers-reduced-motion: reduce) { .ds-task:hover .ds-task-arrow { transform: none; } }"
+      "css": ".ds-task { display: grid; grid-template-columns: 0.625rem 1fr auto; align-items: center; column-gap: 0.875rem; row-gap: 0.25rem; min-height: 64px; padding: 0.875rem 0; border-bottom: 1px solid var(--color-navy-200, #c9d3ea); background: #fff; text-decoration: none; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; transition: background-color 150ms ease; } .ds-task:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; } .ds-task-swatch { width: 10px; height: 10px; background: var(--color-thread-indigo, #2b3a8a); } .ds-task-title { font-size: 1.125rem; font-weight: 600; line-height: 1.375; color: var(--color-navy-900, #0b1f4d); text-underline-offset: 4px; } .ds-task:hover .ds-task-title { color: var(--color-primary-700, #061a3f); text-decoration: underline; } .ds-task-arrow { color: var(--color-primary-600, #0d2859); transition: transform 150ms ease; } .ds-task:hover .ds-task-arrow { transform: translateX(2px); } .ds-task-desc { grid-column: 2; font-size: 0.875rem; line-height: 1.375; color: var(--color-navy-700, #1f3260); } @media (max-width: 639px) { .ds-task-desc { display: none; } } .ds-task-topic { grid-column: 2; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-navy-500, #4a5a80); } @media (prefers-reduced-motion: reduce) { .ds-task:hover .ds-task-arrow { transform: none; } }"
     },
     {
       "name": "Masthead Navigation",
       "kind": "nav",
-      "description": "Navy-slate Figtree links, royal-blue hover, gold 3px underline on the active item.",
+      "description": "Navy-slate Figtree links, logo-navy hover, gold 3px underline on the active item.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Services</a><a class=\"ds-nav-link\" href=\"#\">Government</a><a class=\"ds-nav-link\" href=\"#\">Hotlines</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 0.25rem; padding: 0 1rem; background: #fff; border-bottom: 1px solid var(--color-navy-900, #0b1f4d); } .ds-nav-link { display: flex; align-items: center; padding: 0.625rem 0.875rem; font: 600 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-700, #1f3260); text-decoration: none; transition: color 150ms ease; } .ds-nav-link:hover { color: var(--color-primary-600, #1d4ed8); } .ds-nav-link[aria-current=\"page\"] { color: var(--color-navy-900, #0b1f4d); box-shadow: inset 0 -3px 0 var(--color-accent-500, #d4af37); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-nav { display: flex; gap: 0.25rem; padding: 0 1rem; background: #fff; border-bottom: 1px solid var(--color-navy-900, #0b1f4d); } .ds-nav-link { display: flex; align-items: center; padding: 0.625rem 0.875rem; font: 600 1rem 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-700, #1f3260); text-decoration: none; transition: color 150ms ease; } .ds-nav-link:hover { color: var(--color-primary-600, #0d2859); } .ds-nav-link[aria-current=\"page\"] { color: var(--color-navy-900, #0b1f4d); box-shadow: inset 0 -3px 0 var(--color-accent-500, #d4af37); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Text Size Control",
@@ -638,7 +653,7 @@
       "refersTo": "text-size-option",
       "description": "A / A+ / A++ joined in a navy box; the active option is solid navy.",
       "html": "<div class=\"ds-size\" role=\"group\" aria-label=\"Text size\"><button class=\"ds-size-opt\" aria-pressed=\"true\" style=\"font-size:0.875rem\">A</button><button class=\"ds-size-opt\" aria-pressed=\"false\" style=\"font-size:1rem\">A+</button><button class=\"ds-size-opt\" aria-pressed=\"false\" style=\"font-size:1.125rem\">A++</button></div>",
-      "css": ".ds-size { display: inline-flex; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; background: #fff; } .ds-size-opt { min-width: 44px; height: 40px; padding: 0 0.5rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color 150ms ease; } .ds-size-opt + .ds-size-opt { border-left: 1px solid var(--color-navy-900, #0b1f4d); } .ds-size-opt:hover { background: var(--color-primary-50, #eef3ff); } .ds-size-opt[aria-pressed=\"true\"] { background: var(--color-navy-900, #0b1f4d); color: #fff; } .ds-size-opt:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-size { display: inline-flex; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; background: #fff; } .ds-size-opt { min-width: 44px; height: 40px; padding: 0 0.5rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color 150ms ease; } .ds-size-opt + .ds-size-opt { border-left: 1px solid var(--color-navy-900, #0b1f4d); } .ds-size-opt:hover { background: var(--color-primary-50, #eef2f9); } .ds-size-opt[aria-pressed=\"true\"] { background: var(--color-navy-900, #0b1f4d); color: #fff; } .ds-size-opt:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Hotline Bar",
@@ -659,23 +674,23 @@
     {
       "name": "Page Header",
       "kind": "custom",
-      "description": "Inner-page head: breadcrumbs on white, then a full-bleed Royal Blue band holding a white bold h1 (1.875rem, 3rem from md), an optional lead in primary-50 and an optional measured mono meta line in primary-100. A plain tone (Hotlines) drops the band for a 3px Board Navy rule with the h1 in Board Navy, lead in Navy Slate and meta in Navy Muted. Guide pages keep their own white head under a 3px navy rule.",
+      "description": "Inner-page head: breadcrumbs on white, then a full-bleed logo navy band holding a white bold h1 (1.875rem, 3rem from md), an optional lead in primary-50 and an optional measured mono meta line in primary-100. A plain tone (Hotlines) drops the band for a 3px Board Navy rule with the h1 in Board Navy, lead in Navy Slate and meta in Navy Muted. Guide pages keep their own white head under a 3px navy rule.",
       "html": "<header class=\"ds-ph\"><nav class=\"ds-ph-crumbs\" aria-label=\"Breadcrumb\"><a href=\"#\">Home</a> / <a href=\"#\">Services</a></nav><div class=\"ds-ph-rule\"><h1 class=\"ds-ph-title\">Business and Livelihood</h1><p class=\"ds-ph-lead\">What permits and clearances you need, and where to pay taxes or renew permits.</p><p class=\"ds-ph-meta\">4 guides · 2 being written</p></div></header>",
-      "css": ".ds-ph { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-ph-crumbs { margin-bottom: 1rem; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-ph-crumbs a { color: var(--color-primary-700, #1a3fb0); text-underline-offset: 4px; } .ds-ph-crumbs a:hover { color: var(--color-primary-900, #132a6b); } .ds-ph-crumbs a:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-ph-rule { background: var(--color-primary-600, #1d4ed8); color: #fff; padding: 2rem 1.25rem; } .ds-ph-title { margin: 0; max-width: 22ch; font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; } .ds-ph-lead { margin: 0.75rem 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.625; color: var(--color-primary-50, #eef3ff); } .ds-ph-meta { margin: 1.25rem 0 0; color: var(--color-primary-100, #dbe5ff); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (min-width: 768px) { .ds-ph-rule { padding: 3rem 1.25rem; } .ds-ph-title { font-size: 3rem; } .ds-ph-lead { margin-top: 1rem; font-size: 1.125rem; } }"
+      "css": ".ds-ph { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-ph-crumbs { margin-bottom: 1rem; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-ph-crumbs a { color: var(--color-primary-700, #061a3f); text-underline-offset: 4px; } .ds-ph-crumbs a:hover { color: var(--color-primary-900, #040e24); } .ds-ph-crumbs a:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; } .ds-ph-rule { background: var(--color-primary-600, #0d2859); color: #fff; padding: 2rem 1.25rem; } .ds-ph-title { margin: 0; max-width: 22ch; font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; } .ds-ph-lead { margin: 0.75rem 0 0; max-width: 62ch; font-size: 1rem; line-height: 1.625; color: var(--color-primary-50, #eef2f9); } .ds-ph-meta { margin: 1.25rem 0 0; color: var(--color-primary-100, #dce4f2); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (min-width: 768px) { .ds-ph-rule { padding: 3rem 1.25rem; } .ds-ph-title { font-size: 3rem; } .ds-ph-lead { margin-top: 1rem; font-size: 1.125rem; } }"
     },
     {
       "name": "Ruled List",
       "kind": "custom",
       "description": "Rows in an open section: swatch only when topics are mixed, bold title, description, mono slug; 1px navy-rule dividers and a closing rule, no box, no side padding; linked rows end in an arrow, unwritten rows are listed but unlinked with a mono status.",
       "html": "<ul class=\"ds-rl\"><li><a class=\"ds-rl-row\" href=\"#\"><span class=\"ds-rl-sw\"></span><span class=\"ds-rl-title\">Get a Mayor's business permit</span><svg class=\"ds-rl-arrow\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg><span class=\"ds-rl-desc\">What to bring and where to file a new or renewed permit.</span><span class=\"ds-rl-slug\">Business and Livelihood</span></a></li><li><div class=\"ds-rl-row\"><span class=\"ds-rl-sw\" style=\"background:#2a7f86\"></span><span class=\"ds-rl-title ds-rl-off\">Apply for a senior citizen ID</span><span class=\"ds-rl-status\">Guide being written</span><span class=\"ds-rl-slug\">Social Services</span></div></li></ul>",
-      "css": ".ds-rl { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-navy-200, #c9d3ea); background: #fff; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-rl li + li { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-rl-row { display: grid; grid-template-columns: 0.625rem minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.875rem; row-gap: 0.25rem; padding: 1rem 0; text-decoration: none; transition: background-color 150ms ease; } a.ds-rl-row:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; } .ds-rl-sw { width: 10px; height: 10px; background: var(--color-thread-indigo, #2b3a8a); } .ds-rl-title { font-size: 1.125rem; font-weight: 700; line-height: 1.375; color: var(--color-navy-900, #0b1f4d); text-underline-offset: 4px; } .ds-rl-off { color: var(--color-navy-600, #34456e); } a.ds-rl-row:hover .ds-rl-title { color: var(--color-primary-700, #1a3fb0); text-decoration: underline; } .ds-rl-arrow { align-self: center; color: var(--color-primary-600, #1d4ed8); transition: transform 150ms ease; } a.ds-rl-row:hover .ds-rl-arrow { transform: translateX(2px); } .ds-rl-status { text-align: right; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-rl-desc { grid-column: 2 / span 2; max-width: 68ch; font-size: 0.875rem; line-height: 1.625; color: var(--color-navy-700, #1f3260); } .ds-rl-slug { grid-column: 2 / span 2; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (prefers-reduced-motion: reduce) { a.ds-rl-row:hover .ds-rl-arrow { transform: none; } }"
+      "css": ".ds-rl { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-navy-200, #c9d3ea); background: #fff; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; } .ds-rl li + li { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-rl-row { display: grid; grid-template-columns: 0.625rem minmax(0, 1fr) auto; align-items: baseline; column-gap: 0.875rem; row-gap: 0.25rem; padding: 1rem 0; text-decoration: none; transition: background-color 150ms ease; } a.ds-rl-row:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; } .ds-rl-sw { width: 10px; height: 10px; background: var(--color-thread-indigo, #2b3a8a); } .ds-rl-title { font-size: 1.125rem; font-weight: 700; line-height: 1.375; color: var(--color-navy-900, #0b1f4d); text-underline-offset: 4px; } .ds-rl-off { color: var(--color-navy-600, #34456e); } a.ds-rl-row:hover .ds-rl-title { color: var(--color-primary-700, #061a3f); text-decoration: underline; } .ds-rl-arrow { align-self: center; color: var(--color-primary-600, #0d2859); transition: transform 150ms ease; } a.ds-rl-row:hover .ds-rl-arrow { transform: translateX(2px); } .ds-rl-status { text-align: right; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-rl-desc { grid-column: 2 / span 2; max-width: 68ch; font-size: 0.875rem; line-height: 1.625; color: var(--color-navy-700, #1f3260); } .ds-rl-slug { grid-column: 2 / span 2; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } @media (prefers-reduced-motion: reduce) { a.ds-rl-row:hover .ds-rl-arrow { transform: none; } }"
     },
     {
       "name": "Fact Box (At a glance)",
       "kind": "custom",
-      "description": "Guide summary: section head, mono labels in a 9rem column, semibold values, a ruled footer with the source and the single royal-blue action; open, closed by a 1px rule.",
+      "description": "Guide summary: section head, mono labels in a 9rem column, semibold values, a ruled footer with the source and the single logo-navy action; open, closed by a 1px rule.",
       "html": "<section class=\"ds-fb\"><div class=\"ds-fb-band\"><h2>At a glance</h2></div><div class=\"ds-fb-body\"><dl><div class=\"ds-fb-row\"><dt>Where</dt><dd>Business Bureau, City Hall</dd></div><div class=\"ds-fb-row\"><dt>How long</dt><dd>1 to 3 working days</dd></div></dl><div class=\"ds-fb-foot\"><p><span class=\"ds-fb-src\">Source</span><a href=\"#\">Davao City Business Bureau</a></p><a class=\"ds-fb-action\" href=\"#\">Apply online <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div></div></section>",
-      "css": ".ds-fb { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-fb-band { padding: 0.875rem 0 0.75rem; border-top: 3px solid var(--color-navy-900, #0b1f4d); } .ds-fb-band h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; } .ds-fb-body { border-bottom: 1px solid var(--color-navy-200, #c9d3ea); background: #fff; } .ds-fb dl { margin: 0; } .ds-fb-row { display: grid; grid-template-columns: 9rem 1fr; column-gap: 1.25rem; padding: 0.875rem 0; } .ds-fb-row + .ds-fb-row { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-fb-row dt { padding-top: 0.25rem; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-fb-row dd { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.625; } .ds-fb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-fb-foot p { margin: 0; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-fb-src { margin-right: 0.5rem; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-fb-foot p a { font-weight: 600; color: var(--color-primary-700, #1a3fb0); text-decoration: underline; text-underline-offset: 4px; } .ds-fb-action { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.25rem; border-radius: 4px; background: var(--color-primary-600, #1d4ed8); color: #fff; font-weight: 700; text-decoration: none; transition: background-color 150ms ease; } .ds-fb-action:hover { background: var(--color-primary-700, #1a3fb0); } .ds-fb a:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-fb { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--color-navy-900, #0b1f4d); } .ds-fb-band { padding: 0.875rem 0 0.75rem; border-top: 3px solid var(--color-navy-900, #0b1f4d); } .ds-fb-band h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; } .ds-fb-body { border-bottom: 1px solid var(--color-navy-200, #c9d3ea); background: #fff; } .ds-fb dl { margin: 0; } .ds-fb-row { display: grid; grid-template-columns: 9rem 1fr; column-gap: 1.25rem; padding: 0.875rem 0; } .ds-fb-row + .ds-fb-row { border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-fb-row dt { padding-top: 0.25rem; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-fb-row dd { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.625; } .ds-fb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 0; border-top: 1px solid var(--color-navy-200, #c9d3ea); } .ds-fb-foot p { margin: 0; font-size: 0.875rem; color: var(--color-navy-700, #1f3260); } .ds-fb-src { margin-right: 0.5rem; color: var(--color-navy-500, #4a5a80); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-fb-foot p a { font-weight: 600; color: var(--color-primary-700, #061a3f); text-decoration: underline; text-underline-offset: 4px; } .ds-fb-action { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px; padding: 0 1.25rem; border-radius: 4px; background: var(--color-primary-600, #0d2859); color: #fff; font-weight: 700; text-decoration: none; transition: background-color 150ms ease; } .ds-fb-action:hover { background: var(--color-primary-700, #061a3f); } .ds-fb a:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     },
     {
       "name": "Guide Steps and Bullets",
@@ -691,25 +706,27 @@
       "refersTo": "view-toggle-option",
       "description": "Flat segmented switch above guide tables; aria-pressed, navy fill when pressed.",
       "html": "<div class=\"ds-vt\" role=\"group\" aria-label=\"Show this table as\"><button type=\"button\" class=\"ds-vt-opt\" aria-pressed=\"true\">Table</button><button type=\"button\" class=\"ds-vt-opt\" aria-pressed=\"false\">List</button></div>",
-      "css": ".ds-vt { display: inline-flex; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; } .ds-vt-opt { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 600 0.875rem 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-vt-opt + .ds-vt-opt { border-left: 1px solid var(--color-navy-900, #0b1f4d); } .ds-vt-opt:hover { background: var(--color-primary-50, #eef3ff); } .ds-vt-opt[aria-pressed=\"true\"] { background: var(--color-navy-900, #0b1f4d); color: #fff; } .ds-vt-opt:focus-visible { outline: 2px solid var(--color-primary-500, #2f5fe3); outline-offset: 2px; }"
+      "css": ".ds-vt { display: inline-flex; border: 1px solid var(--color-navy-900, #0b1f4d); border-radius: 4px; overflow: hidden; } .ds-vt-opt { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 0.75rem; border: 0; background: #fff; color: var(--color-navy-900, #0b1f4d); font: 600 0.875rem 'Figtree', ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease; } .ds-vt-opt + .ds-vt-opt { border-left: 1px solid var(--color-navy-900, #0b1f4d); } .ds-vt-opt:hover { background: var(--color-primary-50, #eef2f9); } .ds-vt-opt[aria-pressed=\"true\"] { background: var(--color-navy-900, #0b1f4d); color: #fff; } .ds-vt-opt:focus-visible { outline: 2px solid var(--color-primary-500, #2c4d8c); outline-offset: 2px; }"
     }
   ],
   "narrative": {
     "northStar": "The Posted Board",
-    "overview": "The site is a ruled civic board, and each section on it is open, not boxed. A section starts with a 3px navy rule. Under the rule sit the section's own heading in bold Figtree and, when there is something to count, one measured slug on the right. The rows below are split by 1px pale navy rules, and the list ends in one more. Sections sit inside one 88rem container. The lead is a full-bleed royal-blue band that holds the page's question, its search and pill quick links, and every inner page opens on the same blue band with its title. On the home page, whole sections sometimes sit on a full-bleed pale tint so the page alternates white and tinted. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.\n\nThe board is civic, not newspaper costume. There is no serif, there are no columns of body text and there is no fake newsprint. It is also not a hero banner over a grid of tiles. The look is flat civic tech: Figtree for everything people read, JetBrains Mono only for things that were measured, like counts, figures, phone numbers and dates. Davao's own colour comes in as data: each service topic keeps one small swatch, taken mostly from the artwork \"Davao's Golden Time of 2021\".\n\nThe audience is residents on cheap phones and slow data, including seniors and readers with low literacy. Density is moderate, tap targets are at least 44px, every figure uses tabular digits, and every type size is set in rem so the A / A+ / A++ switch scales the whole page.",
+    "overview": "The site is a ruled civic board, and each section on it is open, not boxed. A section starts with a 3px navy rule. Under the rule sit the section's own heading in bold Figtree and, when there is something to count, one measured slug on the right. The rows below are split by 1px pale navy rules, and the list ends in one more. Sections sit inside one 88rem container. The home lead is a full-bleed Navy Wash band that holds the page's question, its search and pill quick links, and closes on Davao's real skyline, Mount Apo from the Coastal Road. Every inner page opens on a full-bleed Logo Navy band with its title. On the home page, whole sections sometimes sit on a full-bleed pale tint so the page alternates white and tinted. Hierarchy comes from scale contrast and weight, not from colour, depth or ornament.\n\nThe board is civic, not newspaper costume. There is no serif, there are no columns of body text and there is no fake newsprint. It is also not a hero banner over a grid of tiles. The look is flat civic tech: Figtree for everything people read, JetBrains Mono only for things that were measured, like counts, figures, phone numbers and dates. Davao's own colour comes in as data: each service topic keeps one small swatch, taken mostly from the artwork \"Davao's Golden Time of 2021\".\n\nThe audience is residents on cheap phones and slow data, including seniors and readers with low literacy. Density is moderate, tap targets are at least 44px, every figure uses tabular digits, and every type size is set in rem so the A / A+ / A++ switch scales the whole page.",
     "keyCharacteristics": [
       "Sections are open: a 3px navy rule and the section's real heading, then rows split by 1px pale navy rules.",
-      "Royal blue is the lead band, the inner page heads and the only action colour.",
+      "Logo navy, the logo's own colour (#0d2859), is the core colour: the inner page heads and the only action colour. It replaced royal blue on 2026-12-11.",
       "Flat: no shadows, no gradients. Corners are 4px or less, apart from the hero's pill quick links.",
       "Section tints are full-bleed bands for whole sections, used sparingly.",
       "JetBrains Mono slugs are for measured data only.",
       "Gold appears in three places at most. Topic colours appear only as 10px squares.",
-      "The hotline bar is always visible at the top: Night Navy, with the 911 call in red."
+      "The hotline bar is always visible at the top: Night Navy, with the 911 call in red.",
+      "Davao is the Durian Capital of the Philippines, and the board carries it in two fixed places only: the husk mark in the footer and the Agriculture swatch. There is no durian copy on the site.",
+      "The home lead closes on Davao's real skyline as seen from the Davao City Coastal Road: Davao Gulf, Mount Apo and Talomo, and the city's own shore, drawn from elevation data."
     ],
     "rules": [
       {
         "name": "The One Action Colour Rule",
-        "body": "Anything that you can press and that leads somewhere is royal blue, or navy on blue ground. Gold, red and the topic swatches never mark an action, apart from hotline calls.",
+        "body": "Anything that you can press and that leads somewhere is Logo Navy: a solid Logo Navy fill (buttons, the selected tab, a hovered pill) or underlined Logo Navy Deep text (links). Gold, red and the topic swatches never mark an action, apart from hotline calls.",
         "section": "colors"
       },
       {
@@ -724,12 +741,17 @@
       },
       {
         "name": "The Red Means Call Rule",
-        "body": "Hotline red is only for hotline actions: the 911 button in the hotline bar, the 911 block, phone icons and Call a hotline links. It is never a whole band.",
+        "body": "Hotline red is only for hotline actions: the 911 button in the hotline bar, the 911 block, phone icons and \"Call a hotline\" links. It is never a whole band, so the 911 call is the one red thing at the top of every page.",
         "section": "colors"
       },
       {
         "name": "The Tint Is A Band Rule",
-        "body": "A tinted ground (Navy Wash or Royal Wash) behind a whole section runs full-bleed, edge to edge, as a band. It is used sparingly, so that the page alternates white and tinted sections, and it is never drawn as a box around a section.",
+        "body": "A tinted ground (Navy Wash or Logo Wash) behind a whole section runs full-bleed, edge to edge, as a band. It is used sparingly, so that the page alternates white and tinted sections, and it is never drawn as a box around a section. The home lead (Navy Wash) and the one strong band, Logo Navy, on every inner page head run full-bleed the same way, never as a contained box. A small aside inside a section may sit on Logo Wash with a 1px Navy Rule border and 4px corners: the \"Can't find your topic?\" tile at the end of the topic grid, and the guide's independence notice.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Durians Rule",
+        "body": "The durian shows in two places: the husk mark in the footer and the Agriculture swatch. A third needs a design decision first. Tried on 2026-12-11 and dropped at the user's call: a cream section band behind the Melting Pot (the warm tint did not sit with the blue board), a husk-green thorn row on a blue footer rule, and a thorn-cut footer edge (replaced by the skyline). The husk mark is the footer's only image. The site does not print \"Durian Capital\" as a claim.",
         "section": "colors"
       },
       {
@@ -744,7 +766,7 @@
       },
       {
         "name": "The Scale Not Colour Rule",
-        "body": "Hierarchy comes from size and weight. Headings and body share Board Navy, so blue stays free for actions.",
+        "body": "Hierarchy comes from size and weight. Headings and body share Board Navy; actions are set apart by a Logo Navy fill or an underline, not by hue alone.",
         "section": "typography"
       },
       {
@@ -764,27 +786,29 @@
       }
     ],
     "dos": [
-      "Do open every section with a 3px Board Navy rule and the section's real heading, and add a measured slug only when there is a count.",
-      "Do leave sections open: split rows with 1px Navy Rule lines and end each list with one.",
-      "Do put a tint behind a whole section only as a full-bleed band (Navy Wash or Royal Wash), and use it sparingly so the page alternates.",
-      "Do use Royal Blue for every action and Board Navy for structure and text.",
-      "Do set mono slugs only for measured data: counts, figures, offices, numbers, dates and footer column headings.",
-      "Do give each topic exactly one thread colour, shown as a 10px square, and add new topics to `src/lib/threads.ts`.",
-      "Do set every font size in rem and keep tap targets at least 44px.",
-      "Do keep the hotline bar, with its red 911 call, visible on every page and breakpoint.",
-      "Do add new colour tokens to `@theme` in `src/index.css`. There is no `tailwind.config.js`."
+      "**Do** open every section with a 3px Board Navy rule and the section's real heading, and add a measured slug only when there is a count.",
+      "**Do** leave sections open: split rows with 1px Navy Rule lines and end each list with one.",
+      "**Do** put a tint behind a whole section only as a full-bleed band (Navy Wash or Logo Wash), and use it sparingly so the page alternates.",
+      "**Do** use Logo Navy for every action and Board Navy for structure and text.",
+      "**Do** set mono slugs only for measured data: counts, figures, offices, numbers, dates and footer column headings.",
+      "**Do** give each topic exactly one thread colour, shown as a 10px square, and add new topics to `src/lib/threads.ts`.",
+      "**Do** set every font size in rem and keep tap targets at least 44px.",
+      "**Do** keep the hotline bar, with its red 911 call, visible on every page and breakpoint.",
+      "**Do** add new colour tokens to `@theme` in `src/index.css`. There is no `tailwind.config.js`."
     ],
     "donts": [
-      "Don't use box shadows or gradients, and don't round corners past 4px, apart from the hero's pill quick links.",
-      "Don't box a section, fill a section head with navy, or draw a 1px navy frame around a list.",
-      "Don't put a tint behind a section as a box inside the container.",
-      "Don't set headings at 800; headings are 700.",
-      "Don't put a mono label, kicker or eyebrow above a heading, and don't number sections (§01, §02).",
-      "Don't use gold outside its three places, and don't make a gold button.",
-      "Don't use a thread colour as a fill, band, border or text colour, and don't bring back the woven band.",
-      "Don't use hotline red for errors, alerts or emphasis.",
-      "Don't add a serif, columns of body text or newsprint texture.",
-      "Don't add to the home page an A–Z index, a language switcher, sources or \"Needs verification\" stamps, or a Latest updates list."
+      "**Don't** use box shadows or gradients, and don't round corners past 4px, apart from the hero's pill quick links.",
+      "**Don't** box a section, fill a section head with navy, or draw a 1px navy frame around a list.",
+      "**Don't** put a tint behind a section as a box inside the container.",
+      "**Don't** set headings at 800; headings are 700.",
+      "**Don't** put a mono label, kicker or eyebrow above a heading, and don't number sections (§01, §02).",
+      "**Don't** use gold outside its three places, and don't make a gold button.",
+      "**Don't** use a thread colour as a fill, band, border or text colour, and don't bring back the woven band.",
+      "**Don't** use hotline red for errors, alerts or emphasis.",
+      "**Don't** add a serif, columns of body text or newsprint texture.",
+      "**Don't** use the durian outside its two places: no thorn edges, no husk-green rules, no durian icons, no durian-cream band, no husk green as text or an action, and no \"Durian Capital\" claim in copy.",
+      "**Don't** show government office logos or seals on office pages or in the directory (decided 2026-12-08): they make an independent guide look official. Offices are known by name and acronym.",
+      "**Don't** add to the home page an A–Z index, a language switcher, sources or \"Needs verification\" stamps, or a Latest updates list."
     ]
   }
 }

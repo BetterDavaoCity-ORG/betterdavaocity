@@ -147,7 +147,7 @@ const LEAD_COMPONENTS: Components = {
   a: ({ href, children }) => (
     <a
       href={href}
-      className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+      className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
     >
       {children}
     </a>
@@ -342,7 +342,7 @@ export default function OfficialsPage({
   const hasOfficials = Boolean(mayor || viceMayor || districts.length);
 
   const footLink =
-    'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900';
+    'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2';
   const officialsLead = sectionMap['Officials'] ? (
     <InlineMarkdown content={sectionMap['Officials']} />
   ) : undefined;
@@ -634,7 +634,7 @@ export default function OfficialsPage({
                       {c.districtAnchor ? (
                         <a
                           href={`#${c.districtAnchor}`}
-                          className="text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                          className="text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
                         >
                           {c.seat}
                         </a>

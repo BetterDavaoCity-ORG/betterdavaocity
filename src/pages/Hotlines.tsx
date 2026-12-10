@@ -95,7 +95,7 @@ const Hotlines: React.FC = () => {
                           <li key={n.tel}>
                             <a
                               href={`tel:${n.tel}`}
-                              className="group inline-flex min-h-11 items-center gap-2 font-mono text-base md:text-lg font-medium tabular-nums text-navy-900 hover:text-primary-700"
+                              className="group inline-flex min-h-11 items-center gap-2 font-mono text-base md:text-lg font-medium tabular-nums text-navy-900 underline-offset-4 hover:text-primary-700 hover:underline"
                             >
                               <Phone
                                 className="h-4 w-4 shrink-0 text-hotline"

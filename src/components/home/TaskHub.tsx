@@ -59,7 +59,7 @@ export default function TaskHub() {
     <section
       id="tasks"
       aria-labelledby={`${baseId}-title`}
-      className="flex flex-col rounded-sm bg-white px-5 pb-5 pt-2 sm:px-6 sm:pb-6"
+      className="flex flex-col rounded-sm border border-navy-200 bg-white px-5 pb-5 pt-2 sm:px-6 sm:pb-6"
     >
       <SheetBand
         id={`${baseId}-title`}
@@ -157,7 +157,7 @@ export default function TaskHub() {
                     <li key={n.tel}>
                       <a
                         href={`tel:${n.tel}`}
-                        className="group inline-flex min-h-11 items-center gap-2 font-mono text-base font-medium tabular-nums text-navy-900 hover:text-primary-700"
+                        className="group inline-flex min-h-11 items-center gap-2 font-mono text-base font-medium tabular-nums text-navy-900 underline-offset-4 hover:text-primary-700 hover:underline"
                       >
                         <Phone
                           className="h-4 w-4 shrink-0 text-hotline"
@@ -179,7 +179,7 @@ export default function TaskHub() {
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <Link
           to="/services"
-          className="inline-flex items-center min-h-12 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+          className="inline-flex items-center min-h-12 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
         >
           See all services
         </Link>

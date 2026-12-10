@@ -57,7 +57,7 @@ export default function BetaBanner() {
             href={correctionIssueUrl('')}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+            className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
           >
             Report a mistake on GitHub
           </a>
@@ -69,7 +69,7 @@ export default function BetaBanner() {
                 href={FACEBOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 message us on Facebook
               </a>
