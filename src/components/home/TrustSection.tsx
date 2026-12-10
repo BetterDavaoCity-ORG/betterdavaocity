@@ -1,5 +1,6 @@
 import { correctionIssueUrl, REPO_URL } from '../../data/repo';
 import SheetBand from '../ui/SheetBand';
+import ExternalLink from '../ui/ExternalLink';
 
 /** Residents can correct us: report a mistake or help write a guide. */
 export default function TrustSection() {
@@ -16,22 +17,18 @@ export default function TrustSection() {
             here is outdated, tell us and a volunteer will correct it.
           </p>
           <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 md:min-w-64">
-            <a
+            <ExternalLink
               href={correctionIssueUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
               className="flex items-center justify-center min-h-12 px-5 rounded-sm bg-primary-600 text-white font-bold hover:bg-primary-700 transition-colors"
             >
               Report a mistake
-            </a>
-            <a
+            </ExternalLink>
+            <ExternalLink
               href={`${REPO_URL}/blob/main/CONTENT-GUIDE.md`}
-              target="_blank"
-              rel="noopener noreferrer"
               className="flex items-center justify-center min-h-12 px-5 rounded-sm border border-navy-900 bg-white text-navy-900 font-bold hover:bg-primary-100 transition-colors"
             >
               Help write a guide
-            </a>
+            </ExternalLink>
           </div>
         </div>
       </div>

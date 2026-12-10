@@ -161,7 +161,13 @@ export const TableWithToggle = ({
       </div>
 
       {viewMode === 'table' ? (
-        <div className="overflow-x-auto">
+        // Focusable so keyboard users can scroll a wide table sideways
+        <div
+          className="overflow-x-auto"
+          role="region"
+          aria-label="Table, scrolls sideways"
+          tabIndex={0}
+        >
           <table
             className={`${theme.components.table} sticky-table`}
             style={

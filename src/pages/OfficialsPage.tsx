@@ -389,11 +389,7 @@ export default function OfficialsPage({
 
         {/* 1. Lead: the resident picks their district. */}
         {districts.length > 0 && (
-          <section
-            id="find-district"
-            aria-labelledby="find-district-heading"
-            className="scroll-mt-24"
-          >
+          <section id="find-district" aria-labelledby="find-district-heading">
             <SheetBand id="find-district-heading" title="Who represents you?" />
             <div className="border-b border-navy-200">
               <div className="py-5">
@@ -504,7 +500,7 @@ export default function OfficialsPage({
               key={district}
               id={anchor}
               aria-labelledby={`${anchor}-heading`}
-              className="mt-10 scroll-mt-24"
+              className="mt-10"
             >
               <SheetBand id={`${anchor}-heading`} title={district} />
               <div className="border-b border-navy-200">
@@ -607,7 +603,7 @@ export default function OfficialsPage({
           <section
             id="committees"
             aria-labelledby="committees-heading"
-            className="mt-10 scroll-mt-24"
+            className="mt-10"
           >
             <SheetBand
               id="committees-heading"

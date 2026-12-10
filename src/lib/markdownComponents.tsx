@@ -5,6 +5,7 @@
 import { type TypographyTheme } from './typographyThemes';
 import { type ReactNode, type HTMLAttributes } from 'react';
 import { Link } from 'react-router-dom';
+import ExternalLink from '../components/ui/ExternalLink';
 import { TableWithToggle } from './TableWithToggle';
 import { stripCitySuffix } from './utils';
 
@@ -246,14 +247,16 @@ export function createMarkdownComponents(theme: TypographyTheme) {
         );
       }
 
+      if (isExternal) {
+        return (
+          <ExternalLink href={href} className={className} {...props}>
+            {children}
+          </ExternalLink>
+        );
+      }
+
       return (
-        <a
-          href={href}
-          className={className}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener noreferrer' : undefined}
-          {...props}
-        >
+        <a href={href} className={className} {...props}>
           {children}
         </a>
       );

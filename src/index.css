@@ -359,8 +359,11 @@ html[data-text-size='xl'] {
 }
 
 /* Sticky table styling */
-.sticky-table {
-  min-width: max-content;
+/* Cells wrap at the container width; each column keeps at least 10rem, so
+   on phones the table scrolls sideways instead of crushing its columns. */
+.sticky-table th,
+.sticky-table td {
+  min-width: 10rem;
 }
 
 .sticky-table th:first-child,
@@ -399,6 +402,9 @@ html[data-text-size='xl'] {
 }
 
 html {
+  /* Hash jumps and keyboard focus stop below the sticky header instead of
+     under it (WCAG 2.4.11). */
+  scroll-padding-top: 6rem;
   caret-color: var(--color-primary-600);
   text-underline-offset: 0.2em;
   scrollbar-color: var(--color-navy-300) var(--color-navy-50);
