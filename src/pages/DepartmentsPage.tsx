@@ -17,6 +17,7 @@ import {
 } from '../data/yamlLoader';
 import { threadClass } from '../lib/threads';
 import { cn } from '../lib/utils';
+import ExternalLink from '../components/ui/ExternalLink';
 
 interface DepartmentsPageProps {
   markdownContent: MarkdownContent;
@@ -74,7 +75,7 @@ function OfficeRow({ office }: { office: OfficeEntry }) {
       // focus to the row it scrolls to.
       tabIndex={-1}
       className={cn(
-        'relative grid grid-cols-1 py-4 border-t border-navy-200 first:border-t-0 scroll-mt-24',
+        'relative grid grid-cols-1 py-4 border-t border-navy-200 first:border-t-0',
         hasPhones &&
           'md:grid-cols-[minmax(0,1fr)_minmax(16rem,26rem)] md:gap-x-10',
         href && 'group'
@@ -155,7 +156,7 @@ export default function DepartmentsPage({
   // React Router does not scroll to a #fragment, and ScrollToTop sends a new
   // page to the top. A link to an office row (#office-{slug}, from the "More
   // offices" column) or a group lands on it here instead, once the page is
-  // drawn; scroll-mt-24 keeps the row clear of the sticky header.
+  // drawn; scroll-padding-top on html keeps it clear of the sticky header.
   useEffect(() => {
     if (!hash) return;
     // A malformed escape (#office-%E0) makes decodeURIComponent throw; fall
@@ -306,14 +307,9 @@ export default function DepartmentsPage({
                 <span key={source.url}>
                   {i > 0 &&
                     (i === directory.sources.length - 1 ? ' and ' : ', ')}
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkClass}
-                  >
+                  <ExternalLink href={source.url} className={linkClass}>
                     {source.label}
-                  </a>
+                  </ExternalLink>
                 </span>
               ))}
               , and the offices' own City pages.
@@ -364,7 +360,12 @@ export default function DepartmentsPage({
               as “treasurer” or “permit”.{' '}
               <button
                 type="button"
-                onClick={() => setQuery('')}
+                onClick={() => {
+                  setQuery('');
+                  // This button disappears with the message; keep focus on
+                  // the filter instead of losing it to the page.
+                  document.getElementById(filterId)?.focus();
+                }}
                 className={cn(linkClass, 'min-h-11')}
               >
                 Show all offices
@@ -383,7 +384,7 @@ export default function DepartmentsPage({
             key={group.id}
             id={groupAnchor(group.id)}
             aria-labelledby={`${groupAnchor(group.id)}-heading`}
-            className="mt-10 md:mt-14 scroll-mt-24"
+            className="mt-10 md:mt-14"
           >
             <SheetBand
               id={`${groupAnchor(group.id)}-heading`}

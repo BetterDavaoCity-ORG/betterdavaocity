@@ -18,7 +18,9 @@ import {
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
+import { loadRehypePlugins, type RehypePlugins } from '../lib/rehypePlugins';
 import { REPO_URL } from '../data/repo';
+import ExternalLink from '../components/ui/ExternalLink';
 
 // The specialized pages render Markdown, so they load on their own and the
 // Government listings never download the Markdown parser.
@@ -30,6 +32,7 @@ interface SpecializedCategoryConfig {
     markdownContent: MarkdownContent;
     breadcrumbs: { label: string; href: string }[];
     documentSlug: string;
+    rehypePlugins?: RehypePlugins;
   }>;
   /**
    * The page's data is bundled and the Markdown only adds the title and
@@ -61,6 +64,7 @@ const Government: React.FC = () => {
   const [specialized, setSpecialized] = useState<{
     category: string;
     content: MarkdownContent;
+    rehypePlugins: RehypePlugins;
   } | null>(null);
   // A failed load (often a dropped connection) must not leave the page on
   // "Loading..." forever; the resident gets a message and a reload button.
@@ -85,11 +89,18 @@ const Government: React.FC = () => {
       setLoading(true);
       setFailedCategory(null);
       loadMarkdownContent(category, category, 'government')
-        .then(content => setSpecialized({ category, content }))
+        .then(async content => {
+          const rehypePlugins = await loadRehypePlugins(content.content);
+          setSpecialized({ category, content, rehypePlugins });
+        })
         .catch(error => {
           console.error(error);
           if (contentOptional) {
-            setSpecialized({ category, content: { content: '' } });
+            setSpecialized({
+              category,
+              content: { content: '' },
+              rehypePlugins: [],
+            });
           } else {
             setFailedCategory(category);
           }
@@ -126,10 +137,9 @@ const Government: React.FC = () => {
       );
     }
 
-    const specializedContent =
-      specialized && specialized.category === category
-        ? specialized.content
-        : null;
+    const current =
+      specialized && specialized.category === category ? specialized : null;
+    const specializedContent = current?.content ?? null;
 
     const loadingView = (
       <Section className="py-6 md:py-10">
@@ -155,6 +165,7 @@ const Government: React.FC = () => {
             },
           ]}
           documentSlug={category as string}
+          rehypePlugins={current?.rehypePlugins}
         />
       </Suspense>
     );
@@ -228,14 +239,12 @@ const Government: React.FC = () => {
             <p className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
               No pages in this section yet. Volunteers write each one from
               official sources.{' '}
-              <a
+              <ExternalLink
                 href={`${REPO_URL}/blob/main/CONTENT-GUIDE.md`}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 Help write one
-              </a>
+              </ExternalLink>
               .
             </p>
           </section>

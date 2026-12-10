@@ -2,13 +2,7 @@
  * Table component with view toggle functionality
  */
 
-import {
-  type ReactNode,
-  type HTMLAttributes,
-  useState,
-  useMemo,
-  useEffect,
-} from 'react';
+import { type ReactNode, type HTMLAttributes, useState, useMemo } from 'react';
 import { Table, List } from 'lucide-react';
 import { type TypographyTheme } from './typographyThemes';
 
@@ -77,32 +71,12 @@ export const TableWithToggle = ({
   children: ReactNode;
   theme: TypographyTheme;
 } & HTMLAttributes<HTMLTableElement>) => {
-  const [viewMode, setViewMode] = useState<'table' | 'list'>('table');
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Set responsive default view
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 640); // sm breakpoint
-    };
-
-    // Check on mount
-    checkScreenSize();
-
-    // Listen for resize events
-    window.addEventListener('resize', checkScreenSize);
-
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
-
-  // Set default view based on screen size
-  useEffect(() => {
-    if (isMobile) {
-      setViewMode('list');
-    } else {
-      setViewMode('table');
-    }
-  }, [isMobile]);
+  // Phones (below the sm breakpoint) start in list view. Decided before the
+  // first paint, so the table never flashes wide and then switches; after
+  // that the reader's choice stays, even across a rotation.
+  const [viewMode, setViewMode] = useState<'table' | 'list'>(() =>
+    window.matchMedia('(max-width: 639px)').matches ? 'list' : 'table'
+  );
 
   // Extract table data for list view
   const tableData = useMemo(() => {
@@ -187,7 +161,13 @@ export const TableWithToggle = ({
       </div>
 
       {viewMode === 'table' ? (
-        <div className="overflow-x-auto">
+        // Focusable so keyboard users can scroll a wide table sideways
+        <div
+          className="overflow-x-auto"
+          role="region"
+          aria-label="Table, scrolls sideways"
+          tabIndex={0}
+        >
           <table
             className={`${theme.components.table} sticky-table`}
             style={

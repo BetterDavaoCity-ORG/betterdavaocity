@@ -4,6 +4,8 @@
 
 import { type TypographyTheme } from './typographyThemes';
 import { type ReactNode, type HTMLAttributes } from 'react';
+import { Link } from 'react-router-dom';
+import ExternalLink from '../components/ui/ExternalLink';
 import { TableWithToggle } from './TableWithToggle';
 import { stripCitySuffix } from './utils';
 
@@ -231,17 +233,30 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       // Check if it's an external link
       const isExternal =
         href && (href.startsWith('http://') || href.startsWith('https://'));
+      // Long URLs and slugs wrap instead of widening the page on small
+      // phones at large text sizes.
+      const className = `${theme.components.a} [overflow-wrap:anywhere]`;
+
+      // Links to other pages of this site stay in the app instead of
+      // reloading it (and every script) on a slow connection.
+      if (href?.startsWith('/') && !href.startsWith('//')) {
+        return (
+          <Link to={href} className={className} {...props}>
+            {children}
+          </Link>
+        );
+      }
+
+      if (isExternal) {
+        return (
+          <ExternalLink href={href} className={className} {...props}>
+            {children}
+          </ExternalLink>
+        );
+      }
 
       return (
-        <a
-          href={href}
-          // Long URLs and slugs wrap instead of widening the page on
-          // small phones at large text sizes.
-          className={`${theme.components.a} [overflow-wrap:anywhere]`}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener noreferrer' : undefined}
-          {...props}
-        >
+        <a href={href} className={className} {...props}>
           {children}
         </a>
       );
