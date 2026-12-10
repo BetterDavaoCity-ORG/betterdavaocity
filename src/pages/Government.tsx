@@ -20,6 +20,7 @@ import {
 } from '../lib/markdownLoader';
 import { loadRehypePlugins, type RehypePlugins } from '../lib/rehypePlugins';
 import { REPO_URL } from '../data/repo';
+import ExternalLink from '../components/ui/ExternalLink';
 
 // The specialized pages render Markdown, so they load on their own and the
 // Government listings never download the Markdown parser.
@@ -265,14 +266,12 @@ const Government: React.FC = () => {
             <p className="pb-2 text-base md:text-lg leading-relaxed text-navy-800">
               No pages in this section yet. Volunteers write each one from
               official sources.{' '}
-              <a
+              <ExternalLink
                 href={`${REPO_URL}/blob/main/CONTENT-GUIDE.md`}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 Help write one
-              </a>
+              </ExternalLink>
               .
             </p>
           </section>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Menu, ChevronDown, Phone, ArrowRight, Search } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { mainNavigation } from '../../data/navigation';
 import { NAVBAR_HOTLINES as HOTLINES } from '../../data/hotlines';
@@ -20,7 +20,39 @@ const Navbar: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuTopOffset, setMenuTopOffset] = useState(0);
   const navRef = useRef<HTMLElement>(null);
+  // A desktop dropdown closed with Escape stays closed until the pointer or
+  // focus leaves it, even though it is still hovered or focused.
+  const [dismissedMenu, setDismissedMenu] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
   const { t } = useTranslation('common');
+
+  // Close the menus whenever the page changes, including with Back.
+  useEffect(() => {
+    setIsOpen(false);
+    setActiveMenu(null);
+    setSearchOpen(false);
+  }, [pathname]);
+
+  // Escape closes the open mobile menu or search row and returns focus to
+  // the button that opened it.
+  useEffect(() => {
+    if (!isOpen && !searchOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (isOpen) {
+        setIsOpen(false);
+        setActiveMenu(null);
+        menuButtonRef.current?.focus();
+      } else {
+        setSearchOpen(false);
+        searchButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, searchOpen]);
 
   const navLabel = (label: string) =>
     t(`navbar.${label.replace(' ', '').toLowerCase()}`, label);
@@ -197,7 +229,28 @@ const Navbar: React.FC = () => {
             {/* Desktop navigation */}
             <ul className="hidden lg:flex items-center gap-1">
               {mainNavigation.map(item => (
-                <li key={item.label} className="relative group">
+                <li
+                  key={item.label}
+                  className="relative group"
+                  onKeyDown={event => {
+                    if (
+                      event.key !== 'Escape' ||
+                      !item.children ||
+                      dismissedMenu === item.label
+                    ) {
+                      return;
+                    }
+                    event.preventDefault();
+                    setDismissedMenu(item.label);
+                    event.currentTarget.querySelector('a')?.focus();
+                  }}
+                  onMouseLeave={() => setDismissedMenu(null)}
+                  onBlur={event => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setDismissedMenu(null);
+                    }
+                  }}
+                >
                   <NavLink
                     to={item.href}
                     aria-haspopup={item.children ? 'true' : undefined}
@@ -218,7 +271,9 @@ const Navbar: React.FC = () => {
                     )}
                   </NavLink>
                   {item.children && (
-                    <div className="absolute left-0 mt-px w-72 rounded-sm bg-white border border-navy-900 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 z-50 overflow-hidden">
+                    <div
+                      className={`absolute left-0 mt-px w-72 rounded-sm bg-white border border-navy-900 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 z-50 overflow-hidden ${dismissedMenu === item.label ? 'invisible! opacity-0!' : ''}`}
+                    >
                       <ul className="py-2">
                         {item.children.map(child => (
                           <li key={child.label}>
@@ -245,6 +300,7 @@ const Navbar: React.FC = () => {
             <div className="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto xl:ml-0">
               <button
                 type="button"
+                ref={searchButtonRef}
                 onClick={() => setSearchOpen(open => !open)}
                 aria-expanded={searchOpen}
                 aria-controls="header-search-row"
@@ -265,6 +321,7 @@ const Navbar: React.FC = () => {
             {/* Mobile menu button */}
             <button
               type="button"
+              ref={menuButtonRef}
               onClick={toggleMenu}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
