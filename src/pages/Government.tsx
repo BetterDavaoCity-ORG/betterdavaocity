@@ -12,7 +12,7 @@ import {
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import GovernmentActivitySection from '../components/home/GovernmentActivitySection';
 import SEO from '../components/SEO';
-import { Banner } from '@bettergov/kapwa/banner';
+import ErrorBanner from '../components/ui/ErrorBanner';
 import { lazy, Suspense, useState, useEffect } from 'react';
 import {
   loadMarkdownContent,
@@ -147,11 +147,9 @@ const Government: React.FC = () => {
       return (
         <Section className="py-6 md:py-10">
           <Breadcrumbs className="mb-8" />
-          <Banner
-            type="error"
+          <ErrorBanner
             title={`Couldn't load ${categoryData.category}`}
             description="This page didn't finish loading. Check your internet connection, then reload the page."
-            icon
           />
           <button
             type="button"
@@ -218,11 +216,9 @@ const Government: React.FC = () => {
     return (
       <Section className="py-6 md:py-10">
         <Breadcrumbs className="mb-8" />
-        <Banner
-          type="error"
+        <ErrorBanner
           title="Category not found"
           description="The category you are looking for does not exist."
-          icon
         />
       </Section>
     );
