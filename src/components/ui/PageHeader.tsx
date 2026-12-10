@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
  * The head of an inner page: breadcrumbs, then the page's h1, an optional
  * lead and an optional measured mono line.
  *
- * - `blue` (default): a full-bleed royal-blue band, for pages people browse
+ * - `navy` (default): a full-bleed logo-navy band, for pages people browse
  *   (listings, topics, Officials).
  * - `plain`: white under a 3px navy rule, for pages where another colour
  *   field must stay the focus (Hotlines, whose red 911 block comes next), and
@@ -16,29 +16,29 @@ export default function PageHeader({
   lead,
   meta,
   breadcrumbs,
-  tone = 'blue',
+  tone = 'navy',
   className,
 }: {
   title: React.ReactNode;
   lead?: React.ReactNode;
   meta?: React.ReactNode;
   breadcrumbs?: { label: string; href?: string }[];
-  tone?: 'blue' | 'plain';
+  tone?: 'navy' | 'plain';
   className?: string;
 }) {
-  const blue = tone === 'blue';
+  const navy = tone === 'navy';
   return (
     <header className={cn('mb-8 md:mb-10', className)}>
       <Breadcrumbs className="mb-4" items={breadcrumbs} />
-      {/* The blue band is painted out to both screen edges by a border
+      {/* The navy band is painted out to both screen edges by a border
           image with a 100vmax outset. Outset paint never widens the page (no
           sideways scroll), and unlike a clipped box-shadow it leaves no
           anti-aliased hairline under the band. In forced colours the image is
           dropped so the system colours apply. */}
       <div
-        data-dark-surface={blue || undefined}
+        data-dark-surface={navy || undefined}
         className={
-          blue
+          navy
             ? 'bg-primary-600 text-white py-8 md:py-12 [border-image:conic-gradient(var(--color-primary-600)_0_0)_fill_0//0_100vmax] forced-colors:[border-image-source:none]'
             : 'border-t-[3px] border-navy-900 pt-5 md:pt-6'
         }
@@ -46,7 +46,7 @@ export default function PageHeader({
         <h1
           className={cn(
             'text-3xl leading-[1.1] md:text-5xl font-bold tracking-[-0.025em] text-balance max-w-[22ch]',
-            blue ? 'text-white' : 'text-navy-900'
+            navy ? 'text-white' : 'text-navy-900'
           )}
         >
           {title}
@@ -55,7 +55,7 @@ export default function PageHeader({
           <p
             className={cn(
               'mt-3 md:mt-4 text-base md:text-lg leading-relaxed max-w-[62ch]',
-              blue ? 'text-primary-50' : 'text-navy-700'
+              navy ? 'text-primary-50' : 'text-navy-700'
             )}
           >
             {lead}
@@ -65,7 +65,7 @@ export default function PageHeader({
           <p
             className={cn(
               'slug mt-5 flex flex-wrap items-center gap-x-4 gap-y-1',
-              blue ? 'text-primary-100' : 'text-navy-500'
+              navy ? 'text-primary-100' : 'text-navy-500'
             )}
           >
             {meta}

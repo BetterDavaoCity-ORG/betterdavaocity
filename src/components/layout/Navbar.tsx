@@ -159,7 +159,7 @@ const Navbar: React.FC = () => {
                       `flex items-center px-2 xl:px-3.5 py-2.5 text-base font-semibold transition-colors ${
                         isActive
                           ? 'text-navy-900 shadow-[inset_0_-3px_0_var(--color-accent-500)]'
-                          : 'text-navy-700 hover:text-primary-600'
+                          : 'text-navy-700 hover:text-primary-600 hover:shadow-[inset_0_-3px_0_var(--color-navy-200)]'
                       }`
                     }
                   >

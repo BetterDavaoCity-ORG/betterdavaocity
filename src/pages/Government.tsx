@@ -232,7 +232,7 @@ const Government: React.FC = () => {
                 href={`${REPO_URL}/blob/main/CONTENT-GUIDE.md`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 Help write one
               </a>

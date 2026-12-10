@@ -37,7 +37,7 @@ interface OfficePageData {
 }
 
 const linkClass =
-  'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900';
+  'font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2';
 
 /**
  * The summary card: phone and head from the directory (index.yaml) first,

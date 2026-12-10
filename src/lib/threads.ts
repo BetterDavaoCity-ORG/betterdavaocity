@@ -11,7 +11,8 @@ const THREADS: Record<string, string> = {
   education: 'bg-thread-amber',
   business: 'bg-thread-indigo',
   'social-welfare': 'bg-thread-teal',
-  'agriculture-fisheries': 'bg-thread-green',
+  // Durian husk: Davao is the Durian Capital of the Philippines.
+  'agriculture-fisheries': 'bg-thread-husk',
   'infrastructure-public-works': 'bg-thread-black',
   'garbage-waste-disposal': 'bg-thread-slate',
   environment: 'bg-thread-moss',

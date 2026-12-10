@@ -26,7 +26,7 @@ export default function IndependentGuideNote({
           href={correctionIssueUrl(pageTitle)}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+          className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
         >
           Report a mistake
         </a>

@@ -60,16 +60,8 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative isolate flex flex-col text-white lg:self-stretch"
-      data-dark-surface
+      className="relative isolate flex flex-col text-navy-900 lg:self-stretch"
     >
-      {/* The site's eagle mark as a faint white silhouette anchored to the
-          band's bottom edge. The logo's alpha is used as a mask. At 10% white
-          the white text over it stays above 4.5:1. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -z-10 right-0 -bottom-8 md:-bottom-10 lg:-bottom-12 aspect-[331/311] h-[17rem] md:h-[24rem] lg:h-[32rem] bg-white/10 [mask-image:url(/BetterDavaoCity-mark.svg)] [mask-size:contain] [mask-repeat:no-repeat] [mask-position:bottom_right]"
-      />
       <div className="flex-1 pb-8 lg:pt-2">
         <h1
           id="hero-title"
@@ -77,7 +69,7 @@ export default function Hero() {
         >
           What do you need to do today?
         </h1>
-        <p className="mt-4 md:mt-5 text-base md:text-lg leading-relaxed text-primary-50 max-w-[46ch]">
+        <p className="mt-4 md:mt-5 text-base md:text-lg leading-relaxed text-navy-700 max-w-[46ch]">
           Lumad, Visayan, Tagalog, Ilocano, Muslim and many more call Davao
           home. This portal is for all of us: city services in plain language,
           linked to the official source.
@@ -87,12 +79,12 @@ export default function Hero() {
             first greeting on each line is hidden, even when it wraps. */}
         <div className="mt-3 overflow-hidden">
           <ul
-            className="flex flex-wrap gap-y-1 -ml-[calc(0.75rem+1px)] text-sm text-primary-100"
+            className="flex flex-wrap gap-y-1 -ml-[calc(0.75rem+1px)] text-sm text-navy-600"
             aria-label="Greetings in Davao's languages"
           >
             {GREETINGS.map(g => (
-              <li key={g.code} className="border-l border-primary-300 px-3">
-                <span lang={g.code} className="font-semibold text-white">
+              <li key={g.code} className="border-l border-navy-300 px-3">
+                <span lang={g.code} className="font-semibold text-navy-900">
                   {g.text}
                 </span>
                 <span className="sr-only"> ({g.lang})</span>
@@ -109,7 +101,7 @@ export default function Hero() {
               <li key={link.href}>
                 <Link
                   to={link.href}
-                  className="inline-flex items-center min-h-10 px-4 rounded-full border border-primary-300 text-sm font-semibold text-white transition-colors hover:bg-white hover:border-white hover:text-primary-700"
+                  className="inline-flex items-center min-h-10 px-4 rounded-full border border-primary-300 bg-white text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-600 hover:border-primary-600 hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -118,7 +110,7 @@ export default function Hero() {
           </ul>
         </nav>
       </div>
-      <p className="slug flex flex-wrap gap-x-4 gap-y-1 pt-3 border-t border-primary-400/60 text-primary-50">
+      <p className="slug flex flex-wrap gap-x-4 gap-y-1 pt-3 border-t border-navy-200 text-navy-500">
         <span>{topics} topics</span>
         <span>{guides} guides</span>
         <span>Independent portal · Not the City Government</span>

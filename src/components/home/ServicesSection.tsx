@@ -158,7 +158,7 @@ export default function ServicesSection({
                 {headingLevel === 2 && (
                   <Link
                     to="/services"
-                    className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900"
+                    className="inline-flex items-center gap-1.5 min-h-11 font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
                   >
                     All services and guides
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

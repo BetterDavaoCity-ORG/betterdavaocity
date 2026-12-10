@@ -83,7 +83,7 @@ export default function LatestUpdatesSection() {
             href="https://davaocity.gov.ph"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center min-h-11 mt-1 font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-700"
+            className="flex items-center min-h-11 mt-1 font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-700 hover:decoration-2"
           >
             davaocity.gov.ph
             <ArrowUpRight className="ml-1 h-4 w-4" aria-hidden="true" />

@@ -58,18 +58,21 @@
 @theme {
   --font-serif: Georgia, 'Times New Roman', serif;
 
-  /* Royal blue: the lead sheet and every action. 600 carries white text
-     at 6.7:1. */
-  --color-primary-50: #eef3ff;
-  --color-primary-100: #dbe5ff;
-  --color-primary-200: #bccdfd;
-  --color-primary-300: #8eabf8;
-  --color-primary-400: #5b82ef;
-  --color-primary-500: #2f5fe3;
-  --color-primary-600: #1d4ed8;
-  --color-primary-700: #1a3fb0;
-  --color-primary-800: #17338a;
-  --color-primary-900: #132a6b;
+  /* Logo navy: the core colour, taken from the logo (#0d2859 at 600), for
+     every action, the selected tab and the inner page heads. 600 carries
+     white text at 14:1. 700 and darker are hovers and link text, set apart
+     from body navy by their underline; 500 is the focus ring (8:1 on
+     white). It replaced royal blue on 2026-12-11. */
+  --color-primary-50: #eef2f9;
+  --color-primary-100: #dce4f2;
+  --color-primary-200: #b8c6e3;
+  --color-primary-300: #8aa0cc;
+  --color-primary-400: #5673ae;
+  --color-primary-500: #2c4d8c;
+  --color-primary-600: #0d2859;
+  --color-primary-700: #061a3f;
+  --color-primary-800: #05132f;
+  --color-primary-900: #040e24;
 
   /* Navy: header bands, rules, ink and the footer. */
   --color-navy-50: #f3f6fc;
@@ -170,6 +173,9 @@
   --color-thread-slate: #5d6b7a;
   --color-thread-moss: #2f6b45;
   --color-thread-rust: #c4561c;
+  /* Davao is the Durian Capital of the Philippines: the husk's olive marks
+     the farm topic, so agriculture wears the fruit the city is known for. */
+  --color-thread-husk: #6b6f24;
 
   --animate-fade-in: fadeIn 0.5s ease-in-out;
   --animate-slide-in: slideIn 0.5s ease-out;
