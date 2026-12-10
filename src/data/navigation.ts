@@ -59,6 +59,10 @@ export const footerNavigation = {
     {
       title: 'Official sources',
       links: [
+        {
+          label: 'City Government of Davao',
+          href: 'https://davaocity.gov.ph',
+        },
         { label: 'Open Data Philippines', href: 'https://data.gov.ph' },
         { label: 'Freedom of Information', href: 'https://www.foi.gov.ph' },
         {

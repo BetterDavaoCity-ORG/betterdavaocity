@@ -3,6 +3,7 @@ import { NuqsAdapter } from 'nuqs/adapters/react';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import BetaBanner from './components/layout/BetaBanner';
 import Home from './pages/Home';
 import ScrollToTop from './components/ui/ScrollToTop';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
@@ -36,6 +37,7 @@ function App() {
               Skip to main content
             </a>
             <Navbar />
+            <BetaBanner />
             <ScrollToTop />
             <main
               id="main"
