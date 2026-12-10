@@ -5,7 +5,7 @@ import { Facebook, Github } from 'lucide-react';
 import { footerNavigation } from '../../data/navigation';
 import { FACEBOOK_URL, REPO_URL } from '../../data/repo';
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../hooks/useTranslation';
 import { INSIGHTS_ENABLED } from './SiteInsights';
 import ExternalLink from '../ui/ExternalLink';
 
@@ -18,7 +18,7 @@ const CONTENT_UPDATED = __CONTENT_UPDATED_AT__
   : null;
 
 const Footer: React.FC = () => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
 
   return (
     <footer className="text-white" data-dark-surface>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../hooks/useTranslation';
 import { ArrowRight } from 'lucide-react';
 import SheetBand from '../ui/SheetBand';
 import {
@@ -20,7 +20,7 @@ const PEOPLES = [
 
 /** The city's people, in the words of its history, beside its artwork. */
 export default function MeltingPotSection() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
 
   return (
     <section
