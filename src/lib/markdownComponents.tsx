@@ -169,7 +169,9 @@ export function createMarkdownComponents(theme: TypographyTheme) {
             className={`${finalClassName} ${isNested ? 'ml-4' : ''}`}
             {...props}
           >
-            <span className="pr-0">✅</span>
+            <span className="pr-0" aria-hidden="true">
+              ✅
+            </span>
             {Array.isArray(processedChildren)
               ? processedChildren.filter((child: ReactNode) => child !== '✅')
               : processedChildren}
