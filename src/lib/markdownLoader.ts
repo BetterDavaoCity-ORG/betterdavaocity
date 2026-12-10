@@ -63,20 +63,18 @@ export async function loadMarkdownContent(
   try {
     const dir = categoryType === 'government' ? 'government' : 'services';
 
-    // Try to load companion JSON for template data
-    let data: Record<string, unknown> = {};
-    try {
-      const jsonModule = await import(
-        `../../content/${dir}/${categorySlug}/${documentSlug}.json`
-      );
-      data = jsonModule.default;
-    } catch {
-      // No companion JSON — that's fine
-    }
+    // Fetch the Markdown and its optional companion JSON (template data)
+    // at the same time instead of one after the other: on a slow phone
+    // connection each request is a round trip. Only the JSON may be missing.
+    const [jsonResult, module] = await Promise.all([
+      import(`../../content/${dir}/${categorySlug}/${documentSlug}.json`).then(
+        jsonModule => jsonModule.default as Record<string, unknown>,
+        () => undefined
+      ),
+      import(`../../content/${dir}/${categorySlug}/${documentSlug}.md?raw`),
+    ]);
+    const data: Record<string, unknown> = jsonResult ?? {};
 
-    const module = await import(
-      `../../content/${dir}/${categorySlug}/${documentSlug}.md?raw`
-    );
     const content = interpolate(module.default, data);
 
     const titleMatch = content.match(/^#\s+(.+)$/m);

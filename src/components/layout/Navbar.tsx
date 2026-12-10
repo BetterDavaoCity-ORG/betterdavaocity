@@ -133,7 +133,7 @@ const Navbar: React.FC = () => {
             <a
               key={h.number.tel}
               href={`tel:${h.number.tel}`}
-              className="flex items-center justify-center gap-2 min-h-11 bg-hotline text-white rounded-sm font-extrabold text-base hover:bg-hotline-deep transition-colors"
+              className="flex items-center justify-center gap-2 min-h-11 bg-hotline text-white rounded-sm font-extrabold text-base hover:bg-hotline-deep transition-colors press"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               Call {h.number.number} · Emergency
@@ -176,7 +176,7 @@ const Navbar: React.FC = () => {
                 key={h.number.tel}
                 href={`tel:${h.number.tel}`}
                 aria-label={`Call ${h.number.number}, ${h.label}`}
-                className="inline-flex items-center gap-1.5 bg-hotline text-white font-extrabold px-3 py-1 rounded-sm hover:bg-hotline-deep transition-colors mx-1"
+                className="inline-flex items-center gap-1.5 bg-hotline text-white font-extrabold px-3 py-1 rounded-sm hover:bg-hotline-deep transition-colors mx-1 press"
               >
                 {h.number.number} Emergency
               </a>
