@@ -79,9 +79,16 @@ Once connected, Vercel will automatically deploy:
 
 ## 📊 Vercel Analytics (Optional)
 
-1. **Go to Analytics tab** in your Vercel dashboard
-2. **Enable Web Analytics** (free tier available)
-3. **View visitor statistics and performance metrics**
+The site already includes `@vercel/analytics` and `@vercel/speed-insights`
+(`src/components/layout/SiteInsights.tsx`). They switch on only in builds made
+on Vercel (`VERCEL=1`), so other hosts load nothing. The footer then shows a
+one-line notice to visitors. The search text (`?q=`) is removed before any
+data is sent.
+
+1. **Go to the Analytics tab** in your Vercel dashboard and **enable Web Analytics** (free tier available)
+2. **Go to the Speed Insights tab** and **enable Speed Insights**
+3. **Redeploy**, then check in DevTools → Network that both scripts under `/_vercel/` return JavaScript
+4. **View visitor statistics and performance metrics**
 
 ## 🌐 Alternative Deployment Options
 
