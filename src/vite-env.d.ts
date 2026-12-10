@@ -5,6 +5,9 @@ interface ImportMetaEnv {
   readonly VITE_WEBSITE_URL?: string;
 }
 
+/** ISO date of the last content commit, or '' (define in vite.config.ts). */
+declare const __CONTENT_UPDATED_AT__: string;
+
 // .yaml files are parsed at build time (yamlAsData in vite.config.ts).
 declare module '*.yaml' {
   const data: unknown;

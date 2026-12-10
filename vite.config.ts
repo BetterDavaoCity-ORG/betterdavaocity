@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { defineConfig, type Plugin } from 'vite';
 import yaml from 'js-yaml';
 import react from '@vitejs/plugin-react';
@@ -19,8 +20,48 @@ function yamlAsData(): Plugin {
   };
 }
 
+/** Content paths only: code under src/data must not move the date. */
+const CONTENT_PATHS = ['content', 'src/data/*.yaml', 'src/data/hotlines.ts'];
+
+function git(...args: string[]): string {
+  return execFileSync('git', args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'ignore'],
+  }).trim();
+}
+
+/**
+ * Date of the last commit that changed the guide's content, for the footer's
+ * "Content last updated" line. Empty, which hides the line, when git history
+ * is unavailable or the date cannot be trusted. Vercel clones only recent
+ * commits, and in a shallow clone the oldest fetched commit has no parent,
+ * so git reports it as adding every file. A match on that commit is not a
+ * real content change.
+ */
+function contentUpdatedAt(): string {
+  try {
+    const [date, parents = ''] = git(
+      'log',
+      '-1',
+      '--format=%cI%x09%P',
+      '--',
+      ...CONTENT_PATHS
+    ).split('\t');
+    if (!date) return '';
+    if (!parents && git('rev-parse', '--is-shallow-repository') === 'true') {
+      return '';
+    }
+    return date;
+  } catch {
+    return '';
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    __CONTENT_UPDATED_AT__: JSON.stringify(contentUpdatedAt()),
+  },
   plugins: [yamlAsData(), react(), tailwindcss()],
   assetsInclude: ['**/*.md'],
 });

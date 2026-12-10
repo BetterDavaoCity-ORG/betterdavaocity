@@ -126,12 +126,14 @@ const Navbar: React.FC = () => {
             {/* Below lg the logo gets whatever the Menu button leaves. When
                 that is too narrow for the full logo (a small phone at A++),
                 the same image is cropped to its eagle mark, which fills the
-                left 331 of its 801 units, so only one file is downloaded. */}
-            <div className="max-lg:@container flex-1 lg:flex-none min-w-0">
+                left 331 of its 801 units, so only one file is downloaded.
+                The tagline beside it shows where there is room: from sm
+                until the desktop nav takes the row at lg, then again at 2xl. */}
+            <div className="max-lg:@container flex-1 lg:flex-none min-w-0 flex items-center gap-3">
               <Link
                 to="/"
                 aria-label={`${import.meta.env.VITE_WEBSITE_URL || 'BetterDavaoCity.org'}, home`}
-                className="flex w-fit max-w-full items-center rounded-md"
+                className="flex w-fit max-w-full sm:shrink-0 items-center rounded-md"
               >
                 <img
                   src="/BetterDavaoCity-logo-stacked.svg"
@@ -141,6 +143,9 @@ const Navbar: React.FC = () => {
                   className="h-14 lg:h-16 w-auto @max-[9.5rem]:h-12 @max-[9.5rem]:w-[calc(3rem*331/311)] @max-[9.5rem]:object-cover @max-[9.5rem]:object-left"
                 />
               </Link>
+              <p className="hidden sm:block lg:hidden 2xl:block max-w-48 min-w-0 pl-3 border-l border-navy-200 font-mono text-[0.625rem] leading-snug font-medium uppercase tracking-[0.08em] text-navy-700">
+                The volunteer-run portal of Davao City, Philippines
+              </p>
             </div>
 
             {/* Desktop navigation */}
