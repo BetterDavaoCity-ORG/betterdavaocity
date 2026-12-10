@@ -166,7 +166,7 @@ const Navbar: React.FC = () => {
                     {navLabel(item.label)}
                     {item.children && (
                       <ChevronDown
-                        className="ml-1 h-4 w-4 text-navy-500 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                        className="ml-1 h-4 w-4 text-navy-500 transition-transform duration-200 motion-reduce:transition-none group-hover:rotate-180 group-focus-within:rotate-180"
                         aria-hidden="true"
                       />
                     )}
@@ -253,7 +253,7 @@ const Navbar: React.FC = () => {
         {/* Mobile menu */}
         <div
           id="mobile-menu"
-          className={`lg:hidden ${isOpen ? 'block' : 'hidden'}`}
+          className={`lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain ${isOpen ? 'block' : 'hidden'}`}
         >
           <div className="site-container pt-3 pb-4 border-t border-navy-900 bg-white">
             <HeaderSearch className="mb-2" onSearch={closeMenu} />
@@ -269,7 +269,7 @@ const Navbar: React.FC = () => {
                   >
                     {navLabel(item.label)}
                     <ChevronDown
-                      className={`h-5 w-5 transition-transform ${
+                      className={`h-5 w-5 transition-transform motion-reduce:transition-none ${
                         activeMenu === item.label ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"

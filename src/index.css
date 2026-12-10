@@ -443,14 +443,10 @@ h3 {
 }
 
 /* ── Reduced motion ───────────────────────────────────────── */
-/* Keep color and shadow feedback; drop movement (hover lifts, entrances). */
+/* Keep color and shadow feedback; drop entrances. Hover movement is guarded
+   per element with motion-safe: (a global *:hover reset would also cancel
+   static -translate-* positioning, such as the home skyline's). */
 @media (prefers-reduced-motion: reduce) {
-  *:hover,
-  *:focus-visible {
-    translate: none !important;
-    scale: none !important;
-  }
-
   .animate-fade-in,
   .animate-slide-in {
     animation: none;
