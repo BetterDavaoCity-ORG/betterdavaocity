@@ -19,7 +19,7 @@ export default function TrustSection() {
           <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 md:min-w-64">
             <ExternalLink
               href={correctionIssueUrl()}
-              className="flex items-center justify-center min-h-12 px-5 rounded-sm bg-primary-600 text-white font-bold hover:bg-primary-700 transition-colors"
+              className="flex items-center justify-center min-h-12 px-5 rounded-sm bg-primary-600 text-white font-bold hover:bg-primary-700 transition-colors press"
             >
               Report a mistake
             </ExternalLink>

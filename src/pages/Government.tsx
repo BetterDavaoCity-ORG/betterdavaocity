@@ -154,7 +154,7 @@ const Government: React.FC = () => {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 min-h-12 rounded-sm bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
+            className="mt-4 min-h-12 rounded-sm bg-primary-600 px-6 font-bold text-white hover:bg-primary-700 press"
           >
             Reload the page
           </button>
@@ -169,7 +169,7 @@ const Government: React.FC = () => {
     const loadingView = (
       <Section className="py-6 md:py-10">
         <Breadcrumbs className="mb-8" />
-        <p className="slug text-navy-500" role="status">
+        <p className="loading-delayed slug text-navy-500" role="status">
           Loading…
         </p>
       </Section>
@@ -253,7 +253,7 @@ const Government: React.FC = () => {
         />
 
         {loading ? (
-          <p className="slug text-navy-500" role="status">
+          <p className="loading-delayed slug text-navy-500" role="status">
             Loading pages…
           </p>
         ) : subcategories.length === 0 ? (

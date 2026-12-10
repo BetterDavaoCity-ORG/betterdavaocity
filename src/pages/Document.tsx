@@ -4,7 +4,7 @@ import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
 import RuledList from '../components/ui/RuledList';
 import { useParams, Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -75,8 +75,11 @@ export default function Document({
   const [rehypePlugins, setRehypePlugins] = useState<RehypePlugins>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const markdownComponents = createMarkdownComponents(
-    getTypographyTheme(initialTheme)
+  // Memoised: new component types on every render would remount the whole
+  // Markdown tree (and reset each table's view) on any re-render.
+  const markdownComponents = useMemo(
+    () => createMarkdownComponents(getTypographyTheme(initialTheme)),
+    [initialTheme]
   );
 
   const [breadcrumbs, setBreadcrumbs] = useState([

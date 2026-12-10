@@ -47,7 +47,7 @@ function AppRoutes() {
 function PageFallback() {
   return (
     <div className="flex-grow site-container py-12" role="status">
-      <p className="text-gray-600">Loading…</p>
+      <p className="loading-delayed text-gray-600">Loading…</p>
     </div>
   );
 }

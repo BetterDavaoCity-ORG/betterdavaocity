@@ -6,6 +6,7 @@ import {
   hasServiceGuide,
   serviceCategories,
 } from '../../data/yamlLoader';
+import { preloadGuideProps } from '../../lib/preloadGuide';
 
 /**
  * Greetings in the languages of the people who call Davao home.
@@ -101,6 +102,7 @@ export default function Hero() {
               <li key={link.href}>
                 <Link
                   to={link.href}
+                  {...preloadGuideProps(link.href)}
                   className="inline-flex items-center min-h-10 px-4 rounded-full border border-primary-300 bg-white text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-600 hover:border-primary-600 hover:text-white"
                 >
                   {link.label}

@@ -15,6 +15,12 @@ import BarangayFinder, {
   type DistrictArea,
 } from '../components/officials/BarangayFinder';
 
+// Built once: new component types on every render would remount the
+// whole Markdown tree (and reset each table's view) on any re-render.
+const markdownComponents = createMarkdownComponents(
+  getTypographyTheme('default')
+);
+
 interface OfficialsPageProps {
   markdownContent: MarkdownContent;
   breadcrumbs: { label: string; href: string }[];
@@ -273,9 +279,6 @@ export default function OfficialsPage({
   rehypePlugins = [],
 }: OfficialsPageProps) {
   const data = (markdownContent.data ?? {}) as OfficialsData;
-  const markdownComponents = createMarkdownComponents(
-    getTypographyTheme('default')
-  );
 
   const gov = data.GOVERNMENT_NAME ?? '';
   const honorific = data.HONORIFIC_TITLE ? `${data.HONORIFIC_TITLE} ` : '';
@@ -379,7 +382,7 @@ export default function OfficialsPage({
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="mt-4 min-h-12 rounded-sm bg-primary-600 px-6 font-bold text-white hover:bg-primary-700"
+                className="mt-4 min-h-12 rounded-sm bg-primary-600 px-6 font-bold text-white hover:bg-primary-700 press"
               >
                 Reload the page
               </button>
