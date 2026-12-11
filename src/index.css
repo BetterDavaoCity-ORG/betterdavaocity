@@ -176,10 +176,11 @@
   --color-thread-husk: #6b6f24;
 
   /* The exchange-rate swap in the info strip: short and easing out, since
-     it replaces a few characters every 4s. */
-  --animate-fade-in: fadeIn 200ms cubic-bezier(0.23, 1, 0.32, 1);
+     it replaces a few characters every 4s. Uses a project-specific token name
+     so it never collides with kapwa's @utility animate-fade-in (500ms). */
+  --animate-rate-fade: rateFade 200ms cubic-bezier(0.23, 1, 0.32, 1);
 
-  @keyframes fadeIn {
+  @keyframes rateFade {
     0% {
       opacity: 0;
     }
@@ -444,14 +445,9 @@ h3 {
 }
 
 /* ── Reduced motion ───────────────────────────────────────── */
-/* Keep color and shadow feedback; drop entrances. Hover movement is guarded
-   per element with motion-safe: (a global *:hover reset would also cancel
-   static -translate-* positioning, such as the home skyline's). */
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
-    animation: none;
-  }
-}
+/* Hover movement and the info-strip rate fade are guarded per element with
+   motion-safe: (a global *:hover reset would also cancel static -translate-*
+   positioning, such as the home skyline's). */
 
 /* ── Press feedback ───────────────────────────────────────── */
 /* Main buttons and hotline calls shrink slightly while pressed, so a tap on

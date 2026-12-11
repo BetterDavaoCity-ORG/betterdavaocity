@@ -178,7 +178,10 @@ export default function InfoStrip() {
       <div className="site-container flex justify-end items-center min-h-9 py-0.5">
         <div className="slug flex flex-wrap items-center justify-end gap-x-5 gap-y-0.5 text-navy-600">
           <span className="flex items-center gap-1">
-            <span key={activeCurrency} className="motion-safe:animate-fade-in">
+            <span
+              key={activeCurrency}
+              className="motion-safe:animate-rate-fade"
+            >
               {forexDisplay}
             </span>
             <button
