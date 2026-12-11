@@ -134,5 +134,60 @@ Playwright MCP routine covers it for now), and scoping the Impeccable hooks.
 
 Decisions (2026-12-12): ask before each commit; delete the item 9 list,
 including `terraform/`; add Vitest; agents must log sources in
-`docs/data-sources.md`, but the reviewer does not flag a missing entry from
-human contributors.
+`docs/data-sources.md`, but the reviewer does not flag a missing entry.
+
+## Results (Phase 2, 2026-12-12)
+
+All 10 items are done, one commit each, on branch `chore/agent-harness`.
+`npm run check` passes (about 1 minute).
+
+| #   | What changed                                                                                                                                                                                          | Verified by                                                                     |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | `.prettierignore` skips generated and local agent folders; 9 `index.yaml` files and `index.html` formatted; lint-staged covers YAML and HTML                                                          | `format:check` passes; the YAML parses the same before and after                |
+| 2   | `npm run check` (lint, format, task list, tests, content, types, build), `typecheck`, `engines`                                                                                                       | Runs clean end to end                                                           |
+| 3   | `npm run setup` removed                                                                                                                                                                               | —                                                                               |
+| 4   | `check:content` enforces category wiring, slugs, unlisted guides, `tasks.yaml` references, department groups and topics, office pages and their `services`, phone `tel` values, unresolved `{TOKENS}` | Each rule broken on purpose; every one fired with a fix-it message              |
+| 5   | `.github/workflows/check.yml` runs `npm run check` on pull requests and `main`                                                                                                                        | Valid YAML; **not yet run on GitHub**                                           |
+| 6   | `AGENTS.md` (80 lines), `docs/architecture.md`, `docs/content-system.md`; `CLAUDE.md` imports `AGENTS.md`                                                                                             | Stale claims removed                                                            |
+| 7   | `docs/agent-workflow.md`, `docs/progress.md`, `docs/tasks.json`, `check:tasks` (also in pre-commit), `scripts/smoke-routes.mcp.js`                                                                    | Delete, reword and verification edits fail; status changes pass; smoke run `ok` |
+| 8   | Reviewer agent tracked and fixed; `docs/review-checklist.md`; `.claude/settings.json` deny rules                                                                                                      | Only the two intended `.claude` files are tracked                               |
+| 9   | Dead code, starter-kit docs, `terraform/` and `dotenv` removed; archive notes on `DEPLOYMENT-GUIDE.md` and `CHANGELOG.md`                                                                             | No references left; 7 smoke routes clean                                        |
+| 10  | Vitest 4 (v5 needs Node 22.12+), 18 tests in 4 files                                                                                                                                                  | 3 of 4 deliberate breaks caught (see open items)                                |
+
+### Still open
+
+- **CI has not run yet.** `harness-ci-green` in `docs/tasks.json` stays
+  failing until the pull request's Check job is green. Branch protection
+  that requires it is a GitHub setting for a maintainer.
+- **The home hub's runtime filter is untested.** `getTaskVerbs` drops tasks
+  without a guide, but real data never has one (`check:content` forbids
+  it), so the unit test can't see the filter. Testing it needs a small
+  refactor to inject data.
+- **The content checks read TypeScript with regexes** (`categoryIndexMap`,
+  `THREADS`, `OFFICE_GROUPS`). Reformatting those blocks can break the check;
+  it fails loudly rather than passing silently.
+- The deny rules in `.claude/settings.json` are untested against real
+  attempts, such as `git push origin HEAD:main`.
+- Deferred: a Playwright e2e suite in CI, and scoping the Impeccable hooks
+  (on every edit plus a 30 s pass on every stop).
+- Still outside the repo: the departments spec (a claude.ai doc). There is
+  no decisions log; dated decisions live in `docs/architecture.md` and this
+  file.
+- The build prints a Vite warning about a `//` comment in CSS. It predates
+  this work.
+
+### Watch for in the next few agent sessions
+
+1. **Facts without sources.** No check can tell whether a fee or phone
+   number is right. Watch whether agents log new facts in
+   `docs/data-sources.md` and whether the reviewer marks unverified claims.
+   If facts slip through, consider making a `sources` field required in the
+   office and guide JSON, and checking for it.
+2. **Skipping the protocol.** Reading `progress.md`, running the smoke
+   script and updating `tasks.json` are still prose. If sessions skip them,
+   add a SessionStart hook that prints the top progress entry and failing
+   tasks, or a Stop hook that reminds the agent to run `npm run check`.
+3. **"Done" before the browser.** Watch for claims of done after
+   `npm run check` alone, on changes that alter pages. If it happens, add
+   the smoke script's result to the review checklist as a required line in
+   the pull request description.
