@@ -8,14 +8,14 @@ import { useLocation } from 'react-router-dom';
  */
 export default function ScrollToTop() {
   const { pathname } = useLocation();
-  const firstRender = useRef(true);
+  // Compare against the previous pathname rather than a boolean flag, so
+  // React StrictMode's double-invocation in dev never focuses <main> on first load.
+  const prevPathname = useRef(pathname);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (prevPathname.current === pathname) return;
+    prevPathname.current = pathname;
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [pathname]);
 

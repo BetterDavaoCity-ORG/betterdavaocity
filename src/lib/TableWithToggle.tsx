@@ -108,10 +108,9 @@ export const TableWithToggle = ({
     setViewMode(mode);
   };
 
-  // Extract table data for list view
+  // Extract headers once so both the list view and the scrollable table
+  // region's accessible name can identify each table on multi-table pages.
   const tableData = useMemo(() => {
-    if (viewMode === 'table') return null;
-
     const headers: string[] = [];
     const rows: ReactNode[][] = [];
 
@@ -132,7 +131,9 @@ export const TableWithToggle = ({
           el.key?.includes('tbody') ||
           el.props?.className?.includes('tbody')
         ) {
-          rows.push(...extractBodyRowNodes(el.props?.children));
+          if (viewMode === 'list') {
+            rows.push(...extractBodyRowNodes(el.props?.children));
+          }
         } else if (el.props?.children) {
           if (Array.isArray(el.props.children)) {
             el.props.children.forEach(processTableElement);
@@ -151,6 +152,42 @@ export const TableWithToggle = ({
 
     return { headers, rows };
   }, [children, viewMode]);
+
+  // Only make the wrapper a focusable landmark when the table actually
+  // overflows sideways, so tables that fit add no redundant Tab stop or
+  // landmark noise (WCAG 2.1.1).
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
+
+  useEffect(() => {
+    if (viewMode !== 'table') {
+      setCanScroll(false);
+      return;
+    }
+    const el = scrollRef.current;
+    if (!el) return;
+    const measure = () => {
+      setCanScroll(el.scrollWidth > el.clientWidth + 1);
+    };
+    measure();
+    const observer =
+      'ResizeObserver' in window ? new ResizeObserver(measure) : null;
+    if (observer) {
+      observer.observe(el);
+      const tableEl = el.firstElementChild;
+      if (tableEl) observer.observe(tableEl);
+    }
+    window.addEventListener('resize', measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [viewMode, children]);
+
+  const regionLabel =
+    tableData.headers.length > 0
+      ? `Table: ${tableData.headers.join(', ')}, scrolls sideways`
+      : 'Table, scrolls sideways';
 
   return (
     <div className="-mx-5 sm:mx-0 mb-6">
@@ -191,12 +228,13 @@ export const TableWithToggle = ({
       </div>
 
       {viewMode === 'table' ? (
-        // Focusable so keyboard users can scroll a wide table sideways
+        // Focusable only when the table actually overflows sideways
         <div
+          ref={scrollRef}
           className="overflow-x-auto"
-          role="region"
-          aria-label="Table, scrolls sideways"
-          tabIndex={0}
+          role={canScroll ? 'region' : undefined}
+          aria-label={canScroll ? regionLabel : undefined}
+          tabIndex={canScroll ? 0 : undefined}
         >
           <table
             className={`${theme.components.table} sticky-table`}

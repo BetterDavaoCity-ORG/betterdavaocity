@@ -8,9 +8,9 @@ import { type AnchorHTMLAttributes } from 'react';
 export default function ExternalLink({
   children,
   ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel'>) {
   return (
-    <a target="_blank" rel="noopener noreferrer" {...props}>
+    <a {...props} target="_blank" rel="noopener noreferrer">
       {children}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>

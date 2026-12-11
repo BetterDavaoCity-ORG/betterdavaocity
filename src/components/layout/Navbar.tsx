@@ -41,6 +41,15 @@ const Navbar: React.FC = () => {
     if (!isOpen && !searchOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
+      // Let Escape clear a non-empty type="search" field natively before a
+      // second press closes the menu or search row.
+      if (
+        event.target instanceof HTMLInputElement &&
+        event.target.type === 'search' &&
+        event.target.value !== ''
+      ) {
+        return;
+      }
       if (isOpen) {
         setIsOpen(false);
         setActiveMenu(null);
