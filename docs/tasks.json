@@ -1,0 +1,31 @@
+{
+  "$comment": "Agents may only change `status` (failing|passing). Never delete or reword a task; add new ones at the end. See docs/agent-workflow.md.",
+  "tasks": [
+    {
+      "id": "harness-cleanup",
+      "description": "Remove the dead code and stale docs approved in docs/harness-audit.md (item 9), and mark DEPLOYMENT-GUIDE.md and CHANGELOG.md as archived.",
+      "status": "failing",
+      "verification": [
+        "npm run check passes",
+        "git grep finds no references to the removed files",
+        "Smoke routes in docs/agent-workflow.md render with no console errors"
+      ]
+    },
+    {
+      "id": "harness-unit-tests",
+      "description": "Add Vitest unit tests for search, guide summaries and Markdown token interpolation, and run them in npm run check.",
+      "status": "failing",
+      "verification": [
+        "npm test passes",
+        "npm run check runs the tests",
+        "Breaking the code under test makes a test fail"
+      ]
+    },
+    {
+      "id": "harness-ci-green",
+      "description": "The Check workflow passes on the chore/agent-harness pull request.",
+      "status": "failing",
+      "verification": ["The Check job on the pull request is green on GitHub"]
+    }
+  ]
+}
