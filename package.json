@@ -18,9 +18,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
-    "prepare": "husky",
-    "convert-yaml": "node scripts/yaml-to-json.js",
-    "dev:yaml": "npm run convert-yaml && npm run dev"
+    "prepare": "husky"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
@@ -37,7 +35,6 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
-    "dotenv": "^17.2.2",
     "i18next": "^25.5.2",
     "lucide-react": "^0.575.0",
     "nuqs": "^2.6.0",

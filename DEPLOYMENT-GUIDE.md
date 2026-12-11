@@ -1,5 +1,10 @@
 # 🚀 Deployment Guide for Local Government Websites
 
+> **Archived (2026-12-12).** This is the upstream starter kit's guide and does
+> not describe how BetterDavaoCity is deployed. Vercel builds every pull
+> request as a preview and deploys `main` to production; see `README.md`.
+> Its Terraform section refers to files that were removed.
+
 This guide covers deploying your local government website to various platforms, with a focus on Vercel (recommended) and other alternatives.
 
 ## 🌟 Recommended: Deploy to Vercel

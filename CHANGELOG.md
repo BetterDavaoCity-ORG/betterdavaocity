@@ -1,5 +1,8 @@
 # Changelog
 
+> **Archived (2026-12-12).** Not updated since 0.2.0. Changes are recorded in
+> merged pull requests and the git history.
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),

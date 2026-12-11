@@ -4,7 +4,7 @@
     {
       "id": "harness-cleanup",
       "description": "Remove the dead code and stale docs approved in docs/harness-audit.md (item 9), and mark DEPLOYMENT-GUIDE.md and CHANGELOG.md as archived.",
-      "status": "failing",
+      "status": "passing",
       "verification": [
         "npm run check passes",
         "git grep finds no references to the removed files",
