@@ -90,6 +90,16 @@ export function ServiceSearch() {
 
   const isOpen = showDropdown && results.length > 0;
 
+  // Read out how many matches appeared, and say so on screen when none did
+  // (an empty dropdown otherwise looks like the field did nothing).
+  const typed = showDropdown && query.trim() !== '';
+  const noMatch = typed && results.length === 0;
+  const status = !typed
+    ? ''
+    : noMatch
+      ? 'No service or office matches that yet. Try another word, such as “permit” or “clearance”.'
+      : `${results.length} ${results.length === 1 ? 'match' : 'matches'}. Use the up and down arrows to choose.`;
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown' && results.length > 0) {
       e.preventDefault();
@@ -148,11 +158,18 @@ export function ServiceSearch() {
           </div>
           <button
             type="submit"
-            className="shrink-0 h-13 px-5 sm:px-7 rounded-r-sm bg-navy-900 text-white font-bold transition-[box-shadow,background-color] hover:bg-navy-800 hover:shadow-[inset_0_-3px_0_var(--color-accent-500)]"
+            className="shrink-0 h-13 px-5 sm:px-7 rounded-r-sm bg-navy-900 text-white font-bold transition-colors hover:bg-navy-800 hover:shadow-[inset_0_-3px_0_var(--color-accent-500)]"
           >
             Search
           </button>
         </form>
+
+        <p
+          role="status"
+          className={noMatch ? 'mt-2 text-base text-navy-800' : 'sr-only'}
+        >
+          {status}
+        </p>
 
         <div
           ref={dropdownRef}

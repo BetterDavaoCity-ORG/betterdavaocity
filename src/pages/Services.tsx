@@ -5,7 +5,7 @@ import {
   useNavigate,
   Link,
 } from 'react-router-dom';
-import { Banner } from '@bettergov/kapwa/banner';
+import ErrorBanner from '../components/ui/ErrorBanner';
 import Section from '../components/ui/Section';
 import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
@@ -13,7 +13,15 @@ import Breadcrumbs from '../components/ui/Breadcrumbs';
 import ServicesSection from '../components/home/ServicesSection';
 import SEO from '../components/SEO';
 import ServiceList from '../components/ServiceList';
-import { serviceCategories, getAllServicePages } from '../data/yamlLoader';
+import RuledList from '../components/ui/RuledList';
+import {
+  serviceCategories,
+  getAllServicePages,
+  getOffices,
+  normalizeForSearch,
+  officeHref,
+  officeSearchText,
+} from '../data/yamlLoader';
 import { searchResultsPath } from '../lib/search';
 
 const Services: React.FC = () => {
@@ -29,11 +37,16 @@ const Services: React.FC = () => {
 
   // /services?q=… — results for the hero search's submit button.
   if (!category && query) {
-    const q = query.toLowerCase();
+    // Matched the same way as the home search: accents ignored ("espana"
+    // finds "España"), and offices found by name, acronym or alias.
+    const q = normalizeForSearch(query);
     const matches = allPages.filter(p =>
-      [p.name, p.description ?? '', p.categoryName].some(text =>
-        text.toLowerCase().includes(q)
-      )
+      normalizeForSearch(
+        `${p.name} ${p.description ?? ''} ${p.categoryName}`
+      ).includes(q)
+    );
+    const officeMatches = getOffices().pages.filter(office =>
+      officeSearchText(office).includes(q)
     );
     return (
       <>
@@ -59,7 +72,7 @@ const Services: React.FC = () => {
             className="flex max-w-xl mb-8 border border-navy-900 rounded-sm overflow-hidden"
           >
             <label htmlFor="search-again" className="sr-only">
-              Search services
+              Search services and offices
             </label>
             <input
               id="search-again"
@@ -76,7 +89,7 @@ const Services: React.FC = () => {
               Search
             </button>
           </form>
-          {matches.length > 0 ? (
+          {matches.length > 0 && (
             <>
               <SheetBand
                 title="Matching services"
@@ -84,10 +97,31 @@ const Services: React.FC = () => {
               />
               <ServiceList pages={matches} showCategory />
             </>
-          ) : (
+          )}
+          {officeMatches.length > 0 && (
+            <section className={matches.length > 0 ? 'mt-10' : undefined}>
+              <SheetBand
+                title="Matching offices"
+                slug={`${officeMatches.length} found`}
+              />
+              <RuledList
+                items={officeMatches.map(office => ({
+                  key: office.slug,
+                  title: office.name,
+                  description: office.description,
+                  // An office without its own page opens the directory
+                  // filtered to it, which still shows its phone numbers.
+                  href:
+                    officeHref(office) ??
+                    `/government/departments?q=${encodeURIComponent(office.name)}`,
+                }))}
+              />
+            </section>
+          )}
+          {matches.length === 0 && officeMatches.length === 0 && (
             <p className="text-base md:text-lg text-navy-800 max-w-[60ch]">
-              No service matches that yet. Try a shorter word, such as “permit”
-              or “senior”, or{' '}
+              No service or office matches that yet. Try a shorter word, such as
+              “permit” or “senior”, or{' '}
               <Link
                 to="/services"
                 className="font-semibold text-primary-700 underline underline-offset-4"
@@ -123,11 +157,9 @@ const Services: React.FC = () => {
     return (
       <Section className="py-6 md:py-10">
         <Breadcrumbs className="mb-6" />
-        <Banner
-          type="error"
+        <ErrorBanner
           title="Topic not found"
           description="This topic does not exist. Go back to all services to find what you need."
-          icon
         />
       </Section>
     );
