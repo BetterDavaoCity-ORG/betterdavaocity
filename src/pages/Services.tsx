@@ -19,7 +19,8 @@ import {
   getAllServicePages,
   getOffices,
   normalizeForSearch,
-  officeHref,
+  officeListDescription,
+  officeSearchHref,
   officeSearchText,
 } from '../data/yamlLoader';
 import { searchResultsPath } from '../lib/search';
@@ -108,12 +109,8 @@ const Services: React.FC = () => {
                 items={officeMatches.map(office => ({
                   key: office.slug,
                   title: office.name,
-                  description: office.description,
-                  // An office without its own page opens the directory
-                  // filtered to it, which still shows its phone numbers.
-                  href:
-                    officeHref(office) ??
-                    `/government/departments?q=${encodeURIComponent(office.name)}`,
+                  description: officeListDescription(office),
+                  href: officeSearchHref(office),
                 }))}
               />
             </section>
