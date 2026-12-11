@@ -52,6 +52,11 @@ show no errors or warnings (the app logs data problems as dev warnings).
 | `/government/officials`                                                       | Officials and barangay finder       |
 | `/hotlines`                                                                   | Hotline list with `tel:` links      |
 
+With the Playwright MCP, run them all at once: call
+`browser_run_code_unsafe` with `filename` set to
+`scripts/smoke-routes.mcp.js`. It returns `ok`, a list of `problems` and
+each route's heading.
+
 Load each route as a full navigation. Switching routes with
 `history.pushState` races the lazy-loaded pages and reads the previous
 page's heading. Some pages put their `h1` outside `<main>`.

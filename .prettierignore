@@ -26,3 +26,6 @@ pnpm-lock.yaml
 .claude
 code-reviews
 .playwright-mcp
+# Evaluated by the Playwright MCP as one expression: a trailing semicolon
+# (which Prettier adds) is a syntax error there.
+scripts/smoke-routes.mcp.js
