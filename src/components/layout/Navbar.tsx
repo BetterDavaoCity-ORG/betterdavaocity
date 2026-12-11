@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Menu, ChevronDown, Phone, ArrowRight, Search } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,8 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [menuTopOffset, setMenuTopOffset] = useState(0);
+  const navRef = useRef<HTMLElement>(null);
   const { t } = useTranslation('common');
 
   const navLabel = (label: string) =>
@@ -28,7 +30,50 @@ const Navbar: React.FC = () => {
     setActiveMenu(null);
   };
 
-  const toggleMenu = () => (isOpen ? closeMenu() : setIsOpen(true));
+  // Keep --nav-top in sync while the mobile menu is open (e.g., if the
+  // reader toggles A++ inside the menu, rotates the phone, or scrolls up).
+  useEffect(() => {
+    if (!isOpen) return;
+    const syncOffset = () => {
+      const nav = navRef.current;
+      const top = nav
+        ? Math.max(0, Math.ceil(nav.getBoundingClientRect().top))
+        : 0;
+      setMenuTopOffset(top);
+    };
+    syncOffset();
+    window.addEventListener('scroll', syncOffset, { passive: true });
+    window.addEventListener('resize', syncOffset);
+    const hotlineBar = navRef.current?.previousElementSibling;
+    const observer =
+      hotlineBar && 'ResizeObserver' in window
+        ? new ResizeObserver(syncOffset)
+        : null;
+    if (hotlineBar && observer) observer.observe(hotlineBar);
+    return () => {
+      window.removeEventListener('scroll', syncOffset);
+      window.removeEventListener('resize', syncOffset);
+      observer?.disconnect();
+    };
+  }, [isOpen]);
+
+  const toggleMenu = () => {
+    if (isOpen) {
+      closeMenu();
+      return;
+    }
+    // Pin the sticky nav at the top before opening the menu so the viewport
+    // height cap matches the space below it (not behind the hotline bar).
+    const nav = navRef.current;
+    if (nav && window.scrollY < nav.offsetTop) {
+      window.scrollTo({ top: nav.offsetTop });
+    }
+    const remainingTop = nav
+      ? Math.max(0, Math.ceil(nav.getBoundingClientRect().top))
+      : 0;
+    setMenuTopOffset(remainingTop);
+    setIsOpen(true);
+  };
 
   const toggleSubmenu = (label: string) =>
     setActiveMenu(activeMenu === label ? null : label);
@@ -118,6 +163,7 @@ const Navbar: React.FC = () => {
       </div>
 
       <nav
+        ref={navRef}
         className="bg-white border-b border-navy-900 sticky top-0 z-50"
         aria-label="Main"
       >
@@ -253,7 +299,12 @@ const Navbar: React.FC = () => {
         {/* Mobile menu */}
         <div
           id="mobile-menu"
-          className={`lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain ${isOpen ? 'block' : 'hidden'}`}
+          style={
+            menuTopOffset > 0
+              ? ({ '--nav-top': `${menuTopOffset}px` } as React.CSSProperties)
+              : undefined
+          }
+          className={`lg:hidden mobile-menu-scroll overflow-y-auto overscroll-contain ${isOpen ? 'block' : 'hidden'}`}
         >
           <div className="site-container pt-3 pb-4 border-t border-navy-900 bg-white">
             <HeaderSearch className="mb-2" onSearch={closeMenu} />

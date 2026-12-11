@@ -2,7 +2,14 @@
  * Table component with view toggle functionality
  */
 
-import { type ReactNode, type HTMLAttributes, useState, useMemo } from 'react';
+import {
+  type ReactNode,
+  type HTMLAttributes,
+  useState,
+  useMemo,
+  useEffect,
+  useRef,
+} from 'react';
 import { Table, List } from 'lucide-react';
 import { type TypographyTheme } from './typographyThemes';
 
@@ -62,6 +69,11 @@ const extractBodyRowNodes = (bodyChildren: ReactNode): ReactNode[][] => {
   return rows;
 };
 
+// Matches Tailwind v4's sm breakpoint (40rem) even when the reader has a
+// larger browser default font size. Uses min-width (not Level 4 range syntax)
+// because JS matchMedia strings are not downleveled for Safari < 16.4.
+const WIDE_QUERY = '(min-width: 40rem)';
+
 // Custom Table Component with view toggle
 export const TableWithToggle = ({
   children,
@@ -71,12 +83,30 @@ export const TableWithToggle = ({
   children: ReactNode;
   theme: TypographyTheme;
 } & HTMLAttributes<HTMLTableElement>) => {
-  // Phones (below the sm breakpoint) start in list view. Decided before the
-  // first paint, so the table never flashes wide and then switches; after
-  // that the reader's choice stays, even across a rotation.
+  // Phones (below the sm breakpoint) start in list view, decided before the
+  // first paint so the table never flashes wide and then switches. Until the
+  // reader explicitly picks a view, follow rotation / breakpoint changes;
+  // once they choose, keep their choice.
+  const userChose = useRef(false);
   const [viewMode, setViewMode] = useState<'table' | 'list'>(() =>
-    window.matchMedia('(max-width: 639px)').matches ? 'list' : 'table'
+    window.matchMedia(WIDE_QUERY).matches ? 'table' : 'list'
   );
+
+  useEffect(() => {
+    const media = window.matchMedia(WIDE_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      if (!userChose.current) {
+        setViewMode(event.matches ? 'table' : 'list');
+      }
+    };
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
+  const chooseView = (mode: 'table' | 'list') => {
+    userChose.current = true;
+    setViewMode(mode);
+  };
 
   // Extract table data for list view
   const tableData = useMemo(() => {
@@ -133,7 +163,7 @@ export const TableWithToggle = ({
         >
           <button
             type="button"
-            onClick={() => setViewMode('table')}
+            onClick={() => chooseView('table')}
             aria-pressed={viewMode === 'table'}
             className={`inline-flex items-center gap-2 min-h-10 px-3 text-sm font-semibold transition-colors ${
               viewMode === 'table'
@@ -146,7 +176,7 @@ export const TableWithToggle = ({
           </button>
           <button
             type="button"
-            onClick={() => setViewMode('list')}
+            onClick={() => chooseView('list')}
             aria-pressed={viewMode === 'list'}
             className={`inline-flex items-center gap-2 min-h-10 px-3 text-sm font-semibold transition-colors ${
               viewMode === 'list'

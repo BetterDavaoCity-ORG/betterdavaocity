@@ -237,8 +237,10 @@ export function createMarkdownComponents(theme: TypographyTheme) {
       const className = `${theme.components.a} [overflow-wrap:anywhere]`;
 
       // Links to other pages of this site stay in the app instead of
-      // reloading it (and every script) on a slow connection.
-      if (href?.startsWith('/') && !href.startsWith('//')) {
+      // reloading it (and every script) on a slow connection. Static files
+      // with an extension (such as /images/... or /files/form.pdf) stay plain
+      // <a> tags so the browser opens or downloads them directly.
+      if (href && /^\/(?!\/)[^.?#]*(?:[?#].*)?$/.test(href)) {
         return (
           <Link to={href} className={className} {...props}>
             {children}

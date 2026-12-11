@@ -19,8 +19,9 @@ export async function loadRehypePlugins(
   try {
     const { default: rehypeRaw } = await import('rehype-raw');
     return [rehypeRaw];
-  } catch {
+  } catch (error) {
     // Still show the page's text if the HTML parser fails to load
+    console.error(error);
     return [];
   }
 }

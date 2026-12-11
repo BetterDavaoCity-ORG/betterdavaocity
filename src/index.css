@@ -442,6 +442,14 @@ h3 {
   max-width: 72ch;
 }
 
+/* Mobile menu height cap: 100vh fallback for older browsers, 100dvh where
+   supported. --nav-top accounts for any remaining hotline-bar height above
+   the sticky nav on pages too short to scroll past it. */
+.mobile-menu-scroll {
+  max-height: calc(100vh - 4rem - var(--nav-top, 0px));
+  max-height: calc(100dvh - 4rem - var(--nav-top, 0px));
+}
+
 /* ── Reduced motion ───────────────────────────────────────── */
 /* Keep color and shadow feedback; drop entrances. Hover movement is guarded
    per element with motion-safe: (a global *:hover reset would also cancel
