@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import { createMarkdownComponents } from '../lib/markdownComponents';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import { type MarkdownContent } from '../lib/markdownLoader';
+import type { RehypePlugins } from '../lib/rehypePlugins';
 import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
 import PhoneLines from '../components/ui/PhoneLines';
@@ -19,6 +19,7 @@ interface OfficialsPageProps {
   markdownContent: MarkdownContent;
   breadcrumbs: { label: string; href: string }[];
   documentSlug: string;
+  rehypePlugins?: RehypePlugins;
 }
 
 interface CongressionalRep {
@@ -121,15 +122,17 @@ type MarkdownComponents = ReturnType<typeof createMarkdownComponents>;
 function Prose({
   content,
   components,
+  rehypePlugins,
 }: {
   content: string;
   components: MarkdownComponents;
+  rehypePlugins: RehypePlugins;
 }) {
   return (
     <div className="markdown-content">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw]}
+        rehypePlugins={rehypePlugins}
         components={components}
       >
         {content}
@@ -267,6 +270,7 @@ export default function OfficialsPage({
   markdownContent,
   breadcrumbs,
   documentSlug,
+  rehypePlugins = [],
 }: OfficialsPageProps) {
   const data = (markdownContent.data ?? {}) as OfficialsData;
   const markdownComponents = createMarkdownComponents(
@@ -480,6 +484,7 @@ export default function OfficialsPage({
                   <Prose
                     content={sectionMap['City Council']}
                     components={markdownComponents}
+                    rehypePlugins={rehypePlugins}
                   />
                 </div>
               )}
@@ -653,6 +658,7 @@ export default function OfficialsPage({
                   <Prose
                     content={sectionMap['Committee changes']}
                     components={markdownComponents}
+                    rehypePlugins={rehypePlugins}
                   />
                 </div>
               )}
