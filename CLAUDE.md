@@ -92,7 +92,7 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 ### Internationalization
 
 - No i18n library: `t()` in `src/hooks/useTranslation.ts` looks up a dotted key in the bundled `src/locales/en/common.json` (i18next was removed to save about 15KB gzipped per page)
-- Supported languages are defined in `src/types/index.ts` (`LanguageType`)
+- `LanguageType` in `src/types/index.ts` is kept for future multilingual support (unused while the site is English-only)
 - **English-only for now (decided 2026-11-28):** the site redesign hard-codes English UI copy in components and removed the language switcher. Older strings still go through `t()`. If Bisaya or Filipino is planned, move component copy into `common.json` keys first, then add i18next back behind the same `t()` keys, with the new language's file and a language detector.
 
 ### Environment Variables

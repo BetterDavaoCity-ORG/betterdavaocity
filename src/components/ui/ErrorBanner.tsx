@@ -13,7 +13,10 @@ export default function ErrorBanner({
   description: string;
 }) {
   return (
-    <div className="flex items-start rounded-lg border border-red-200 bg-red-50 p-4">
+    <div
+      role="alert"
+      className="flex items-start rounded-lg border border-red-200 bg-red-50 p-4"
+    >
       <CircleAlert
         className="mt-1 mr-3 h-6 w-6 shrink-0 text-red-600"
         aria-hidden="true"
