@@ -5,15 +5,15 @@ pages:
   - name: 'Check garbage collection schedules and request pickup'
     slug: 'check-garbage-collection-schedules-and-request-pickup'
     description: 'Information about garbage collection schedules and how to request special garbage pickup services.'
-    
+
   - name: 'Learn proper waste segregation and disposal methods'
     slug: 'learn-proper-waste-segregation-and-disposal-methods'
     description: 'Guidelines for proper waste segregation and disposal methods in your area.'
-    
+
   - name: 'Dispose of special waste (hazardous items, electronics)'
     slug: 'request-special-waste-collection-hazardous-materials-electronics'
     description: 'How to segregate and dispose of household hazardous items and electronics, and who to ask about special collection.'
-    
+
   - name: 'Report illegal dumping or waste management violations'
     slug: 'report-illegal-dumping-or-waste-management-violations'
     description: 'How to report illegal dumping activities and waste management violations in your area.'
