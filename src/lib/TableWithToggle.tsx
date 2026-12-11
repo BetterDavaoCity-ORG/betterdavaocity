@@ -8,6 +8,7 @@ import {
   useState,
   useMemo,
   useEffect,
+  useRef,
 } from 'react';
 import { Table, List } from 'lucide-react';
 import { type TypographyTheme } from './typographyThemes';
@@ -68,6 +69,11 @@ const extractBodyRowNodes = (bodyChildren: ReactNode): ReactNode[][] => {
   return rows;
 };
 
+// Matches Tailwind v4's sm breakpoint (40rem) even when the reader has a
+// larger browser default font size. Uses min-width (not Level 4 range syntax)
+// because JS matchMedia strings are not downleveled for Safari < 16.4.
+const WIDE_QUERY = '(min-width: 40rem)';
+
 // Custom Table Component with view toggle
 export const TableWithToggle = ({
   children,
@@ -77,32 +83,30 @@ export const TableWithToggle = ({
   children: ReactNode;
   theme: TypographyTheme;
 } & HTMLAttributes<HTMLTableElement>) => {
-  const [viewMode, setViewMode] = useState<'table' | 'list'>('table');
-  const [isMobile, setIsMobile] = useState(false);
+  // Phones (below the sm breakpoint) start in list view, decided before the
+  // first paint so the table never flashes wide and then switches. Until the
+  // reader explicitly picks a view, follow rotation / breakpoint changes;
+  // once they choose, keep their choice.
+  const userChose = useRef(false);
+  const [viewMode, setViewMode] = useState<'table' | 'list'>(() =>
+    window.matchMedia(WIDE_QUERY).matches ? 'table' : 'list'
+  );
 
-  // Set responsive default view
   useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 640); // sm breakpoint
+    const media = window.matchMedia(WIDE_QUERY);
+    const onChange = (event: MediaQueryListEvent) => {
+      if (!userChose.current) {
+        setViewMode(event.matches ? 'table' : 'list');
+      }
     };
-
-    // Check on mount
-    checkScreenSize();
-
-    // Listen for resize events
-    window.addEventListener('resize', checkScreenSize);
-
-    return () => window.removeEventListener('resize', checkScreenSize);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, []);
 
-  // Set default view based on screen size
-  useEffect(() => {
-    if (isMobile) {
-      setViewMode('list');
-    } else {
-      setViewMode('table');
-    }
-  }, [isMobile]);
+  const chooseView = (mode: 'table' | 'list') => {
+    userChose.current = true;
+    setViewMode(mode);
+  };
 
   // Extract table data for list view
   const tableData = useMemo(() => {
@@ -159,7 +163,7 @@ export const TableWithToggle = ({
         >
           <button
             type="button"
-            onClick={() => setViewMode('table')}
+            onClick={() => chooseView('table')}
             aria-pressed={viewMode === 'table'}
             className={`inline-flex items-center gap-2 min-h-10 px-3 text-sm font-semibold transition-colors ${
               viewMode === 'table'
@@ -172,7 +176,7 @@ export const TableWithToggle = ({
           </button>
           <button
             type="button"
-            onClick={() => setViewMode('list')}
+            onClick={() => chooseView('list')}
             aria-pressed={viewMode === 'list'}
             className={`inline-flex items-center gap-2 min-h-10 px-3 text-sm font-semibold transition-colors ${
               viewMode === 'list'
@@ -187,7 +191,13 @@ export const TableWithToggle = ({
       </div>
 
       {viewMode === 'table' ? (
-        <div className="overflow-x-auto">
+        // Focusable so keyboard users can scroll a wide table sideways
+        <div
+          className="overflow-x-auto"
+          role="region"
+          aria-label="Table, scrolls sideways"
+          tabIndex={0}
+        >
           <table
             className={`${theme.components.table} sticky-table`}
             style={

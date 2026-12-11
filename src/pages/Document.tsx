@@ -4,8 +4,8 @@ import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
 import RuledList from '../components/ui/RuledList';
 import { useParams, Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import ReactMarkdown, { type Options } from 'react-markdown';
+import { useEffect, useMemo, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
   loadMarkdownContent,
@@ -13,6 +13,7 @@ import {
 } from '../lib/markdownLoader';
 import { createMarkdownComponents } from '../lib/markdownComponents';
 import { stripCitySuffix } from '../lib/utils';
+import { loadRehypePlugins, type RehypePlugins } from '../lib/rehypePlugins';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import {
   serviceCategories,
@@ -38,6 +39,7 @@ const SPECIALIZED_PAGES: Record<
     markdownContent: MarkdownContent;
     breadcrumbs: { label: string; href: string }[];
     documentSlug: string;
+    rehypePlugins?: RehypePlugins;
   }>
 > = {};
 
@@ -49,6 +51,7 @@ const SPECIALIZED_CATEGORY_PAGES: Record<
     markdownContent: MarkdownContent;
     breadcrumbs: { label: string; href: string }[];
     documentSlug: string;
+    rehypePlugins?: RehypePlugins;
   }>
 > = {
   departments: OfficePage,
@@ -68,16 +71,15 @@ export default function Document({
     useState<MarkdownContent | null>(null);
   const [nestedIndex, setNestedIndex] = useState<CategoryIndex | null>(null);
   const [loading, setLoading] = useState(true);
-  // HTML inside Markdown needs rehype-raw, which brings a full HTML parser
-  // (about 45KB gzipped). Only a few guides use HTML (lists inside table
-  // cells), so the parser is fetched only for those.
-  const [rehypePlugins, setRehypePlugins] = useState<Options['rehypePlugins']>(
-    []
-  );
+  // Only pages with HTML fetch the HTML parser (see loadRehypePlugins)
+  const [rehypePlugins, setRehypePlugins] = useState<RehypePlugins>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const markdownComponents = createMarkdownComponents(
-    getTypographyTheme(initialTheme)
+  // Memoised: new component types on every render would remount the whole
+  // Markdown tree (and reset each table's view) on any re-render.
+  const markdownComponents = useMemo(
+    () => createMarkdownComponents(getTypographyTheme(initialTheme)),
+    [initialTheme]
   );
 
   const [breadcrumbs, setBreadcrumbs] = useState([
@@ -132,17 +134,7 @@ export default function Document({
           category,
           categoryType
         );
-        // Any tag, closing tag, comment or doctype. Matching too much only
-        // costs a download; missing one shows raw HTML as text.
-        let plugins: Options['rehypePlugins'] = [];
-        if (/<(?:[a-z]|!|\/)/i.test(content.content)) {
-          try {
-            const { default: rehypeRaw } = await import('rehype-raw');
-            plugins = [rehypeRaw];
-          } catch {
-            // Still show the guide's text if the HTML parser fails to load
-          }
-        }
+        const plugins = await loadRehypePlugins(content.content);
         if (cancelled) return;
         setRehypePlugins(plugins);
         setMarkdownContent(content);
@@ -293,6 +285,7 @@ export default function Document({
         markdownContent={markdownContent}
         breadcrumbs={breadcrumbs}
         documentSlug={documentSlug ?? ''}
+        rehypePlugins={rehypePlugins}
       />
     );
   }

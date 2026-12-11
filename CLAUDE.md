@@ -19,7 +19,7 @@ Pre-commit hook runs `lint-staged` automatically (ESLint + Prettier on staged fi
 
 ## Architecture
 
-This is a React 19 + TypeScript + Vite app for Philippine Local Government Units (LGUs). It uses React Router, Tailwind CSS, i18next for multilingual support, and a YAML-based content system.
+This is a React 19 + TypeScript + Vite app for Philippine Local Government Units (LGUs). It uses React Router, Tailwind CSS, and a YAML-based content system.
 
 ### Routing
 
@@ -91,10 +91,9 @@ Example: `{MAYOR}` in the markdown is replaced with the `MAYOR` value from `exec
 
 ### Internationalization
 
-- i18next with the English strings bundled from `src/locales/en/common.json` (no network fetch, no language detector)
-- Language is fixed to `en`
+- No i18n library: `t()` in `src/hooks/useTranslation.ts` looks up a dotted key in the bundled `src/locales/en/common.json` (i18next was removed to save about 15KB gzipped per page)
 - Supported languages are defined in `src/types/index.ts` (`LanguageType`)
-- **English-only for now (decided 2026-11-28):** the site redesign hard-codes English UI copy in components and removed the language switcher. Older strings still go through `t()`. If Bisaya or Filipino is planned, move component copy into `common.json` keys first, then import the new language's file and add a detector back in `src/i18n.ts`.
+- **English-only for now (decided 2026-11-28):** the site redesign hard-codes English UI copy in components and removed the language switcher. Older strings still go through `t()`. If Bisaya or Filipino is planned, move component copy into `common.json` keys first, then add i18next back behind the same `t()` keys, with the new language's file and a language detector.
 
 ### Environment Variables
 
