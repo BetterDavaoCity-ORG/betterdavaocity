@@ -5,8 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
+npm run check        # Run before calling work done: lint + format:check + build
 npm run dev          # Start development server (localhost:5173)
 npm run build        # Content check + TypeScript check + Vite production build
+npm run typecheck    # TypeScript only
 npm run check:content # Validate content files (scripts/check-content.js)
 npm run lint         # Run ESLint
 npm run lint:fix     # Auto-fix ESLint issues

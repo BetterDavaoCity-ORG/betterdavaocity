@@ -82,9 +82,6 @@ If a claimed issue has no activity for 14 days, a maintainer may reassign it.
 
 **Prerequisites:** Node.js 20.19+ or 22.12+ (required by Vite 7), npm, and Git.
 
-<!-- TODO: Add an "engines" field to package.json so npm warns on older Node
-versions. -->
-
 Fork the repository, then:
 
 ```bash
@@ -156,8 +153,7 @@ npm run format        # or format:check
 There's no automated test suite yet. Before opening a pull request, run:
 
 ```bash
-npm run lint
-npm run build   # content checks, type check, and production build
+npm run check   # lint, format check, content checks, type check and build
 ```
 
 Then check the pages you changed in `npm run dev` at phone width.
