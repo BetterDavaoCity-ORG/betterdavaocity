@@ -14,7 +14,7 @@
     {
       "id": "harness-unit-tests",
       "description": "Add Vitest unit tests for search, guide summaries and Markdown token interpolation, and run them in npm run check.",
-      "status": "failing",
+      "status": "passing",
       "verification": [
         "npm test passes",
         "npm run check runs the tests",

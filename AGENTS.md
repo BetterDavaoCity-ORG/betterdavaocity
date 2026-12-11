@@ -14,7 +14,8 @@ This file is a map. Detail lives in the linked docs; don't copy it here.
 npm install                 # also installs the pre-commit hook
 cp env.example .env.local   # only if .env.local does not exist; never overwrite it
 npm run dev                 # http://localhost:5173
-npm run check               # lint, format, content checks, types, build
+npm run check               # lint, format, content checks, tests, types, build
+npm test                    # unit tests (Vitest, next to the code: *.test.ts)
 npm run check:content       # content wiring checks only
 npm run lint:fix && npm run format   # auto-fix style
 ```

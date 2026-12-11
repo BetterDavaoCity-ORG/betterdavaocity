@@ -5,7 +5,7 @@
 /**
  * Replaces {PLACEHOLDER} tokens using JSON data first, then VITE_ env vars.
  */
-function interpolate(
+export function interpolate(
   content: string,
   data: Record<string, unknown> = {}
 ): string {
@@ -31,7 +31,7 @@ function stripInlineMarkdown(text: string): string {
 }
 
 /** The first prose paragraph of `body`, as plain text. */
-function extractDescription(body: string): string | undefined {
+export function extractDescription(body: string): string | undefined {
   for (const block of body.split(/\n\s*\n/)) {
     const text = block.replace(/^>\s?/gm, '').trim();
     if (!text || NON_PARAGRAPH.test(text)) continue;

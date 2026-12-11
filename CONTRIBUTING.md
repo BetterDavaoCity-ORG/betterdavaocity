@@ -150,15 +150,15 @@ npm run format        # or format:check
 
 ## Testing
 
-There's no automated test suite yet. Before opening a pull request, run:
+Unit tests use [Vitest](https://vitest.dev/) and sit next to the code they
+test (`*.test.ts`); run them with `npm test`. Before opening a pull request,
+run:
 
 ```bash
-npm run check   # lint, format check, content checks, type check and build
+npm run check   # lint, format check, content checks, tests, type check and build
 ```
 
 Then check the pages you changed in `npm run dev` at phone width.
-
-<!-- TODO: Decide whether to add a test framework (e.g. Vitest). -->
 
 ## Commit messages
 
