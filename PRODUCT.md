@@ -73,8 +73,8 @@ verification") than an official portal.
   currently read "— City Government of Davao", which describes the services but
   could be mistaken for authorship. Future work should keep this distinction
   clear.
-- **Stack:** React 19, TypeScript, Vite, Tailwind, i18next, and a static
-  YAML/Markdown content system.
+- **Stack:** React 19, TypeScript, Vite, Tailwind, and a static YAML/Markdown
+  content system.
 - **Free to diverge from upstream:** the betterlocalgov and `@bettergov/kapwa`
   foundations are a starting point, not a constraint on structure or design.
 - **Languages:** English only today. Cebuano/Davaoeño Bisaya (and possibly

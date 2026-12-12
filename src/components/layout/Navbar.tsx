@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Menu, ChevronDown, Phone, ArrowRight, Search } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useTranslation } from '../../hooks/useTranslation';
 import { mainNavigation } from '../../data/navigation';
 import { NAVBAR_HOTLINES as HOTLINES } from '../../data/hotlines';
 import InfoStrip from './InfoStrip';
@@ -18,7 +18,50 @@ const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const { t } = useTranslation('common');
+  const [menuTopOffset, setMenuTopOffset] = useState(0);
+  const navRef = useRef<HTMLElement>(null);
+  // A desktop dropdown closed with Escape stays closed until the pointer or
+  // focus leaves it, even though it is still hovered or focused.
+  const [dismissedMenu, setDismissedMenu] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const { pathname } = useLocation();
+  const { t } = useTranslation();
+
+  // Close the menus whenever the page changes, including with Back.
+  useEffect(() => {
+    setIsOpen(false);
+    setActiveMenu(null);
+    setSearchOpen(false);
+  }, [pathname]);
+
+  // Escape closes the open mobile menu or search row and returns focus to
+  // the button that opened it.
+  useEffect(() => {
+    if (!isOpen && !searchOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      // Let Escape clear a non-empty type="search" field natively before a
+      // second press closes the menu or search row.
+      if (
+        event.target instanceof HTMLInputElement &&
+        event.target.type === 'search' &&
+        event.target.value !== ''
+      ) {
+        return;
+      }
+      if (isOpen) {
+        setIsOpen(false);
+        setActiveMenu(null);
+        menuButtonRef.current?.focus();
+      } else {
+        setSearchOpen(false);
+        searchButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, searchOpen]);
 
   const navLabel = (label: string) =>
     t(`navbar.${label.replace(' ', '').toLowerCase()}`, label);
@@ -28,7 +71,50 @@ const Navbar: React.FC = () => {
     setActiveMenu(null);
   };
 
-  const toggleMenu = () => (isOpen ? closeMenu() : setIsOpen(true));
+  // Keep --nav-top in sync while the mobile menu is open (e.g., if the
+  // reader toggles A++ inside the menu, rotates the phone, or scrolls up).
+  useEffect(() => {
+    if (!isOpen) return;
+    const syncOffset = () => {
+      const nav = navRef.current;
+      const top = nav
+        ? Math.max(0, Math.ceil(nav.getBoundingClientRect().top))
+        : 0;
+      setMenuTopOffset(top);
+    };
+    syncOffset();
+    window.addEventListener('scroll', syncOffset, { passive: true });
+    window.addEventListener('resize', syncOffset);
+    const hotlineBar = navRef.current?.previousElementSibling;
+    const observer =
+      hotlineBar && 'ResizeObserver' in window
+        ? new ResizeObserver(syncOffset)
+        : null;
+    if (hotlineBar && observer) observer.observe(hotlineBar);
+    return () => {
+      window.removeEventListener('scroll', syncOffset);
+      window.removeEventListener('resize', syncOffset);
+      observer?.disconnect();
+    };
+  }, [isOpen]);
+
+  const toggleMenu = () => {
+    if (isOpen) {
+      closeMenu();
+      return;
+    }
+    // Pin the sticky nav at the top before opening the menu so the viewport
+    // height cap matches the space below it (not behind the hotline bar).
+    const nav = navRef.current;
+    if (nav && window.scrollY < nav.offsetTop) {
+      window.scrollTo({ top: nav.offsetTop });
+    }
+    const remainingTop = nav
+      ? Math.max(0, Math.ceil(nav.getBoundingClientRect().top))
+      : 0;
+    setMenuTopOffset(remainingTop);
+    setIsOpen(true);
+  };
 
   const toggleSubmenu = (label: string) =>
     setActiveMenu(activeMenu === label ? null : label);
@@ -118,6 +204,7 @@ const Navbar: React.FC = () => {
       </div>
 
       <nav
+        ref={navRef}
         className="bg-white border-b border-navy-900 sticky top-0 z-50"
         aria-label="Main"
       >
@@ -151,7 +238,28 @@ const Navbar: React.FC = () => {
             {/* Desktop navigation */}
             <ul className="hidden lg:flex items-center gap-1">
               {mainNavigation.map(item => (
-                <li key={item.label} className="relative group">
+                <li
+                  key={item.label}
+                  className="relative group"
+                  onKeyDown={event => {
+                    if (
+                      event.key !== 'Escape' ||
+                      !item.children ||
+                      dismissedMenu === item.label
+                    ) {
+                      return;
+                    }
+                    event.preventDefault();
+                    setDismissedMenu(item.label);
+                    event.currentTarget.querySelector('a')?.focus();
+                  }}
+                  onMouseLeave={() => setDismissedMenu(null)}
+                  onBlur={event => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setDismissedMenu(null);
+                    }
+                  }}
+                >
                   <NavLink
                     to={item.href}
                     aria-haspopup={item.children ? 'true' : undefined}
@@ -166,13 +274,15 @@ const Navbar: React.FC = () => {
                     {navLabel(item.label)}
                     {item.children && (
                       <ChevronDown
-                        className="ml-1 h-4 w-4 text-navy-500 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                        className="ml-1 h-4 w-4 text-navy-500 transition-transform duration-200 motion-reduce:transition-none group-hover:rotate-180 group-focus-within:rotate-180"
                         aria-hidden="true"
                       />
                     )}
                   </NavLink>
                   {item.children && (
-                    <div className="absolute left-0 mt-px w-72 rounded-sm bg-white border border-navy-900 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 z-50 overflow-hidden">
+                    <div
+                      className={`absolute left-0 mt-px w-72 rounded-sm bg-white border border-navy-900 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity duration-150 z-50 overflow-hidden ${dismissedMenu === item.label ? 'invisible! opacity-0!' : ''}`}
+                    >
                       <ul className="py-2">
                         {item.children.map(child => (
                           <li key={child.label}>
@@ -199,6 +309,7 @@ const Navbar: React.FC = () => {
             <div className="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto xl:ml-0">
               <button
                 type="button"
+                ref={searchButtonRef}
                 onClick={() => setSearchOpen(open => !open)}
                 aria-expanded={searchOpen}
                 aria-controls="header-search-row"
@@ -219,6 +330,7 @@ const Navbar: React.FC = () => {
             {/* Mobile menu button */}
             <button
               type="button"
+              ref={menuButtonRef}
               onClick={toggleMenu}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -253,7 +365,12 @@ const Navbar: React.FC = () => {
         {/* Mobile menu */}
         <div
           id="mobile-menu"
-          className={`lg:hidden ${isOpen ? 'block' : 'hidden'}`}
+          style={
+            menuTopOffset > 0
+              ? ({ '--nav-top': `${menuTopOffset}px` } as React.CSSProperties)
+              : undefined
+          }
+          className={`lg:hidden mobile-menu-scroll overflow-y-auto overscroll-contain ${isOpen ? 'block' : 'hidden'}`}
         >
           <div className="site-container pt-3 pb-4 border-t border-navy-900 bg-white">
             <HeaderSearch className="mb-2" onSearch={closeMenu} />
@@ -269,7 +386,7 @@ const Navbar: React.FC = () => {
                   >
                     {navLabel(item.label)}
                     <ChevronDown
-                      className={`h-5 w-5 transition-transform ${
+                      className={`h-5 w-5 transition-transform motion-reduce:transition-none ${
                         activeMenu === item.label ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"

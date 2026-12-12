@@ -5,7 +5,7 @@ import {
   useNavigate,
   Link,
 } from 'react-router-dom';
-import { Banner } from '@bettergov/kapwa/banner';
+import ErrorBanner from '../components/ui/ErrorBanner';
 import Section from '../components/ui/Section';
 import PageHeader from '../components/ui/PageHeader';
 import SheetBand from '../components/ui/SheetBand';
@@ -123,11 +123,9 @@ const Services: React.FC = () => {
     return (
       <Section className="py-6 md:py-10">
         <Breadcrumbs className="mb-6" />
-        <Banner
-          type="error"
+        <ErrorBanner
           title="Topic not found"
           description="This topic does not exist. Go back to all services to find what you need."
-          icon
         />
       </Section>
     );

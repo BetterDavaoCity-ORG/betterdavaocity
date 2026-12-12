@@ -214,7 +214,7 @@ Brief description of the service.
 2. **Create translation files**
    - Copy `src/locales/en/common.json` to `src/locales/your_lang/common.json`
    - Translate all text content
-   - Import it in `src/i18n.ts`, add it to `resources`, and add a language detector (for example `i18next-browser-languagedetector`) in place of the fixed `lng: 'en'`
+   - Add `i18next` and `react-i18next` back behind the same `t()` keys in `src/hooks/useTranslation.ts`, along with the new language's file and a language detector (for example `i18next-browser-languagedetector`)
 
 3. **Update content files**
    - Create translated versions of your content files
@@ -293,8 +293,7 @@ src/
 ├── lib/                 # Utility functions
 ├── locales/             # Translation strings (bundled)
 ├── pages/               # Page components
-├── types/               # TypeScript type definitions
-└── i18n.ts              # i18next setup
+└── types/               # TypeScript type definitions
 ```
 
 ## 🤝 Contributing
@@ -396,7 +395,6 @@ This project is licensed under the Creative Commons Zero (CC0) License - see the
 - Styled with [Tailwind CSS](https://tailwindcss.com/)
 - Icons by [Lucide React](https://lucide.dev/)
 - Content management with [YAML](https://yaml.org/)
-- Internationalization with [i18next](https://www.i18next.com/)
 
 ---
 

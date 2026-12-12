@@ -359,8 +359,11 @@ html[data-text-size='xl'] {
 }
 
 /* Sticky table styling */
-.sticky-table {
-  min-width: max-content;
+/* Cells wrap at the container width; each column keeps at least 10rem, so
+   on phones the table scrolls sideways instead of crushing its columns. */
+.sticky-table th,
+.sticky-table td {
+  min-width: 10rem;
 }
 
 .sticky-table th:first-child,
@@ -399,6 +402,9 @@ html[data-text-size='xl'] {
 }
 
 html {
+  /* Hash jumps and keyboard focus stop below the sticky header instead of
+     under it (WCAG 2.4.11). */
+  scroll-padding-top: 6rem;
   caret-color: var(--color-primary-600);
   text-underline-offset: 0.2em;
   scrollbar-color: var(--color-navy-300) var(--color-navy-50);
@@ -442,15 +448,19 @@ h3 {
   max-width: 72ch;
 }
 
-/* ── Reduced motion ───────────────────────────────────────── */
-/* Keep color and shadow feedback; drop movement (hover lifts, entrances). */
-@media (prefers-reduced-motion: reduce) {
-  *:hover,
-  *:focus-visible {
-    translate: none !important;
-    scale: none !important;
-  }
+/* Mobile menu height cap: 100vh fallback for older browsers, 100dvh where
+   supported. --nav-top accounts for any remaining hotline-bar height above
+   the sticky nav on pages too short to scroll past it. */
+.mobile-menu-scroll {
+  max-height: calc(100vh - 4rem - var(--nav-top, 0px));
+  max-height: calc(100dvh - 4rem - var(--nav-top, 0px));
+}
 
+/* ── Reduced motion ───────────────────────────────────────── */
+/* Keep color and shadow feedback; drop entrances. Hover movement is guarded
+   per element with motion-safe: (a global *:hover reset would also cancel
+   static -translate-* positioning, such as the home skyline's). */
+@media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .animate-slide-in {
     animation: none;
