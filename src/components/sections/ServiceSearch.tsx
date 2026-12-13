@@ -171,7 +171,7 @@ export function ServiceSearch() {
           </div>
           <button
             type="submit"
-            className="shrink-0 h-13 px-5 sm:px-7 rounded-r-sm bg-navy-900 text-white font-bold transition-[box-shadow,background-color] hover:bg-navy-800 hover:shadow-[inset_0_-3px_0_var(--color-accent-500)]"
+            className="shrink-0 h-13 px-5 sm:px-7 rounded-r-sm bg-navy-900 text-white font-bold transition-colors hover:bg-navy-800 hover:shadow-[inset_0_-3px_0_var(--color-accent-500)]"
           >
             Search
           </button>
