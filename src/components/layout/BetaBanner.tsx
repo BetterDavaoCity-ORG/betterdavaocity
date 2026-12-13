@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { FACEBOOK_URL, correctionIssueUrl } from '../../data/repo';
+import ExternalLink from '../ui/ExternalLink';
 
 // Bump the suffix to show the banner again to visitors who closed it, e.g.
 // after a large content update.
@@ -53,26 +54,22 @@ export default function BetaBanner() {
           </strong>{' '}
           Some guides are incomplete, so confirm details with the office before
           you go.{' '}
-          <a
+          <ExternalLink
             href={correctionIssueUrl('')}
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
           >
             Report a mistake on GitHub
-          </a>
+          </ExternalLink>
           {FACEBOOK_URL && (
             <>
               {' '}
               or{' '}
-              <a
+              <ExternalLink
                 href={FACEBOOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 message us on Facebook
-              </a>
+              </ExternalLink>
             </>
           )}
           .

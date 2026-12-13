@@ -7,6 +7,7 @@ import {
   ARTWORK_SOURCE,
   ARTWORK_TITLE,
 } from '../../data/artwork';
+import ExternalLink from '../ui/ExternalLink';
 
 const PEOPLES = [
   'Lumad',
@@ -45,14 +46,12 @@ export default function MeltingPotSection() {
             className="w-full h-auto"
           />
           <figcaption className="mt-2.5 slug normal-case tracking-normal text-navy-500">
-            <a
+            <ExternalLink
               href={ARTWORK_SOURCE}
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-navy-900"
             >
               “{ARTWORK_TITLE}”
-            </a>{' '}
+            </ExternalLink>{' '}
             by {ARTWORK_ARTIST}
           </figcaption>
         </figure>

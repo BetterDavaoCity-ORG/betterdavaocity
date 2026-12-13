@@ -5,6 +5,7 @@ import { Heading } from '../ui/Heading';
 import { Text } from '../ui/Text';
 import { getLatestUpdates } from '../../data/yamlLoader';
 import { formatDate } from '../../lib/utils';
+import ExternalLink from '../ui/ExternalLink';
 
 const TYPE_LABEL = { new: 'New', updated: 'Updated' } as const;
 const TYPE_CLASS = {
@@ -79,15 +80,13 @@ export default function LatestUpdatesSection() {
           </h3>
           Advisories, class suspensions and barangay notices come from the City
           Government. Check its official channels for those.
-          <a
+          <ExternalLink
             href="https://davaocity.gov.ph"
-            target="_blank"
-            rel="noopener noreferrer"
             className="flex items-center min-h-11 mt-1 font-semibold text-primary-600 underline underline-offset-2 hover:text-primary-700 hover:decoration-2"
           >
             davaocity.gov.ph
             <ArrowUpRight className="ml-1 h-4 w-4" aria-hidden="true" />
-          </a>
+          </ExternalLink>
         </aside>
       </div>
     </Section>

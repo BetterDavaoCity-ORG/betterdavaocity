@@ -57,7 +57,7 @@ export const defaultTheme: TypographyTheme = {
     strong: 'font-bold text-navy-900',
     em: 'italic text-navy-800',
     hr: 'hidden',
-    table: 'w-full border-collapse border border-navy-900 min-w-max',
+    table: 'w-full border-collapse border border-navy-900',
     thead: 'bg-navy-50 border-b border-navy-900',
     tbody: '',
     tr: 'border-b border-navy-200 last:border-b-0 hover:bg-primary-50 transition-colors [&:hover_td:first-child]:bg-primary-50',
