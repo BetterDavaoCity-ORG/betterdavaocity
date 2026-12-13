@@ -33,7 +33,7 @@ loaded.
 | `src/data/`              | Category YAML, home data, `hotlines.ts`, `yamlLoader.ts` (all content access) |
 | `src/lib/`               | Markdown loading and rendering, search, guide summaries, thread colours       |
 | `content/`               | The site's content; see [content-system.md](content-system.md)                |
-| `scripts/`               | `check-content.js`, `check-tasks.js`, `smoke-routes.mcp.js`, asset generators |
+| `scripts/`               | `check-content.js`, `smoke-routes.mcp.js`, asset generators                   |
 
 ## Loading
 

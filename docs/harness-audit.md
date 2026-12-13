@@ -154,11 +154,21 @@ All 10 items are done, one commit each, on branch `chore/agent-harness`.
 | 9   | Dead code, starter-kit docs, `terraform/` and `dotenv` removed; archive notes on `DEPLOYMENT-GUIDE.md` and `CHANGELOG.md`                                                                             | No references left; 7 smoke routes clean                                        |
 | 10  | Vitest 4 (v5 needs Node 22.12+), 18 tests in 4 files                                                                                                                                                  | 3 of 4 deliberate breaks caught (see open items)                                |
 
+### Changed since Phase 2
+
+- **Removed 2026-12-13: `docs/tasks.json`, `check:tasks` and
+  `docs/progress.md`.** With several contributors, shared state files in the
+  repo had no owners, went stale between branches and made every pull
+  request conflict at the same lines. GitHub issues hold the tasks; commit
+  messages and pull request descriptions hold what was done and verified.
+  Item 7 now leaves only the session protocol in `docs/agent-workflow.md`
+  and the smoke script, `scripts/smoke-routes.mcp.js`.
+
 ### Still open
 
-- **CI has not run yet.** `harness-ci-green` in `docs/tasks.json` stays
-  failing until the pull request's Check job is green. Branch protection
-  that requires it is a GitHub setting for a maintainer.
+- **CI ran green** on pull request #11 and on `main` (2026-12-13). Making
+  the Check job required (branch protection) is a GitHub setting for a
+  maintainer.
 - **The home hub's runtime filter is untested.** `getTaskVerbs` drops tasks
   without a guide, but real data never has one (`check:content` forbids
   it), so the unit test can't see the filter. Testing it needs a small
@@ -183,10 +193,9 @@ All 10 items are done, one commit each, on branch `chore/agent-harness`.
    `docs/data-sources.md` and whether the reviewer marks unverified claims.
    If facts slip through, consider making a `sources` field required in the
    office and guide JSON, and checking for it.
-2. **Skipping the protocol.** Reading `progress.md`, running the smoke
-   script and updating `tasks.json` are still prose. If sessions skip them,
-   add a SessionStart hook that prints the top progress entry and failing
-   tasks, or a Stop hook that reminds the agent to run `npm run check`.
+2. **Skipping the protocol.** Running the smoke script and writing up
+   verification are still prose. If sessions skip them, add a Stop hook
+   that reminds the agent to run `npm run check`.
 3. **"Done" before the browser.** Watch for claims of done after
    `npm run check` alone, on changes that alter pages. If it happens, add
    the smoke script's result to the review checklist as a required line in
