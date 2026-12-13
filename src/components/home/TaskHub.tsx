@@ -6,6 +6,7 @@ import SheetBand from '../ui/SheetBand';
 import { getTaskVerbs } from '../../data/yamlLoader';
 import { threadClass } from '../../lib/threads';
 import { cn } from '../../lib/utils';
+import { preloadGuideProps } from '../../lib/preloadGuide';
 
 // The Report verb has one guide, so its panel would leave a hole under the
 // shared height. The city's reports line fills it with something useful.
@@ -122,6 +123,7 @@ export default function TaskHub() {
                 <li key={task.href} className="border-b border-navy-200">
                   <Link
                     to={task.href}
+                    {...preloadGuideProps(task.href)}
                     className="group grid grid-cols-[0.625rem_1fr_auto] items-center gap-x-3.5 gap-y-1 min-h-16 py-3.5"
                   >
                     <span

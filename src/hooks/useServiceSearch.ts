@@ -4,7 +4,7 @@ import {
   getAllServicePages,
   getOffices,
   normalizeForSearch,
-  officeHref,
+  officeSearchHref,
   officeSearchText,
 } from '../data/yamlLoader';
 import { searchResultsPath } from '../lib/search';
@@ -51,9 +51,7 @@ function buildSearchItems(): SearchItem[] {
       categorySlug: 'departments',
       categoryName: 'Departments and offices',
       type: 'office',
-      href:
-        officeHref(office) ??
-        `/government/departments?q=${encodeURIComponent(office.name)}`,
+      href: officeSearchHref(office),
       searchText: officeSearchText(office),
     });
   }

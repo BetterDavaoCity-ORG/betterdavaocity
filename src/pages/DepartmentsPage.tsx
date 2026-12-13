@@ -11,6 +11,7 @@ import {
   getOffices,
   normalizeForSearch,
   officeHref,
+  officeListDescription,
   officeSearchText,
   serviceCategories,
   type OfficeEntry,
@@ -62,8 +63,7 @@ const topicNames = new Map(
 function OfficeRow({ office }: { office: OfficeEntry }) {
   const href = officeHref(office);
   // A description waits for its source before it is shown in the list.
-  const description =
-    office.descriptionVerified === false ? undefined : office.description;
+  const description = officeListDescription(office);
   // A topic swatch only marks an office that has a page to go to.
   const topicName = href && office.topic ? topicNames.get(office.topic) : null;
   const hasPhones = Boolean(office.phones?.length || office.phoneCaveat);

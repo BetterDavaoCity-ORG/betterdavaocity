@@ -85,52 +85,83 @@ export default function InfoStrip() {
     : `1 ${activeCurrency} = ₱--`;
 
   useEffect(() => {
+    let cancelled = false;
     const timer = setInterval(() => setDatetime(formatDatetime()), 60_000);
 
+    // Show cached values right away; localStorage reads don't touch the
+    // network. Only defer outside fetches until the page is idle.
     const cachedRates = safeGet<Record<string, string>>(
       'bd_rates',
       RATES_TTL_MS
     );
-    if (cachedRates && typeof cachedRates === 'object') {
+    const hasRates = Boolean(cachedRates && typeof cachedRates === 'object');
+    if (hasRates && cachedRates) {
       setRates(cachedRates);
-    } else {
-      fetch('https://open.er-api.com/v6/latest/PHP')
-        .then(r => r.json())
-        .then(data => {
-          if (data?.rates) {
-            const phpRates = data.rates as Record<string, number>;
-            const computed: Record<string, string> = {};
-            for (const cur of CURRENCIES) {
-              if (phpRates[cur]) {
-                computed[cur] = (1 / phpRates[cur]).toFixed(2);
-              }
-            }
-            safeSet('bd_rates', computed);
-            setRates(computed);
-          }
-        })
-        .catch(() => {});
     }
 
     const cachedTemp = safeGet<string>('bd_temp', TEMP_TTL_MS);
-    if (typeof cachedTemp === 'string') {
+    const hasTemp = typeof cachedTemp === 'string';
+    if (hasTemp) {
       setTemp(cachedTemp);
-    } else {
-      fetch(
-        'https://api.open-meteo.com/v1/forecast?latitude=7.07&longitude=125.61&current_weather=true'
-      )
-        .then(r => r.json())
-        .then(data => {
-          if (data?.current_weather?.temperature !== undefined) {
-            const value = `${Math.round(data.current_weather.temperature)}°C`;
-            safeSet('bd_temp', value);
-            setTemp(value);
-          }
-        })
-        .catch(() => {});
     }
 
-    return () => clearInterval(timer);
+    if (hasRates && hasTemp) {
+      return () => {
+        cancelled = true;
+        clearInterval(timer);
+      };
+    }
+
+    const fetchLive = () => {
+      if (!hasRates) {
+        fetch('https://open.er-api.com/v6/latest/PHP')
+          .then(r => r.json())
+          .then(data => {
+            if (!cancelled && data?.rates) {
+              const phpRates = data.rates as Record<string, number>;
+              const computed: Record<string, string> = {};
+              for (const cur of CURRENCIES) {
+                if (phpRates[cur]) {
+                  computed[cur] = (1 / phpRates[cur]).toFixed(2);
+                }
+              }
+              safeSet('bd_rates', computed);
+              setRates(computed);
+            }
+          })
+          .catch(() => {});
+      }
+
+      if (!hasTemp) {
+        fetch(
+          'https://api.open-meteo.com/v1/forecast?latitude=7.07&longitude=125.61&current_weather=true'
+        )
+          .then(r => r.json())
+          .then(data => {
+            if (
+              !cancelled &&
+              data?.current_weather?.temperature !== undefined
+            ) {
+              const value = `${Math.round(data.current_weather.temperature)}°C`;
+              safeSet('bd_temp', value);
+              setTemp(value);
+            }
+          })
+          .catch(() => {});
+      }
+    };
+    // Safari has no requestIdleCallback; wait a moment there instead.
+    const idle = 'requestIdleCallback' in window;
+    const handle = idle
+      ? window.requestIdleCallback(fetchLive, { timeout: 3000 })
+      : window.setTimeout(fetchLive, 1500);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      if (idle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+    };
   }, []);
 
   useEffect(() => {

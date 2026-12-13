@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { preloadGuideProps } from '../../lib/preloadGuide';
 
 export interface RuledItem {
   key: string;
@@ -110,7 +111,11 @@ export default function RuledList({
             )}
           >
             {item.href ? (
-              <Link to={item.href} className={cn(cls, 'group')}>
+              <Link
+                to={item.href}
+                className={cn(cls, 'group')}
+                {...preloadGuideProps(item.href)}
+              >
                 {inner}
               </Link>
             ) : (

@@ -198,7 +198,7 @@ export default function GuideSummary({
             {summary.action && (
               <ExternalLink
                 href={summary.action.url}
-                className="inline-flex shrink-0 items-center justify-center gap-2 min-h-12 px-5 rounded-sm bg-primary-600 hover:bg-primary-700 text-white font-bold transition-colors"
+                className="inline-flex shrink-0 items-center justify-center gap-2 min-h-12 px-5 rounded-sm bg-primary-600 hover:bg-primary-700 text-white font-bold transition-colors press"
               >
                 {summary.action.label}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

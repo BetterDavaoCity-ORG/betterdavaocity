@@ -23,6 +23,12 @@ import {
   type ServicePage,
 } from '../data/yamlLoader';
 
+// Built once: new component types on every render would remount the
+// whole Markdown tree (and reset each table's view) on any re-render.
+const markdownComponents = createMarkdownComponents(
+  getTypographyTheme('default')
+);
+
 interface OfficePageProps {
   markdownContent: MarkdownContent;
   breadcrumbs: { label: string; href: string }[];
@@ -96,9 +102,6 @@ export default function OfficePage({
   rehypePlugins = [],
 }: OfficePageProps) {
   const office = getOffice(documentSlug);
-  const markdownComponents = createMarkdownComponents(
-    getTypographyTheme('default')
-  );
 
   if (!office) {
     return (

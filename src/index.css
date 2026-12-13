@@ -466,3 +466,42 @@ h3 {
     animation: none;
   }
 }
+
+/* ── Press feedback ───────────────────────────────────────── */
+/* Main buttons and hotline calls shrink slightly while pressed, so a tap on
+   a slow connection visibly registered. Touch never shows hover, so this is
+   the only sign on phones. Unlayered so it extends the element's own
+   transition-colors utility. */
+@media (prefers-reduced-motion: no-preference) {
+  .press {
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: 120ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .press:active {
+    scale: 0.98;
+  }
+}
+
+/* ── Loading messages ─────────────────────────────────────── */
+/* Hidden for the first 300ms, so a fast load never flashes "Loading…";
+   on a slow one it fades in. */
+@keyframes loading-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loading-delayed {
+  animation: loading-in 200ms ease-out 300ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-delayed {
+    animation-duration: 1ms;
+  }
+}
