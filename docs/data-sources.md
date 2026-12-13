@@ -93,6 +93,70 @@ footer © 2026; last checked 2026-12-07):
   section in Volume II (see the table); Volume I has no CSWDO section. The
   Certificate of Low Income and indigency certification named as CSWDO papers
   come from other offices' requirements in Volume I.
+- [City Environment and Natural Resources Office](https://davaocity.gov.ph/city-environment-and-natural-resources-office/)
+  (checked 2026-12-13). Source of its office page
+  (`city-environment-and-natural-resources-office.md` and `.json`) and its
+  `description`: services, address (CENRO Motorpool, Brgy. Maa, Talomo
+  District), hours, email, Facebook, and the (082) 244-0094 line added to its
+  `phones`. The page names the same head as the Directory. Its services list
+  gives figures (112 barangays, 21 parks, 7 monuments, 8 nurseries) that the
+  undated page may not keep current, so the office page leaves them out. The
+  certificate, quarry permit, special collection, Emission Discharge Ticket
+  and citation ticket services come from the CENRO section of the 2024
+  Citizen's Charter, Volume I (pp. 450 to 466). Its map link is covered in
+  the map note below.
+- [City Agriculturist Office](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/)
+  (checked 2026-12-13). Source of its office page (`city-agriculturists-office.md`
+  and `.json`) and its `description`: address (City Hall Annex Bldg.; the
+  page's "4th Floor" is left out, see below), hours, the agri@davaocity.gov.ph email, and the
+  (082) 228-6582 line added to its `phones`. The page also gives
+  agriculture.davaocity@gmail.com; it is left out in favour of the official
+  address, which the Departments page gives too, here and in the three
+  agriculture guides (removed there 2026-12-13). The Davao City Departments
+  page links this office to "#", not to this page, so the page was found
+  through the agriculture guides' sources. Its Facebook link comes from the
+  Departments page (checked 2026-12-13). The full list of services comes from
+  the City Agriculturist's Office section of the 2024 Citizen's Charter,
+  Volume I (pp. 121 to 183, services 1 to 25). The page names Mr. Leo Brian
+  D. Leuterio as head; the Directory names Mr. Antonio R. Obsioma (Acting
+  Department Head), and `heads` follows the Directory (resolved 2026-12-13), a
+  deliberate exception to the `heads` rule in `index.yaml` because dated City
+  news settles it.
+  Mr. Leuterio took office as OIC in 2016 and is named in City and PNA news up
+  to 2022 (PNA,
+  [Davao City food terminal complex set to open this month](https://www.pna.gov.ph/articles/1171719),
+  April 2022). City Government news names him as CAgrO Officer-in-Charge
+  ("Antonio Obsioma" on February 20, 2025; "Dr. Antonio Obsioma" on April 22, 2026) from
+  [City govt completes 2nd solar-powered irrigation system in Paquibato](https://davaocity.gov.ph/agriculture/city-govt-completes-2nd-solar-powered-irrigation-system-in-paquibato/)
+  (February 20, 2025) to
+  [CAGRO boosts seedling distribution](https://davaocity.gov.ph/agriculture/cagro-boosts-seedling-distribution/)
+  (April 22, 2026), and Mindanao Times calls him "Dr. Antonio Obsioma, CAgrO
+  acting department head" in
+  [Davao City eyes high-yield varieties, mega facility to store up food supply](https://www.mindanaotimes.com.ph/davao-city-eyes-high-yield-varieties-mega-facility-to-store-up-food-supply/)
+  (November 20, 2026). The office's main office moved to the Davao Food
+  Terminal Complex in Toril for a building repair in April 2025
+  ([Davao City Agri Office transfers to temporary office](https://davaocity.gov.ph/agriculture/davao-city-agri-office-transfers-to-temporary-office/),
+  April 21, 2025); the April 22, 2026 article places it at the City Hall Annex
+  again. That article puts the Annex "along Magallanes Street, fronting the
+  Sangguniang Panlungsod Building", where the City page says A. Pichon St., so
+  the office page's "Where" names no street. Neither article gives a floor,
+  so the office page also leaves out the undated City page's "4th Floor", and
+  the three agriculture guides that gave "4th Floor ... A. Pichon St." now
+  give only the building (changed 2026-12-13).
+- [Disaster Risk Reduction and Management Office](https://www.davaocity.gov.ph/departments/social-services/cmo-disaster-council/)
+  (checked 2026-12-13). Source of its office page
+  (`disaster-risk-reduction-and-management-office.md` and `.json`) and its
+  `description`: services, address (Central 911 Compound, Daang Patnubay,
+  Sandawa, Matina), hours, the cdrrmo@davaocity.gov.ph email and Facebook. Its
+  three phone numbers match the Directory's, and it names the same head (as
+  "Mr. Alfredo D. Baloran", with no position). The page also gives
+  drrmodvocity@ymail.com; it is left out in favour of the official address,
+  which the Davao City Departments page gives too. The Departments page links
+  this office to "#", not to this page, so the page was found through the
+  disaster guides' sources. The full list of services, and Central 911 as its
+  Local Emergency Communications and Response Division, come from the CDRRMO
+  section of the 2024 Citizen's Charter, Volume I (pp. 376 to 384, services 1
+  to 5).
 - [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/)
 - [Ancillary Services Unit](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/)
 - [Vices Regulation Unit](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/)
@@ -103,8 +167,12 @@ footer © 2026; last checked 2026-12-07):
 - [City Library and Information Center](https://davaocity.gov.ph/davao-city-library-information-center/)
 
 Office days ("Monday to Friday" in the Hours fact of
-`city-assessors-office.json`, `city-health-office.json` and
-`city-social-welfare-and-development-office.json`; checked 2026-12-10). The
+`city-assessors-office.json`, `city-health-office.json`,
+`city-social-welfare-and-development-office.json`,
+`city-environment-and-natural-resources-office.json`,
+`city-agriculturists-office.json` and
+`disaster-risk-reduction-and-management-office.json`; checked 2026-12-10, the
+CENRO, City Agriculturist and CDRRMO ones on 2026-12-13). The
 8:00 AM to 5:00 PM hours come from each office's City page, which does not
 list days. The days come from City-wide sources:
 [Gov't services continue on Fridays despite flexible work arrangements](https://davaocity.gov.ph/local-government/govt-services-continue-on-fridays-despite-flexible-work-arrangements/)
@@ -137,7 +205,17 @@ Office, the name "Davao City Social Welfare and Development Office" returns a
 list of results, so its `map` is the full link to the Google Maps place "City
 Social Welfare and Development Office" (7.0632679, 125.6085288) that the
 maintainer confirmed on 2026-12-10, without its tracking and language
-parameters. A place link opens that place as is.
+parameters. A place link opens that place as is. The City Environment and
+Natural Resources Office's `map` is likewise the Google Maps place
+"CENRO-Davao" (pin 7.0963482, 125.5786093, in Brgy. Maa), given by the
+maintainer on 2026-12-13, without its tracking parameters. "Davao City Hall
+Annex Building" (City Agriculturist's Office) was checked on 2026-12-13 and
+lands on a single pin, which Google gives as A. Pichon St. A search for the
+office itself returns only its district offices and unrelated agriculture
+offices, so the pin marks the building, not the office. "Davao City Disaster
+Risk Reduction and Management Office" (CDRRMO) was checked on 2026-12-13 and
+lands on a single pin, which Google gives as "Central 911, Bldg Daang
+Patnubay, Talomo".
 
 ### Needs verification
 
@@ -167,6 +245,11 @@ empty.
   is taken as verified (official domain), the Gmail one is marked
   `verified: false`. Ask the office (241-1000 local 364/365) whether the Gmail
   address is still used, then keep or remove it and remove this item.
+- City Agriculturist's Office head's honorific: the Directory gives
+  "Mr. Antonio R. Obsioma" (copied into `heads` in `index.yaml`), while City
+  news (April 22, 2026) and Mindanao Times (November 20, 2026) give
+  "Dr. Antonio Obsioma". Ask the office (241-1000 local 359 or 360) which is
+  correct, then update `heads` if needed and remove this item.
 - Land area in `src/data/glance.yaml`: only PhilAtlas gives 2,443.61 km².
   Find a PSA or City Government figure, then set `verified: true`.
 - Davao artwork ("Davao's Golden Time of 2021" by Rembert Vergara Jr.):
