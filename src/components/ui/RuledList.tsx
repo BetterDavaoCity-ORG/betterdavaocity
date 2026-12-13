@@ -68,7 +68,7 @@ export default function RuledList({
             </Title>
             {item.href ? (
               <ArrowRight
-                className="h-5 w-5 self-center text-primary-600 transition-transform group-hover:translate-x-0.5"
+                className="h-5 w-5 self-center text-primary-600 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             ) : (

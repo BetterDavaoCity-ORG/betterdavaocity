@@ -18,19 +18,25 @@ import {
   loadMarkdownContent,
   type MarkdownContent,
 } from '../lib/markdownLoader';
+import { loadRehypePlugins, type RehypePlugins } from '../lib/rehypePlugins';
 import { REPO_URL } from '../data/repo';
 
 // The specialized pages render Markdown, so they load on their own and the
 // Government listings never download the Markdown parser.
-const OfficialsPage = lazy(() => import('./OfficialsPage'));
-const DepartmentsPage = lazy(() => import('./DepartmentsPage'));
+const loadOfficialsPage = () => import('./OfficialsPage');
+const loadDepartmentsPage = () => import('./DepartmentsPage');
+const OfficialsPage = lazy(loadOfficialsPage);
+const DepartmentsPage = lazy(loadDepartmentsPage);
 
 interface SpecializedCategoryConfig {
   Component: React.ComponentType<{
     markdownContent: MarkdownContent;
     breadcrumbs: { label: string; href: string }[];
     documentSlug: string;
+    rehypePlugins?: RehypePlugins;
   }>;
+  /** Starts downloading the component's code (the same import as lazy). */
+  preload: () => Promise<unknown>;
   /**
    * The page's data is bundled and the Markdown only adds the title and
    * intro, so a failed load renders the page without them instead of an
@@ -42,8 +48,12 @@ interface SpecializedCategoryConfig {
 // Maps government category slugs to specialized page components, rendered
 // directly at the category route instead of the generic sub-page listing.
 const SPECIALIZED_CATEGORIES: Record<string, SpecializedCategoryConfig> = {
-  officials: { Component: OfficialsPage },
-  departments: { Component: DepartmentsPage, contentOptional: true },
+  officials: { Component: OfficialsPage, preload: loadOfficialsPage },
+  departments: {
+    Component: DepartmentsPage,
+    preload: loadDepartmentsPage,
+    contentOptional: true,
+  },
 };
 
 const Government: React.FC = () => {
@@ -61,6 +71,7 @@ const Government: React.FC = () => {
   const [specialized, setSpecialized] = useState<{
     category: string;
     content: MarkdownContent;
+    rehypePlugins: RehypePlugins;
   } | null>(null);
   // A failed load (often a dropped connection) must not leave the page on
   // "Loading..." forever; the resident gets a message and a reload button.
@@ -81,27 +92,53 @@ const Government: React.FC = () => {
   const contentOptional = specializedConfig?.contentOptional ?? false;
 
   useEffect(() => {
+    let cancelled = false;
     if (category && categoryData && SpecializedCategory) {
+      // Fetch the page's code alongside its content rather than only after
+      // the content arrives. A failure here is reported by lazy() later.
+      SPECIALIZED_CATEGORIES[category]?.preload().catch(() => {});
       setLoading(true);
       setFailedCategory(null);
       loadMarkdownContent(category, category, 'government')
-        .then(content => setSpecialized({ category, content }))
+        .then(async content => {
+          const rehypePlugins = await loadRehypePlugins(content.content);
+          if (!cancelled) {
+            setSpecialized({ category, content, rehypePlugins });
+          }
+        })
         .catch(error => {
+          if (cancelled) return;
           console.error(error);
           if (contentOptional) {
-            setSpecialized({ category, content: { content: '' } });
+            setSpecialized({
+              category,
+              content: { content: '' },
+              rehypePlugins: [],
+            });
           } else {
             setFailedCategory(category);
           }
         })
-        .finally(() => setLoading(false));
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
     } else if (category && categoryData) {
       setLoading(true);
+      setFailedCategory(null);
       getCategorySubcategories(category)
-        .then(setCategoryIndex)
-        .catch(console.error)
-        .finally(() => setLoading(false));
+        .then(index => {
+          if (!cancelled) setCategoryIndex(index);
+        })
+        .catch(error => {
+          if (!cancelled) console.error(error);
+        })
+        .finally(() => {
+          if (!cancelled) setLoading(false);
+        });
     }
+    return () => {
+      cancelled = true;
+    };
   }, [category, categoryData, SpecializedCategory, contentOptional]);
 
   if (SpecializedCategory && categoryData) {
@@ -126,10 +163,9 @@ const Government: React.FC = () => {
       );
     }
 
-    const specializedContent =
-      specialized && specialized.category === category
-        ? specialized.content
-        : null;
+    const current =
+      specialized && specialized.category === category ? specialized : null;
+    const specializedContent = current?.content ?? null;
 
     const loadingView = (
       <Section className="py-6 md:py-10">
@@ -155,6 +191,7 @@ const Government: React.FC = () => {
             },
           ]}
           documentSlug={category as string}
+          rehypePlugins={current?.rehypePlugins}
         />
       </Suspense>
     );
