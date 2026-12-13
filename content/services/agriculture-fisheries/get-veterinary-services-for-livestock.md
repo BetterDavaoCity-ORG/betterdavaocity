@@ -63,11 +63,11 @@ The charter also describes AI for **sows** (letter request, dewormed by the CVO,
 - **City Veterinarian's Office (CVO)**
   2nd Floor, City Hall Annex Building, A. Pichon St., Davao City
   Open 8:00 AM – 5:00 PM.
-  Phone: (082) 225-0511, (082) 225-0530, or (082) 241-1000 local 352
+  Phone: (082) 225-3050
   Email: cvo@davaocity.gov.ph
 
 Vaccination cards are issued at the Ground Floor of the City Hall Annex (Magallanes St. side, per the charter). Call ahead to confirm.
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Veterinarian's Office services, pp. 204-216, and office directory; [CVO department page](https://davaocity.gov.ph/departments/economic-development/city-verterinarians-office/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Veterinarian's Office services, pp. 204-216, and office directory; [CVO department page](https://davaocity.gov.ph/departments/economic-development/city-verterinarians-office/) and [CVO office page](https://davaocity.gov.ph/city-veterinarians-office/); City Government of Davao news, ["City Vet rolling out services in barangays, December schedule bared" (December 2026)](https://davaocity.gov.ph/health/city-vet-rolling-out-services-in-barangays-december-schedule-bared/) for the phone number. Last verified: 2026-12-14._

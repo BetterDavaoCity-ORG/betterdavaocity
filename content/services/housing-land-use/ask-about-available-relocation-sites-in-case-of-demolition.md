@@ -60,9 +60,10 @@ To ask which sites are available for your community, contact the Housing Office 
 ## Contact
 
 - **Davao City Housing Office (DCHO)**
-  Phone: (082) 241-1000 local 241 or 242
-  Call ahead to confirm the office's current location. It has moved out of the CPDO, and the city's pages do not yet give its new address.
+  2nd Floor, Dakudao & Sons Building, No. 3 San Pedro St. corner Anda St., Barangay 2-A, Poblacion, Davao City (from the office's September 2026 advisory)
+  Phone: (082) 241-1000 local 241 or 242. These City Hall locals may not reach the office now that it is outside City Hall.
+  Email: dcho@davaocity.gov.ph
 
 ---
 
-_Sources: City Government of Davao [Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), Davao City Housing Office services, pp. 217-231; ["City gears up to address housing backlogs"](https://davaocity.gov.ph/poverty-alleviation/city-gears-up-to-address-housing-backlogs/) (May 27, 2024); [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/) (DCHO phone). Last verified: 2026-11-24._
+_Sources: City Government of Davao [Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), Davao City Housing Office services, pp. 217-231; ["City gears up to address housing backlogs"](https://davaocity.gov.ph/poverty-alleviation/city-gears-up-to-address-housing-backlogs/) (May 27, 2024); [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/) (DCHO phone); [Davao City Departments](https://davaocity.gov.ph/departments/) (DCHO email); the Housing Office's [public advisory](https://www.facebook.com/photo/?fbid=1115314047677167) (City Government of Davao Facebook page, Sept 24, 2026; DCHO address). Last verified: 2026-11-24._

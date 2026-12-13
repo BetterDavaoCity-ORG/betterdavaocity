@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "CTTMO Compound (formerly TMC), Elias B. Lopez Street corner Patnubay Street, SIR Matina, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "cttmo@davaocity.gov.ph",
+        "href": "mailto:cttmo@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/CTTMODavao",
+        "href": "https://www.facebook.com/CTTMODavao/"
+      }
+    ],
+    "source": {
+      "label": "City Transport and Traffic Management Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/infrastructure/city-transport-and-traffic-management-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "infrastructure-public-works",
+      "slug": "report-damaged-roads-bridges-or-drainage"
+    }
+  ]
+}

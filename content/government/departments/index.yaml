@@ -9,12 +9,19 @@
 # Field rules:
 # - `contact` is the Directory's "Telephone No." text, copied exactly, so the
 #   split in `phones` can be checked against it. Update both together.
+#   Exception: where newer dated City sources show the Directory's number is
+#   out of date, `phones` follows them and leaves the Directory's number out;
+#   each such entry says so in a comment and in docs/data-sources.md. Don't
+#   change those back to the Directory's numbers.
 # - `phones` uses the (082) area code and E.164 `tel`, like officials.json.
+#   Put how to use a number in its `note` (for example, text only).
 # - `heads` copies the Directory's name and designation. Left out where the
 #   Directory and the office's own City page name different people (listed
 #   under "Needs verification" in docs/data-sources.md), unless dated City
 #   news settles which one is current; each such exception says so in a
-#   comment on its entry.
+#   comment on its entry. For offices not in the Directory, `heads` may come
+#   from dated City news, written as the City writes the name; the entry's
+#   comment says so.
 # - `aliases` holds other names for the same office, matched by search.
 # - `topic` is a service-category slug from src/data/services.yaml; set only
 #   when the office's work matches that topic.
@@ -27,7 +34,7 @@
 
 title: 'Departments and offices'
 description: 'Every City Government office, with the phone numbers the City publishes.'
-asOf: '2026-12-07'
+asOf: '2026-12-14'
 sources:
   - label: 'Directory of Davao City Government Department Heads'
     url: 'https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/'
@@ -120,6 +127,8 @@ pages:
     acronym: 'OCBO'
     group: 'permits'
     topic: 'infrastructure-public-works'
+    description: 'Issues building, occupancy, demolition, sign and other construction permits, and yearly building inspection certificates.'
+    officePage: 'https://davaocity.gov.ph/departments/infrastructure/office-of-the-building-official/'
     heads:
       - name: 'Arch. Khashayar L. Toghyani'
         position: 'Officer-In-Charge'
@@ -180,8 +189,10 @@ pages:
 
   - name: 'Davao City Housing Office'
     slug: 'davao-city-housing-office'
+    acronym: 'DCHO'
     group: 'health-social'
     topic: 'housing-land-use'
+    description: 'Handles relocation and socialized housing: census and tagging, relocation certifications, and the sale of New Matina Sites and Services lots.'
     heads:
       - name: 'Ms. Estela D. Malate, Enp'
         position: 'Acting Department Head'
@@ -190,7 +201,7 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 241 or 242'
-    phoneCaveat: "The City's Directory gives the City Planning and Development Office the same locals. Ask the operator for the Housing Office."
+    phoneCaveat: "The City's Directory gives the City Planning and Development Office the same locals, and the office has moved out of City Hall to the Dakudao & Sons Building on San Pedro St., so these may not reach it. Ask the operator for the Housing Office, or email dcho@davaocity.gov.ph."
 
   - name: 'Davao City Treatment and Rehabilitation Center for Drug Dependents'
     slug: 'davao-city-treatment-and-rehabilitation-center'
@@ -235,13 +246,44 @@ pages:
     acronym: 'OSCA'
     group: 'health-social'
     topic: 'social-welfare'
-    # Departments page only; no phone on either City list.
+    description: 'Issues senior citizen IDs and discount booklets, and helps seniors file complaints when they are refused their discounts.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/'
+    # Departments page only, so there is no Directory `contact`. `heads` comes
+    # from City news, which names Lorenzo Borja "OSCA Head" from 2025 to June
+    # 2026, written as the City writes it (see docs/data-sources.md). Phones
+    # from the office's City page ("(082) 222-8061, (082) 241-1000 Loc 394").
+    heads:
+      - name: 'Lorenzo Borja'
+        position: 'Head'
+    phones:
+      - display: '(082) 222-8061'
+        tel: '+63822228061'
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 394'
 
   - name: 'Lingap'
     slug: 'lingap'
+    aliases: ['Lingap para sa Mahirap Program', 'Lingap para sa Mahirap']
     group: 'health-social'
     topic: 'social-welfare'
-    # Departments page only; no phone on either City list.
+    description: "The City Mayor's assistance program for residents in crisis: Guarantee Letters for hospital bills, dialysis, procedures and laboratories, medicine and funeral costs."
+    officePage: 'https://davaocity.gov.ph/services/social-services/medical-assistance/'
+    # Departments page only; no phone on either City list. Main-office mobile
+    # numbers from City news, February to May 2025 (see docs/data-sources.md);
+    # the news asks residents to send a message to them, so each note says
+    # text message. Head left out.
+    phones:
+      - display: '0966 860 1552'
+        tel: '+639668601552'
+        note: 'main office, text message'
+      - display: '0945 399 3775'
+        tel: '+639453993775'
+        note: 'main office, text message'
+      - display: '0962 335 6853'
+        tel: '+639623356853'
+        note: 'main office, text message'
+    phoneCaveat: 'City news from 2025 gives these numbers and asks residents to send a text message rather than call. No 2026 source repeats them.'
 
   # ----------------------------------------------------------------- safety
   - name: 'Davao City Central 911 Emergency'
@@ -295,6 +337,11 @@ pages:
     acronym: 'CTTMO'
     aliases: ['City Transportation and Traffic Management Office']
     group: 'safety'
+    description: 'Manages traffic and public transport: traffic tickets, towing, tricycle permits, and requests for road markings and traffic signs.'
+    officePage: 'https://davaocity.gov.ph/departments/infrastructure/city-transport-and-traffic-management-office/'
+    # The office's City page still names PCol. Dionisio C. Abude (Ret), head
+    # until at least June 2026; City news from September 2026 names Atty.
+    # Domingo (see docs/data-sources.md).
     heads:
       - name: 'Atty. Tristan Dwight P. Domingo'
         position: 'Acting Department Head'
@@ -324,12 +371,21 @@ pages:
     group: 'public-works'
     topic: 'infrastructure-public-works'
     officePage: 'https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/'
-    # Heads left out: the Directory names Atty. Janis Louis H. Esparcia, the
-    # office's City page names Atty. Joseph Dominic S. Felizarta.
+    # The office's City page still names Atty. Joseph Dominic S. Felizarta
+    # (head until 2025, now an Assistant City Administrator); City sources
+    # from 2025 and 2026 name Atty. Esparcia (see docs/data-sources.md).
+    heads:
+      - name: 'Atty. Janis Louis H. Esparcia'
+        position: 'Officer-In-Charge'
+    description: 'Builds and maintains roads, bridges and drainage, takes complaints about them, and issues drainage clearances and excavation permits.'
     contact: '224-4144'
     phones:
       - display: '(082) 224-4144'
         tel: '+63822244144'
+      # From the office's City page ("(082) 224-4144 and (082) 227-2960"), not
+      # the Directory.
+      - display: '(082) 227-2960'
+        tel: '+63822272960'
 
   - name: 'Ancillary Services Unit'
     slug: 'ancillary-services-unit'
@@ -378,16 +434,22 @@ pages:
     acronym: 'CVO'
     group: 'livelihood'
     topic: 'agriculture-fisheries'
+    description: 'Gives free anti-rabies shots and neutering for dogs and cats, runs the City Pound, inspects meat, and runs livestock dispersal and artificial insemination for farmers.'
     # The Departments page link is malformed ("https:https://"); fixed here.
     officePage: 'https://davaocity.gov.ph/city-veterinarians-office/'
+    # An older City page names Dr. Maria Corazon B. Sepulveda; City news of
+    # January 29, 2026 names Dr. Pallar (see docs/data-sources.md).
     heads:
       - name: 'Dr. Gay Z. Pallar'
         position: 'Acting Head'
     contact: '241-1000 Local 351/349'
+    # Not the Directory's locals: the Directory, the office's City page and
+    # the 2024 Citizen's Charter each give different ones, while every dated
+    # City news item from 2025 to December 2026 gives (082) 225-3050 (see
+    # docs/data-sources.md).
     phones:
-      - display: '(082) 241-1000'
-        tel: '+63822411000'
-        note: 'local 351 or 349'
+      - display: '(082) 225-3050'
+        tel: '+63822253050'
 
   - name: 'City Environment and Natural Resources Office'
     slug: 'city-environment-and-natural-resources-office'
@@ -464,16 +526,23 @@ pages:
   - name: 'Public Employment Service Office'
     slug: 'public-employment-service-office'
     acronym: 'PESO'
+    aliases: ['Public Employment and Service Office']
     group: 'livelihood'
+    description: 'Helps jobseekers find work in the Philippines and overseas, free of charge, through job referrals, job fairs and employment programs such as SPES, Jobstart and TUPAD.'
     officePage: 'https://davaocity.gov.ph/public-employment-and-service-office/'
     heads:
       - name: 'Ms. Lilibeth D. Pantinople'
         position: 'Officer-In-Charge'
     contact: '225-0198'
+    # Not the Directory's number: DOLE XI's job fair schedule gives PESO Davao
+    # City "9093445775 , 2336890" on all seven rows from October 21 to
+    # November 18, 2026 (earlier rows have auto-fill slips), matching the office's City page ("(028) 233-6890", a typo for
+    # (082)) and City news of January 2024 (see docs/data-sources.md).
     phones:
-      - display: '(082) 225-0198'
-        tel: '+63822250198'
-    phoneCaveat: "The office's own City page lists a different number. If this one doesn't connect, call City Hall at (082) 241-1000 and ask for PESO."
+      - display: '(082) 233-6890'
+        tel: '+63822336890'
+      - display: '0909 344 5775'
+        tel: '+639093445775'
 
   # -------------------------------------------------------------- community
   - name: 'City College of Davao'
@@ -491,25 +560,46 @@ pages:
 
   - name: 'City Library and Information Center'
     slug: 'city-library-and-information-center'
+    aliases:
+      [
+        'Davao City Library and Information Center',
+        'DCLIC',
+        'CLIC',
+        'City Library',
+      ]
     group: 'community'
     topic: 'education'
+    description: 'Runs the public library on C. Bangoy Street, the district libraries, reading centers and mobile library, and issues library cards.'
     officePage: 'https://davaocity.gov.ph/davao-city-library-information-center/'
     heads:
       - name: 'Ms. Salome M. Enoc'
         position: 'Officer-In-Charge'
     contact: '241-1000 Local 390/391'
+    # The Directory's locals (390/391) date from before the library left the
+    # SP Building in 2022 and are not shown. `phones` comes from the office's
+    # City page and brochure, City news of May 16, 2025 and the National
+    # Library directory of June 2025 (see docs/data-sources.md).
     phones:
-      - display: '(082) 241-1000'
-        tel: '+63822411000'
-        note: 'local 390 or 391'
-    phoneCaveat: "The library's own City page lists (082) 285-5599 and 0968 440 7981 instead."
+      - display: '(082) 285-5599'
+        tel: '+63822855599'
+      - display: '0968 440 7981'
+        tel: '+639684407981'
 
   - name: 'Educational Benefit System Unit'
     slug: 'educational-benefit-system-unit'
     acronym: 'EBSU'
+    aliases: ['Davao City Educational Benefit System Unit', 'DCEBSU']
     group: 'community'
     topic: 'education'
-    # Departments page only; no phone on either City list.
+    description: 'Runs the City scholarships and educational assistance programs, applied for online through the eScholar portal.'
+    officePage: 'https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/'
+    # Departments page only, so there is no Directory `contact` or `heads`.
+    # Phone from the office's City page ("(082) 241-1000 local 247"); the
+    # 2024 Citizen's Charter, Volume II directory gives the same.
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 247'
 
   - name: 'Museo Dabawenyo'
     slug: 'museo-dabawenyo'

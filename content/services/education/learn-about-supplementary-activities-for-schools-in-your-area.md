@@ -26,7 +26,7 @@ The **Davao City Library and Information Center** offers services that schools a
 - **Library ID card:** an annual membership card for all library users, for **₱30**, at the Main Library or the district libraries (such as Calinan and Toril). Bring a valid ID.
 - **Book borrowing:** with a borrower's card and a qualified guarantor.
 
-**Main Library:** 3rd Floor, SP Building, San Pedro St., Davao City. Phone: (082) 222-7845. Fax: (082) 225-3137 (per the 2024 Citizen's Charter directory, which lists "225-3137 (fax)/222-7845").
+**Main Library:** 203 C. Bangoy Street, Barangay 34-D, Poblacion District, Davao City. Open Monday to Friday, 7:00 AM to 7:00 PM. Phone: (082) 285-5599 or 0968 440 7981. Email: dcl@davaocity.gov.ph. The library moved here from the SP Building in 2022, so the old address and phone numbers in the 2024 Citizen's Charter directory no longer apply.
 
 ---
 
@@ -37,4 +37,4 @@ The **Davao City Library and Information Center** offers services that schools a
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), pp. 250–257 (library services) and p. 627 (directory); City Government of Davao news: [day care classes, August 2022](https://davaocity.gov.ph/social-services/cswdo-day-care-face-to-face-classes-start-september/), [Child Development Centers, March 2026](https://davaocity.gov.ph/social-services/28k-kids-benefit-from-davao-city-child-development-centers/) and [CHO immunization campaign, April 2026](https://davaocity.gov.ph/health/cho-boosts-immunization-campaign/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), pp. 250–257 (library services); [City Library and Information Center](https://davaocity.gov.ph/davao-city-library-information-center/) page; City Government of Davao news: [City library serves over 120K clients, May 2025](https://davaocity.gov.ph/local-government/city-library-serves-over-120k-clients/), [day care classes, August 2022](https://davaocity.gov.ph/social-services/cswdo-day-care-face-to-face-classes-start-september/), [Child Development Centers, March 2026](https://davaocity.gov.ph/social-services/28k-kids-benefit-from-davao-city-child-development-centers/) and [CHO immunization campaign, April 2026](https://davaocity.gov.ph/health/cho-boosts-immunization-campaign/). Last verified: 2026-12-14._

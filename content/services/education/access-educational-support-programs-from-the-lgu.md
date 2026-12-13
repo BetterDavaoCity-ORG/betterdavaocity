@@ -55,7 +55,7 @@ The city's published pages do not list other school-level assistance, such as sc
 - **Educational Benefit System Unit (EBSU)**
   Room 28, 4th Floor (rooftop), City Hall Building, San Pedro Street, Davao City
   Phone: (082) 241-1000 local 247
-  Email: ebsustep@gmail.com
+  Email: ebsustep@davaocity.gov.ph
 
 - **CSWDO Main Office**
   A. Pichon St. (at the back of City Hall Annex Building), Davao City. Open 8:00 AM – 5:00 PM.
@@ -66,4 +66,4 @@ The city's published pages do not list other school-level assistance, such as sc
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), pp. 10–11 (CSWDO) and 337–350 (EBSU); [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [Child Development Centers, March 2026](https://davaocity.gov.ph/social-services/28k-kids-benefit-from-davao-city-child-development-centers/) and [ECCD enrollment, June 2026](https://davaocity.gov.ph/social-services/cswdo-tells-parents-enrol-kids-in-eccd/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), pp. 10–11 (CSWDO) and 337–350 (EBSU); [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/); [EBSU office page](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) (email); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [Child Development Centers, March 2026](https://davaocity.gov.ph/social-services/28k-kids-benefit-from-davao-city-child-development-centers/) and [ECCD enrollment, June 2026](https://davaocity.gov.ph/social-services/cswdo-tells-parents-enrol-kids-in-eccd/). Last verified: 2026-12-14._

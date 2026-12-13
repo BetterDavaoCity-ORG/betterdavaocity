@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "2nd Floor, Dakudao & Sons Building, No. 3 San Pedro St. corner Anda St., Barangay 2-A, Poblacion, Davao City"
+      },
+      {
+        "label": "Email",
+        "value": "dcho@davaocity.gov.ph",
+        "href": "mailto:dcho@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "Davao City Housing Office public advisory, City Government of Davao Facebook page (September 24, 2026)",
+      "url": "https://www.facebook.com/photo/?fbid=1115314047677167"
+    }
+  },
+  "services": [
+    {
+      "category": "housing-land-use",
+      "slug": "apply-for-socialized-housing-or-relocation-projects"
+    },
+    {
+      "category": "housing-land-use",
+      "slug": "ask-about-available-relocation-sites-in-case-of-demolition"
+    }
+  ]
+}

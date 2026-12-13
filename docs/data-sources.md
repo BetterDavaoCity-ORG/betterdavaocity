@@ -157,22 +157,246 @@ footer © 2026; last checked 2026-12-07):
   Local Emergency Communications and Response Division, come from the CDRRMO
   section of the 2024 Citizen's Charter, Volume I (pp. 376 to 384, services 1
   to 5).
+- [City Veterinarian's Office](https://davaocity.gov.ph/city-veterinarians-office/)
+  (checked 2026-12-14). Source of its office page (`city-veterinarians-office.md`
+  and `.json`) and its `description`: services, address (2nd Floor, City Hall
+  Annex Bldg., Pichon St.), hours, the cvo@davaocity.gov.ph email, and the
+  head, Dr. Gay Z. Pallar (Acting Head), the same as the Directory. Its locals
+  (351 to 353) differ from the Directory's (351/349) and the 2024 Citizen's
+  Charter's (352), so none is shown. `phones` is (082) 225-3050, which every
+  dated City news item that gives a CVO number uses, from
+  [February 28, 2025](https://davaocity.gov.ph/health/city-vet-all-set-for-rabies-awareness-month/)
+  to [December 3, 2026](https://davaocity.gov.ph/health/city-vet-rolling-out-services-in-barangays-december-schedule-bared/)
+  ("their telephone number at 225-3050 or visit their main office located in
+  the City Hall Annex Building"; resolved 2026-12-14). The older page's
+  direct lines appear in no recent source and are not shown; the livestock
+  guide uses 225-3050 too (updated 2026-12-14).
+  The Davao City Departments page links this office to a malformed
+  "https:https://" URL. Its Facebook link comes from the Departments page
+  (checked 2026-12-14). An older City page
+  (https://davaocity.gov.ph/departments/economic-development/city-verterinarians-office/)
+  lists the same services but names Dr. Maria Corazon B. Sepulveda and gives
+  (082) 225-0511 and 225-0530. City news names Dr. Sepulveda as "CVO Head" on
+  [April 14, 2025](https://davaocity.gov.ph/local-government/cvo-continues-to-offer-free-services-for-animals-in-april/)
+  and Dr. Pallar as "Acting Officer-in-Charge of the CVO" on
+  [January 29, 2026](https://davaocity.gov.ph/health/over-160k-pets-vaccinated-as-cvo-boosts-animal-welfare-program/),
+  so `heads` follows the Directory. The dog and cat services and the City
+  Pound address come from the CVO section of the 2024 Citizen's Charter,
+  Volume II (pp. 203 to 216, services 1 to 6).
+- [Medical Assistance](https://davaocity.gov.ph/services/social-services/medical-assistance/)
+  (checked 2026-12-14). Source of the Lingap office page (`lingap.md` and
+  `.json`) and its `description`: the program belongs to the City Mayor's
+  Office, serves residents "especially ... indigent families", and the
+  lingap@davaocity.gov.ph email. The Davao City Departments page links Lingap
+  to "#", so this page was found by searching davaocity.gov.ph. Its Facebook
+  link comes from the Departments page (checked 2026-12-14; the
+  `?mibextid=ZbWKwL` tracking parameter is left out). The kinds of
+  assistance, the steps, the Guarantee Letter and certificates, and "no fee"
+  come from the Lingap Para sa Mahirap Program section of the 2024 Citizen's
+  Charter, Volume II (pp. 429 to 433). The satellite offices come from
+  [City disburses over 1.7 Billion on Lingap Assistance from 2022-2024](https://davaocity.gov.ph/local-government/city-disburses-over-1-7-billion-on-lingap-assistance-from-2022-2024/)
+  (March 20, 2025). The three main-office mobile numbers in `phones`
+  (0966-860-1552, 0945-399-3775, 0962-335-6853) appear in City news five
+  times from
+  [February 13, 2025](https://davaocity.gov.ph/social-services/city-govt-allots-p600m-for-lingap-program-2025/)
+  ("send a direct message through the numbers ... for the main office") to
+  May 8, 2025 (checked 2026-12-14), so each `note` says "text message" and a
+  `phoneCaveat` dates them to 2025; the newest Lingap article,
+  [Lingap Para sa Mahirap serves 150K clients in 2025](https://davaocity.gov.ph/social-services/lingap-para-sa-mahirap-serves-150k-clients-in-2025/)
+  (January 8, 2026), gives no number. Address, head and hours: see "Needs
+  verification".
+- [Office for Senior Citizens Affairs](https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/)
+  (checked 2026-12-14). Source of its office page
+  (`office-for-senior-citizens-affairs.md` and `.json`) and its
+  `description`: services, address (Legislative Bldg. SP G/F, Magallanes St.),
+  hours, the osca@davaocity.gov.ph email, and the two lines in its `phones`
+  ("(082) 222-8061, (082) 241-1000 Loc 394"); the office is on neither the
+  Directory nor a phone list otherwise. The page names no head; `heads`
+  comes from City news, which names "OSCA Head Lorenzo Borja" from
+  [September 24, 2025](https://davaocity.gov.ph/local-government/first-senior-citizen-community-care-center-in-davao-city-opens/)
+  to [June 24, 2026](https://davaocity.gov.ph/social-services/1-6k-seniors-in-davao-receive-annual-subsidy/),
+  so `heads` gives "Lorenzo Borja" as the City writes it. SunStar gives
+  "Lorenzo C. Borja" on August 1, 2025
+  ([More jobs eyed for Davao seniors](https://www.sunstar.com.ph/davao/more-jobs-eyed-for-davao-seniors));
+  the middle initial is left out because no City source gives it. Its Facebook
+  link comes from the Davao City Departments page (checked 2026-12-14). The
+  ID, complaint, veterans' burial assistance and certification services come
+  from the OSCA section of the 2024 Citizen's Charter, Volume II (pp. 555 to
+  568). Its map uses the Sangguniang Panlungsod pin checked for the Business
+  Bureau.
+- [City Transport and Traffic Management Office](https://davaocity.gov.ph/departments/infrastructure/city-transport-and-traffic-management-office/)
+  (checked 2026-12-14). Source of its office page
+  (`city-transport-and-traffic-management-office.md` and `.json`) and its
+  `description`: address (CTTMO Compound, Elias B. Lopez Street corner
+  Patnubay Street, SIR Matina), hours and the cttmo@davaocity.gov.ph email.
+  Its phones match the Directory's. It also gives cttmodavao@outlook.com and
+  tmc_davaocity@yahoo.com, left out in favour of the official address. Its
+  Facebook link comes from the Departments page. The full list of services
+  comes from the CTTMO section of the 2024 Citizen's Charter, Volume II (pp.
+  42 to 136, services 1 to 31). The page names PCol. Dionisio C. Abude (Ret)
+  as head; `heads` follows the Directory's Atty. Tristan Dwight P. Domingo
+  (Acting Department Head). City news names Mr. Abude as CTTMO head as late as
+  [June 30, 2026](https://davaocity.gov.ph/transportation-planning-traffic-management/cttmo-issues-fare-matrix-for-tricycles/),
+  and Atty. Domingo as "Acting Department Head of the CTTMO" on
+  [September 18, 2026](https://davaocity.gov.ph/transportation-planning-traffic-management/road-discipline-key-to-safer-davao-streets-cttmo/)
+  (SunStar says the same that day:
+  [CTTMO urges road discipline as Davao upgrades traffic system](https://www.sunstar.com.ph/davao/cttmo-urges-road-discipline-as-davao-upgrades-traffic-system)).
+- [Office of the Building Official](https://davaocity.gov.ph/departments/infrastructure/office-of-the-building-official/)
+  (checked 2026-12-14). Source of the office page
+  (`office-of-the-city-building-official.md` and `.json`) and its
+  `description`: hours and the ocbo@davaocity.gov.ph email. It names the
+  same head as the Directory and gives two of the Directory's three phones.
+  Its body also gives ocbo.davao@gmail.com, left out. The Davao City
+  Departments page links this office to "#"; the page was found by searching
+  davaocity.gov.ph. The full list of permits comes from the OCBO section of
+  the 2024 Citizen's Charter, Volume II (pp. 445 to 548, services 1 to 17).
+  Its address, "CEO and OCBO Building, A. Pichon St.", is marked unverified
+  (see "Needs verification").
+- Davao City Housing Office: no City page (the Departments page links it to
+  "#"). Its office page (`davao-city-housing-office.md` and `.json`) and
+  `description` come from the DCHO section of the 2024 Citizen's Charter,
+  Volume II (pp. 217 to 245, services 1 to 13), and its email,
+  dcho@davaocity.gov.ph, from the Departments page (checked 2026-12-14). The
+  Directory's head, Ms. Estela D. Malate, matches City news of
+  [August 12, 2026](https://davaocity.gov.ph/local-government/city-govt-partner-agencies-launch-balai-calinan-housing-project/)
+  ("Acting Head of the Davao City Housing Office"), except that the news
+  spells her first name "Estella"; `heads` keeps the Directory's spelling
+  until the office confirms. Its address comes from
+  the Housing Office's public advisory on the BALAI Calinan project, posted
+  on the City Government of Davao Facebook page on September 24, 2026
+  ([post](https://www.facebook.com/photo/?fbid=1115314047677167); link,
+  page name, date and caption supplied by the maintainer on 2026-12-14,
+  because Facebook refuses automated access): "2nd Floor, Dakudao & Sons
+  Bldg. No 3, San Pedro St., corner Anda St., Brgy. 2-A, Poblacion, Davao
+  City". SunStar reports the same advisory and address
+  ([DCHO warns vs paying fees outside office](https://www.sunstar.com.ph/davao/dcho-warns-vs-paying-fees-outside-office),
+  September 27, 2026), and Mindanao Times did on September 25, 2026 (no link
+  found on 2026-12-14). The advisory is the office page's summary source, and
+  the two housing guides now give the address and email (updated
+  2026-12-14). No hours are shown (see "Needs verification").
 - [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/)
+  (checked 2026-12-14). Source of its office page (`city-engineers-office.md`
+  and `.json`) and its `description`: its role, hours, the
+  ceo@davaocity.gov.ph email, and the (082) 227-2960 line added to its
+  `phones`. The full list of services comes from the City Engineer's Office
+  section of the 2024 Citizen's Charter, Volume I (pp. 410 to 446). The page
+  names Atty. Joseph Dominic S. Felizarta as head; `heads` follows the
+  Directory's Atty. Janis Louis H. Esparcia (Officer-In-Charge). SunStar names
+  Mr. Felizarta "CEO head" on
+  [March 5, 2025](https://www.sunstar.com.ph/davao/davao-city-completes-740-infra-projects-over-4-yr-period);
+  GMA Regional TV quotes Atty. Esparcia as OIC on
+  [August 28, 2025](https://www.gmanetwork.com/regionaltv/news/109929/dpwh-clogged-drainage-lack-of-drains-cause-davao-flooding/story/),
+  and the City Council's
+  [28th Regular Session calendar](https://sp.davaocity.gov.ph/wp-content/uploads/2026/07/28th-Regular-Session-July-14-2026.pdf)
+  (July 14, 2026) lists an indorsement "from Atty. Janis Louis H. Esparcia,
+  OIC, Office of the City Engineer". The Directory now lists Mr. Felizarta as
+  Acting Assistant City Administrator. Its address, "CEO and OCBO Building,
+  A. Pichon St.", comes from the 2024 Citizen's Charter, Volume II list of
+  offices (p. 626: "CEO and OCBO Building, Pichon St. Davao City") and the
+  City's Bids and Awards Committee bid proposal form
+  [B15-2026-06](https://davaocityportal.com/baxia/interface/serve.php?id=21988)
+  (November 4, 2026), which gives the office as "4TH FLOOR, CITY ENGINEERS
+  OFFICE, A. PICHON ST., DAVAO CITY". The office's City page gives "City Hall
+  Drive, San Pedro St.", the general City Hall address that City pages and
+  our guides also use for offices inside City Hall (Rooms 2 and 15), so it is
+  not used. The bid form is on davaocityportal.com, which is not a \*.gov.ph
+  domain and refuses automated access, so the address is marked unverified,
+  like the OCBO's (see "Needs verification"), and the road-damage guide asks
+  residents to call ahead.
 - [Ancillary Services Unit](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/)
 - [Vices Regulation Unit](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/)
 - [City Anti-Drug Abuse Council](https://davaocity.gov.ph/departments/social-services/cmo-sports-cadac/)
 - [City Information Office](https://davaocity.gov.ph/city-information-office/)
   and its [Public Information & Production page](https://davaocity.gov.ph/departments/public-administration/cmo-public-information-production/)
 - [Public Employment Service Office](https://davaocity.gov.ph/public-employment-and-service-office/)
+  (checked 2026-12-14). Its `phones` come from DOLE XI's
+  [job fair schedules](https://ro11.dole.gov.ph/job-fair-schedules/) (page
+  saved by the maintainer and read on 2026-12-14; DOLE refuses automated
+  access): all seven PESO Davao City rows from October 21 to November 18,
+  2026 (for example JFCDCFO-1118-2026-053) give "9093445775 , 2336890".
+  Earlier 2026 rows give variants (9093445776, 9093445777, 2236890, 2236891) that look like spreadsheet auto-fill slips and are not used. The
+  two numbers match the office's City pages ("(028) 233-6890"; the 2024
+  Citizen's Charter, Vol. II p. 628, gives "233-6890", so (028) is a typo
+  for (082)) and City news of
+  [January 9, 2024](https://davaocity.gov.ph/good-news/overseas-job-hiring-starts-at-january-10/)
+  ("0909 344 5775"). The Directory's 225-0198 appears in no recent source and
+  is not shown (resolved 2026-12-14). Source of its office page
+  (`public-employment-service-office.md` and `.json`) and its `description`:
+  services, address (Ground Floor, City Sports Building, Davao City Recreation
+  Center, formerly Almendras Gym, Quimpo Boulevard), hours, the
+  peso@davaocity.gov.ph email and Facebook. It names the same head as the
+  Directory, as does City news of January 27, 2026
+  ([Davao City to boost employment drive via 2026 job fairs](https://davaocity.gov.ph/employment/davao-city-to-boost-employment-drive-via-2026-job-fairs/)).
+  The page titles the office "Public Employment and Service Office". The
+  Charter and a second City page give davao_peso@yahoo.com, ewc_peso@yahoo.com
+  and ewc_peso@gmail.com; they are left out in favour of the official address,
+  which the Davao City Departments page gives too. The full list of services
+  (PESLA, job fair permits, SPES, Jobstart, TUPAD, job referral, employer
+  registration, PEIS, and No Objection Certificates for local and special
+  recruitment activities) comes from the PESO section of the 2024 Citizen's
+  Charter, Volume II (pp. 571 to 589).
+- [Educational Benefit System Unit](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/)
+  (checked 2026-12-14). Source of its office page
+  (`educational-benefit-system-unit.md` and `.json`) and its `description`:
+  that it is a unit under the Office of the City Mayor, its role, address
+  (Rm 28, Rooftop, Davao City Hall, San Pedro St.), the
+  ebsustep@davaocity.gov.ph email, and the (082) 241-1000 local 247 line in
+  its `phones` (the directory at the end of Charter Volume II gives the same
+  number). The page lists no hours and no head, and the office is not in the
+  Directory, so the office page has no Hours fact and `index.yaml` has no
+  `heads`. The Davao City Departments page links this office to "#", so the
+  page was found through a site search. Its Facebook link comes from the
+  Departments page (checked 2026-12-14). The full list of programs, the
+  April/June application period, the no-fee rule and the eScholar portal link
+  come from the EBSU section of the 2024 Citizen's Charter, Volume II (pp. 337
+  to 350, programs 1 to 6); the office page says the amounts are 2024
+  Charter figures. The two education guides now use
+  the davaocity.gov.ph address and the Departments page's Facebook link
+  (updated 2026-12-14; they gave ebsustep@gmail.com before).
 - [City Library and Information Center](https://davaocity.gov.ph/davao-city-library-information-center/)
+  (checked 2026-12-14). Source of its office page
+  (`city-library-and-information-center.md` and `.json`) and its
+  `description`: street (C. Bangoy Street, Poblacion District; the street
+  number and barangay, "203 C. Bangoy Street, Barangay 34-D", come from the
+  City news of May 16, 2025 below), the
+  dcl@davaocity.gov.ph email, Facebook, services, and the (082) 285-5599 and
+  0968 440 7981 lines in its `phones`. City news gives "(082) 285-5599" on
+  [May 16, 2025](https://davaocity.gov.ph/local-government/city-library-serves-over-120k-clients/),
+  and the National Library of the Philippines'
+  [official directory as of June 2025](https://web.nlp.gov.ph/wp-content/uploads/2025/06/Official-Directory-as-of-June-2025-Rhodora-Valdez.pdf)
+  gives "(082) 2855599" for it. The Directory's 241-1000 Local 390/391 predate
+  the library's 2022 move out of the SP Building, appear in no recent source,
+  and are not shown (resolved 2026-12-14). The page gives hours without
+  days; "Monday to Friday, 7:00 AM to 7:00 PM" comes from the Departments
+  page's [City Library and Information Center](https://davaocity.gov.ph/departments/public-administration/cmo-library/)
+  page (which, like the Charter, still gives the old SP Building address and
+  222-7845/227-3137; those are not used) and the library's
+  [brochure](https://davaocity.gov.ph/wp-content/uploads/2025/07/Brochure.pdf)
+  (uploaded July 2025), which also gives the district libraries (Calinan,
+  Toril, Tugbok), the reading centers (Baguio, Buda, Daliao, Marahan) and
+  their 8:00 AM to 5:00 PM hours. The page names the same head as the
+  Directory (as "Librarian IV"); City news calls her "Officer-in-Charge of
+  DCLIC" on July 14, 2026
+  ([Davao City launches Local Governance Resource Center](https://davaocity.gov.ph/local-government/davao-city-launches-local-governance-resource-center/)).
+  The card, borrowing and mobile library services and their 2024 fees come
+  from the Davao City Library and Information Center section of the 2024
+  Citizen's Charter, Volume II (pp. 250 to 257, services 1 to 5). That
+  Charter's closing directory (p. 626) still gives the old address (3rd
+  Floor, SP Building) and 225-3137 (fax)/222-7845; the office page says the
+  library moved to C. Bangoy Street in 2022, so those are not used.
 
 Office days ("Monday to Friday" in the Hours fact of
 `city-assessors-office.json`, `city-health-office.json`,
 `city-social-welfare-and-development-office.json`,
 `city-environment-and-natural-resources-office.json`,
-`city-agriculturists-office.json` and
-`disaster-risk-reduction-and-management-office.json`; checked 2026-12-10, the
-CENRO, City Agriculturist and CDRRMO ones on 2026-12-13). The
+`city-agriculturists-office.json`,
+`disaster-risk-reduction-and-management-office.json`,
+`city-engineers-office.json`,
+`city-transport-and-traffic-management-office.json`,
+`city-veterinarians-office.json`, `office-for-senior-citizens-affairs.json`,
+`office-of-the-city-building-official.json` and
+`public-employment-service-office.json`; checked 2026-12-10, the CENRO, City
+Agriculturist and CDRRMO ones on 2026-12-13, the rest on 2026-12-14). The
 8:00 AM to 5:00 PM hours come from each office's City page, which does not
 list days. The days come from City-wide sources:
 [Gov't services continue on Fridays despite flexible work arrangements](https://davaocity.gov.ph/local-government/govt-services-continue-on-fridays-despite-flexible-work-arrangements/)
@@ -269,27 +493,90 @@ empty.
   (Officer-In-Charge) and Dr. Ma. Rosalita B. Domingo (Asst. City Health
   Officer for Administration); the office's City page names Dr. Tomas Miguel S.
   Ababon. `heads` is left out until the office confirms.
+- Lingap main office address, head and hours. The office page shows the SPMC
+  address with the "Needs verification" stamp: City news puts the main office
+  at the "Malasakit Center Building at the SPMC Compound" on
+  [September 2, 2022](https://davaocity.gov.ph/social-services/dabawenyos-urged-to-avail-of-lingap-services-online/)
+  and at the "Southern Philippines Medical Center in Bajada" on
+  [September 26, 2024](https://davaocity.gov.ph/health/lingap-opens-another-satellite-office/),
+  and the 2024 Citizen's Charter (Vol. II directory) gives "DMC Compound, J.P.
+  Laurel Ave." (SPMC's former name), but no 2025 or 2026 source gives the
+  address. The undated Medical Assistance page instead gives "ground floor,
+  City Hall Bldg, San Pedro St." and (082) 227-2577, and the Charter and 2022
+  news give 233-4961; neither number appears in 2025 or 2026 sources, so
+  neither is shown. The latest named head is "Ytalia Bohol, Officer-In-Charge
+  of the Lingap Program" (City news,
+  [February 13, 2025](https://davaocity.gov.ph/social-services/city-govt-allots-p600m-for-lingap-program-2025/));
+  no 2026 source names one, so `heads` is left out. No source gives hours.
+  The guide `go-to-the-local-hospital-for-treatment-or-confinement.md` gives
+  the same SPMC address and the 2025 main-office numbers, with a note to
+  confirm before going (updated 2026-12-14). The office page cites the 2022
+  and 2024 news for the address and says the Medical Assistance page gives
+  City Hall instead. The three main-office numbers are also only from 2025:
+  confirm they still take text messages.
+- Office of the City Building Official address: the 2024 Citizen's Charter,
+  Volume II list of offices (p. 626) puts it with the City Engineer's Office
+  in the "CEO and OCBO Building, Pichon St." (the CEO's address there is
+  confirmed by a November 2026 City bid form; see the City Engineer's Office
+  entry). The OCBO's City page (undated) and the Online BPLS contact page
+  (https://appbts.davaocity.gov.ph/contact) give "City Hall Drive, San Pedro
+  St.", the general City Hall address. No 2025 or 2026 source places the OCBO
+  itself. Checked again on 2026-12-14: the 2026 Citizen's Charter, Volume
+  II-E, repeats the 2024 list ("CEO and OCBO Building, Pichon St.", p. 647)
+  and its OCBO services give no location; Executive Order No. 39, s. 2022
+  makes the OCBO "an attached office of the Office of the City Engineer" but
+  names no location; City news on the OCBO (February 2023, November 2025),
+  SunStar (December 2025) and ocbo.davaocity.gov.ph (which shows only the City
+  Information Office's address) give none; the City Investment Center's
+  building permit guide did not load. The office page shows the Pichon St.
+  address with the "Needs verification" stamp; ask the office (225-0932) and
+  remove the stamp once confirmed. The City Engineer's Office page carries the
+  same stamp on the same address (added 2026-12-14), because its newest
+  support is a bid form on davaocityportal.com, not a \*.gov.ph page; ask the
+  CEO (224-4144) and remove it once confirmed.
+- Educational Benefit System Unit head: no City list names one. City news
+  calls Emilio Domingo Jr. "EBSU's Head" on April 8, 2025
+  ([EBSU to accept scholarship applications starting April 21](https://davaocity.gov.ph/education/ebsu-to-accept-scholarship-applications-starting-april-21/))
+  but "EBSU Technical Assistant" on June 23, 2025
+  ([Davao City accepts 424 scholars for school year 2025-2026](https://davaocity.gov.ph/education/davao-city-accepts-424-scholars-for-school-year-2025-2026/));
+  SunStar quotes him on EBSU without a title on May 13, 2026. Checked again
+  on 2026-12-14: of eight dated mentions from June 2024 to January 2026, only
+  three (City news of February 7, 2025 and two of April 8, 2025) say "Head";
+  the rest say "Technical Assistant" (SunStar, June 9, 2024; City news of
+  April 11, April 30 and June 23, 2025) or "Technical Staff" (City news,
+  [January 9, 2026](https://davaocity.gov.ph/education/nine-davao-city-law-school-scholars-pass-2025-bar-examinations/),
+  the latest with a title). EBSU runs under an executive order (SunStar,
+  [Davao City councilor pushes Ebsu upgrade](https://www.sunstar.com.ph/davao/davao-city-councilor-pushes-ebsu-upgrade),
+  February 11, 2026), and no executive order or City list naming its head was
+  found. `heads` is left out until EBSU (ebsustep@davaocity.gov.ph) confirms
+  who heads it.
+- Davao City Housing Office hours: no City page, the 2024 Citizen's Charter,
+  the City's September 24, 2026 advisory (which settled the address) or the
+  news reports of it give them. Also checked on 2026-12-14: the 2026
+  [Citizen's Charter, Volume II-E](https://davaocity.gov.ph/wp-content/uploads/2026/03/CGD_CC2026_VOLUMEIIE.pdf)
+  (uploaded March 2026) has a DCHO section (p. 223 on) with no hours, and
+  its list of offices (pp. 646 to 650) has no DCHO row; that list repeats
+  the 2024 edition (it still puts the City Library in the SP Building). The CPDO's 8:00 AM to 5:00 PM is not used,
+  since the office is now in a separate building. Ask the office
+  (dcho@davaocity.gov.ph).
 - City Assessor's Office local: the Directory gives 241-1000 Local 370, the
   office's City page local 372. The Directory's is shown, with a
   `phoneCaveat`.
-- Phone numbers in `index.yaml` where the Directory and the office's own City
-  page disagree; the Directory's number is shown. Public Employment Service
-  Office: Directory 225-0198, office page "(028) 233-6890" (the (028) prefix
-  may be a typo). City Library and Information Center: Directory 241-1000
-  Local 390/391, office page 082-285-5599 and 0968 440 7981. Each shows a
-  `phoneCaveat` to residents; remove it once the office confirms.
 - Davao City Housing Office and City Planning and Development Office: the
   Directory gives both 241-1000 Local 241/242. One may be a copy error. Both
-  show a `phoneCaveat`.
+  show a `phoneCaveat`. Checked again on 2026-12-14: the Directory (last
+  modified September 15, 2025) still gives both offices the same locals, the
+  2024 Citizen's Charter has no Housing Office phone, and the September 2026
+  news reports give only the City hotline, 241-1000. The City's September 24,
+  2026 advisory puts the office in the Dakudao & Sons Building, outside City
+  Hall, so the City Hall locals may not reach it.
 - City Accountant's Office: the Departments page links
   https://accounting.davaocity.gov.ph/, which did not respond on 2026-12-07,
   so `index.yaml` has no `officePage` for it. Add it back once the site loads.
 - Peace 911: neither City list gives a phone number, and the site's hotlines
   page has no Peace 911 entry, so the office has no `link` or `phones`.
 - Office heads in `index.yaml` where the Directory and the office's own City
-  page disagree, so no head is shown: City Engineer's Office (Directory:
-  Atty. Janis Louis H. Esparcia; office page: Atty. Joseph Dominic S.
-  Felizarta), Vices Regulation Unit (Jacy Jay B. Francia; Hernando Q. Las) and
+  page disagree, so no head is shown: Vices Regulation Unit (Jacy Jay B. Francia; Hernando Q. Las) and
   City Anti-Drug Abuse Council (Jaffar U. Marohomsalic at 225-1216; Michael
   Denton P. Aportadera at 221-0031 on the office page). The City Anti-Drug
   Abuse Council shows the Directory's 225-1216, with a `phoneCaveat` naming
