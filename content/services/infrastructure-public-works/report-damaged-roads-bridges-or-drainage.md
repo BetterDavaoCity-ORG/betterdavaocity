@@ -40,6 +40,7 @@ The charter does not list a separate process for reporting damaged bridges. Use 
 - **City Engineer's Office**
   CEO and OCBO Building, Pichon St., Davao City. Open 8:00 AM – 5:00 PM.
   Phone: (082) 224-4144 or (082) 227-2960. Email: ceo@davaocity.gov.ph
+  Call ahead to confirm the location: the office's own City page gives the City Hall address (City Hall Drive, San Pedro St.) instead.
 
 ---
 

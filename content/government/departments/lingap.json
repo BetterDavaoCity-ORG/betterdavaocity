@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Main office: Malasakit Center Building, Southern Philippines Medical Center (SPMC) Compound, J.P. Laurel Ave., Bajada, Davao City",
+        "verified": false
+      },
+      {
+        "label": "Email",
+        "value": "lingap@davaocity.gov.ph",
+        "href": "mailto:lingap@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/lingapparasamahirap",
+        "href": "https://www.facebook.com/lingapparasamahirap"
+      },
+      {
+        "label": "Fee",
+        "value": "None"
+      }
+    ],
+    "source": {
+      "label": "Medical Assistance, City Government of Davao",
+      "url": "https://davaocity.gov.ph/services/social-services/medical-assistance/"
+    }
+  },
+  "services": [
+    {
+      "category": "health-services",
+      "slug": "go-to-the-local-hospital-for-treatment-or-confinement"
+    }
+  ]
+}

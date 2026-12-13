@@ -1,0 +1,30 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "CEO and OCBO Building, A. Pichon St., Davao City",
+        "verified": false
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "ocbo@davaocity.gov.ph",
+        "href": "mailto:ocbo@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "Office of the Building Official, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/infrastructure/office-of-the-building-official/"
+    }
+  },
+  "services": [
+    {
+      "category": "housing-land-use",
+      "slug": "request-zoning-land-use-or-building-permits"
+    }
+  ]
+}

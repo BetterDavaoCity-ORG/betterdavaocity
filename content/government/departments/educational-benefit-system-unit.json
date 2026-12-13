@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Room 28, Rooftop, Davao City Hall, San Pedro St., Davao City"
+      },
+      {
+        "label": "Email",
+        "value": "ebsustep@davaocity.gov.ph",
+        "href": "mailto:ebsustep@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/p/Ebsu-Step-100067947439186",
+        "href": "https://www.facebook.com/p/Ebsu-Step-100067947439186/"
+      },
+      {
+        "label": "Fee",
+        "value": "None"
+      }
+    ],
+    "source": {
+      "label": "Educational Benefit System Unit, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/"
+    },
+    "action": {
+      "label": "Open the eScholar portal",
+      "url": "https://ebsu-escholar.davaocity.gov.ph/"
+    }
+  },
+  "services": [
+    {
+      "category": "education",
+      "slug": "apply-for-local-scholarships"
+    },
+    {
+      "category": "education",
+      "slug": "access-educational-support-programs-from-the-lgu"
+    }
+  ]
+}

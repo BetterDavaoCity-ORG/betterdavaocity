@@ -1,0 +1,30 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "CEO and OCBO Building, A. Pichon St., Davao City",
+        "verified": false
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "ceo@davaocity.gov.ph",
+        "href": "mailto:ceo@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "City Engineer's Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "infrastructure-public-works",
+      "slug": "report-damaged-roads-bridges-or-drainage"
+    }
+  ]
+}

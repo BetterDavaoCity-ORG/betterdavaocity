@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "2nd Floor, City Hall Annex Building, A. Pichon St., Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "cvo@davaocity.gov.ph",
+        "href": "mailto:cvo@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "Office of the City Veterinarian, Davao City",
+        "href": "https://www.facebook.com/p/Office-of-the-City-Veterinarian-Davao-City-100064841132281/"
+      }
+    ],
+    "source": {
+      "label": "City Veterinarian's Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/city-veterinarians-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "agriculture-fisheries",
+      "slug": "get-veterinary-services-for-livestock"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Ground Floor, City Sports Building, Davao City Recreation Center (formerly Almendras Gym), Quimpo Boulevard, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "peso@davaocity.gov.ph",
+        "href": "mailto:peso@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/PesoDavaoCity",
+        "href": "https://www.facebook.com/PesoDavaoCity/"
+      }
+    ],
+    "source": {
+      "label": "Public Employment and Service Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/public-employment-and-service-office/"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "203 C. Bangoy Street, Barangay 34-D, Poblacion District, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 7:00 AM to 7:00 PM (main library; the district libraries and reading centers are open 8:00 AM to 5:00 PM)"
+      },
+      {
+        "label": "Email",
+        "value": "dcl@davaocity.gov.ph",
+        "href": "mailto:dcl@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/DCLIC2020",
+        "href": "https://www.facebook.com/DCLIC2020"
+      }
+    ],
+    "source": {
+      "label": "Davao City Library & Information Center, City Government of Davao",
+      "url": "https://davaocity.gov.ph/davao-city-library-information-center/"
+    }
+  },
+  "services": [
+    {
+      "category": "education",
+      "slug": "learn-about-supplementary-activities-for-schools-in-your-area"
+    }
+  ]
+}

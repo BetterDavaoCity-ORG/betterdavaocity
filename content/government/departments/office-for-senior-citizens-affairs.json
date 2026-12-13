@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Ground Floor, Sangguniang Panlungsod (Legislative) Building, Magallanes St., Davao City",
+        "map": "Sangguniang Panlungsod ng Dabaw, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "osca@davaocity.gov.ph",
+        "href": "mailto:osca@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/bagongosca",
+        "href": "https://www.facebook.com/bagongosca"
+      }
+    ],
+    "source": {
+      "label": "Office for Senior Citizens Affairs, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/"
+    }
+  },
+  "services": [
+    {
+      "category": "social-welfare",
+      "slug": "apply-for-senior-citizen-solo-parent-or-pwd-assistance"
+    }
+  ]
+}
