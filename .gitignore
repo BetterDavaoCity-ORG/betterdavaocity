@@ -60,7 +60,13 @@ terraform.rc
 # Lock file (optional - remove this line if you want to commit the lock file)
 .terraform.lock.hcl
 
-.claude/
+# Claude Code: keep local settings, skills and design agents out; share the
+# project guardrails and the reviewer agent.
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/code-reviewer.md
 
 code-reviews/
 

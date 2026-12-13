@@ -88,8 +88,9 @@ Contributions are welcome, and you don't need to code to help.
 - [PRODUCT.md](PRODUCT.md): who the site serves and its principles
 - [DESIGN.md](DESIGN.md): the design system
 - [docs/data-sources.md](docs/data-sources.md): the source register
-- [DEPLOYMENT-GUIDE.md](DEPLOYMENT-GUIDE.md): deployment options
-- [CHANGELOG.md](CHANGELOG.md): version history
+- [AGENTS.md](AGENTS.md): the entry point for AI coding agents
+- [docs/architecture.md](docs/architecture.md) and
+  [docs/content-system.md](docs/content-system.md): how the site is built
 
 ## License
 
