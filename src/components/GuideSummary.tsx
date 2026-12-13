@@ -3,6 +3,7 @@ import type { GuideSummaryData } from '../lib/guideSummary';
 import { useId } from 'react';
 import PhoneLines from './ui/PhoneLines';
 import SheetBand from './ui/SheetBand';
+import ExternalLink from './ui/ExternalLink';
 
 /** A fact's link, if it is one we allow: https:, mailto: or tel:. */
 function safeHref(href: unknown, label: string): string | undefined {
@@ -65,24 +66,23 @@ function FactText({
 }) {
   const href = safeHref(rawHref, label);
   if (!href) return <>{value}</>;
-  const external = href.startsWith('https://');
+  const className =
+    'break-words text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2';
+  if (!href.startsWith('https://')) {
+    return (
+      <a href={href} className={className}>
+        {value}
+      </a>
+    );
+  }
   return (
-    <a
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="break-words text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
-    >
+    <ExternalLink href={href} className={className}>
       {value}
-      {external && (
-        <>
-          <ArrowUpRight
-            className="ml-1 inline h-4 w-4 align-[-0.125em]"
-            aria-hidden="true"
-          />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </>
-      )}
-    </a>
+      <ArrowUpRight
+        className="ml-1 inline h-4 w-4 align-[-0.125em]"
+        aria-hidden="true"
+      />
+    </ExternalLink>
   );
 }
 
@@ -159,10 +159,8 @@ export default function GuideSummary({
                   {map && (
                     // Opens the Maps app on most phones, where residents can get
                     // directions or share the pin.
-                    <a
+                    <ExternalLink
                       href={map.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       // Starts with the visible text, so voice control can
                       // click it by what it says (WCAG 2.5.3).
                       aria-label={`Open in Google Maps: ${map.name} (opens in a new tab)`}
@@ -176,7 +174,7 @@ export default function GuideSummary({
                         className="h-4 w-4 shrink-0"
                         aria-hidden="true"
                       />
-                    </a>
+                    </ExternalLink>
                   )}
                   {fact.verified === false && <UnverifiedStamp />}
                 </dd>
@@ -189,26 +187,22 @@ export default function GuideSummary({
             {summary.source && (
               <p className="text-sm text-navy-700">
                 <span className="slug text-navy-500 mr-2">Source</span>
-                <a
+                <ExternalLink
                   href={summary.source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
                 >
                   {summary.source.label}
-                </a>
+                </ExternalLink>
               </p>
             )}
             {summary.action && (
-              <a
+              <ExternalLink
                 href={summary.action.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center gap-2 min-h-12 px-5 rounded-sm bg-primary-600 hover:bg-primary-700 text-white font-bold transition-colors"
+                className="inline-flex shrink-0 items-center justify-center gap-2 min-h-12 px-5 rounded-sm bg-primary-600 hover:bg-primary-700 text-white font-bold transition-colors press"
               >
                 {summary.action.label}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </ExternalLink>
             )}
           </div>
         )}

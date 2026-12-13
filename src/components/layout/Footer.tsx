@@ -5,8 +5,9 @@ import { Facebook, Github } from 'lucide-react';
 import { footerNavigation } from '../../data/navigation';
 import { FACEBOOK_URL, REPO_URL } from '../../data/repo';
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../hooks/useTranslation';
 import { INSIGHTS_ENABLED } from './SiteInsights';
+import ExternalLink from '../ui/ExternalLink';
 
 const FOOTER_LINK =
   'inline-flex items-center min-h-11 text-navy-200 hover:text-white hover:underline underline-offset-4 text-sm transition-colors';
@@ -17,7 +18,7 @@ const CONTENT_UPDATED = __CONTENT_UPDATED_AT__
   : null;
 
 const Footer: React.FC = () => {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
 
   return (
     <footer className="text-white" data-dark-surface>
@@ -57,10 +58,8 @@ const Footer: React.FC = () => {
               {/* BetterGov mark without the seal ring. bettergov.ph publishes
                 only the ringed emblem; this white export is the one
                 BetterMalolos.org uses in its footer. */}
-              <a
+              <ExternalLink
                 href="https://bettergov.ph"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group mt-4 flex items-center gap-3 max-w-xs text-sm text-navy-200"
               >
                 <img
@@ -79,7 +78,7 @@ const Footer: React.FC = () => {
                   </span>{' '}
                   movement
                 </span>
-              </a>
+              </ExternalLink>
               {/* Volunteer-built: no public funds are spent on this site. */}
               <p className="mt-4 inline-flex items-baseline gap-2 px-3 py-2 rounded-sm border border-navy-700 text-sm text-navy-200">
                 Public funds spent on this site
@@ -96,14 +95,9 @@ const Footer: React.FC = () => {
                   {section.links.map(link => (
                     <li key={link.label}>
                       {link.href.startsWith('http') ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={FOOTER_LINK}
-                        >
+                        <ExternalLink href={link.href} className={FOOTER_LINK}>
                           {link.label}
-                        </a>
+                        </ExternalLink>
                       ) : (
                         <Link to={link.href} className={FOOTER_LINK}>
                           {link.label}
@@ -134,76 +128,62 @@ const Footer: React.FC = () => {
               )}
               <p className="mt-1 text-xs">
                 {t('footer.dataCredits')}{' '}
-                <a
+                <ExternalLink
                   href="https://www.exchangerate-api.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline hover:text-white"
                 >
                   Exchange Rate API
-                </a>
+                </ExternalLink>
                 ; {t('footer.weatherCredits')}{' '}
-                <a
+                <ExternalLink
                   href="https://open-meteo.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline hover:text-white"
                 >
                   Open-Meteo
-                </a>
+                </ExternalLink>
                 .
               </p>
               {/* The home page artwork: Skyline.tsx and davao-barangays.svg. */}
               <p className="mt-1 text-xs">
                 Mount Apo skyline: USGS SRTM elevation data, via{' '}
-                <a
+                <ExternalLink
                   href="https://registry.opendata.aws/terrain-tiles/"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline hover:text-white"
                 >
                   Mapzen Terrain Tiles
-                </a>
+                </ExternalLink>
                 . Barangay map: NAMRIA and PSA, via{' '}
-                <a
+                <ExternalLink
                   href="https://data.humdata.org/dataset/cod-ab-phl"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline hover:text-white"
                 >
                   OCHA
-                </a>{' '}
+                </ExternalLink>{' '}
                 (
-                <a
+                <ExternalLink
                   href="https://creativecommons.org/licenses/by/3.0/igo/"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="underline hover:text-white"
                 >
                   CC BY-IGO
-                </a>
+                </ExternalLink>
                 ), simplified.
               </p>
               {INSIGHTS_ENABLED && (
                 <p className="mt-1 text-xs">
                   We count visits and measure page speed with Vercel{' '}
-                  <a
+                  <ExternalLink
                     href="https://vercel.com/docs/analytics/privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="underline hover:text-white"
                   >
                     Web Analytics
-                  </a>{' '}
+                  </ExternalLink>{' '}
                   and{' '}
-                  <a
+                  <ExternalLink
                     href="https://vercel.com/docs/speed-insights/privacy-policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="underline hover:text-white"
                   >
                     Speed Insights
-                  </a>
+                  </ExternalLink>
                   . They use no cookies and do not identify you. What you type
                   in search is not sent.
                 </p>
@@ -212,27 +192,23 @@ const Footer: React.FC = () => {
             <ul className="flex flex-wrap items-start gap-x-6">
               {FACEBOOK_URL && (
                 <li>
-                  <a
+                  <ExternalLink
                     href={FACEBOOK_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className={`${FOOTER_LINK} gap-2`}
                   >
                     <Facebook className="h-5 w-5 shrink-0" aria-hidden="true" />
                     Follow us on Facebook
-                  </a>
+                  </ExternalLink>
                 </li>
               )}
               <li>
-                <a
+                <ExternalLink
                   href={REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={`${FOOTER_LINK} gap-2`}
                 >
                   <Github className="h-5 w-5 shrink-0" aria-hidden="true" />
                   Contribute on GitHub
-                </a>
+                </ExternalLink>
               </li>
             </ul>
           </div>

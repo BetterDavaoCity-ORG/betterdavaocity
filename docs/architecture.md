@@ -63,12 +63,15 @@ bundles the whole set.
 
 ## Language
 
-English only (decided 2026-11-28). i18next bundles
-`src/locales/en/common.json`, with the language fixed to `en` and no
-detector. The redesign hard-codes English UI copy in components; older
+English only (decided 2026-11-28). There is no i18n library: `t()` in
+`src/hooks/useTranslation.ts` looks up a dotted key in the bundled
+`src/locales/en/common.json` (i18next was removed to save about 15KB gzipped
+per page). The redesign hard-codes English UI copy in components; older
 strings still use `t()`. To add Bisaya or Filipino: move component copy into
-`common.json` keys first, then import the new file and add a detector in
-`src/i18n.ts`. Languages are typed in `src/types/index.ts` (`LanguageType`).
+`common.json` keys first, then add i18next back behind the same `t()` keys,
+with the new language's file and a language detector. `LanguageType` in
+`src/types/index.ts` is kept for that (unused while the site is
+English-only).
 
 ## Environment
 

@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../hooks/useTranslation';
 import PageHeader from '../ui/PageHeader';
 import SheetBand from '../ui/SheetBand';
 import {
@@ -6,6 +6,7 @@ import {
   ARTWORK_SOURCE,
   ARTWORK_TITLE,
 } from '../../data/artwork';
+import ExternalLink from '../ui/ExternalLink';
 
 const EVENT_KEYS = [
   '1620',
@@ -28,7 +29,7 @@ const EVENT_KEYS = [
  * year as a mono date column, the source at the foot of the sheet.
  */
 export default function HistorySection() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
 
   return (
     <div className="site-container py-6 md:py-10">
@@ -72,14 +73,12 @@ export default function HistorySection() {
             </ol>
             <p className="py-4 border-t border-navy-200 text-sm text-navy-700">
               <span className="slug text-navy-500 mr-2">Source</span>
-              <a
+              <ExternalLink
                 href="https://davaocity.gov.ph/wp-content/uploads/2018/09/Davao-History.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="font-semibold text-primary-700 underline underline-offset-4 hover:text-primary-900 hover:decoration-2"
               >
                 Davao: A Brief History (PDF)
-              </a>
+              </ExternalLink>
               , City Government of Davao, 2018.
             </p>
           </div>
@@ -96,14 +95,12 @@ export default function HistorySection() {
             className="w-full h-auto border border-navy-900"
           />
           <figcaption className="mt-2 text-sm text-navy-700">
-            <a
+            <ExternalLink
               href={ARTWORK_SOURCE}
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline underline-offset-4 hover:text-primary-700 hover:decoration-2"
             >
               “{ARTWORK_TITLE}”
-            </a>{' '}
+            </ExternalLink>{' '}
             by {ARTWORK_ARTIST}
           </figcaption>
         </figure>

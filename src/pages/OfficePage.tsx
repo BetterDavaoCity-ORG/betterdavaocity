@@ -1,6 +1,5 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import { Link } from 'react-router-dom';
 import Breadcrumbs from '../components/ui/Breadcrumbs';
 import SheetBand from '../components/ui/SheetBand';
@@ -12,6 +11,7 @@ import IndependentGuideNote from '../components/IndependentGuideNote';
 import { createMarkdownComponents } from '../lib/markdownComponents';
 import { getTypographyTheme } from '../lib/typographyThemes';
 import { type MarkdownContent } from '../lib/markdownLoader';
+import type { RehypePlugins } from '../lib/rehypePlugins';
 import type { GuideSummaryData } from '../lib/guideSummary';
 import {
   OFFICE_GROUPS,
@@ -23,10 +23,17 @@ import {
   type ServicePage,
 } from '../data/yamlLoader';
 
+// Built once: new component types on every render would remount the
+// whole Markdown tree (and reset each table's view) on any re-render.
+const markdownComponents = createMarkdownComponents(
+  getTypographyTheme('default')
+);
+
 interface OfficePageProps {
   markdownContent: MarkdownContent;
   breadcrumbs: { label: string; href: string }[];
   documentSlug: string;
+  rehypePlugins?: RehypePlugins;
 }
 
 /** The office's companion JSON ({slug}.json). Every part is optional. */
@@ -92,11 +99,9 @@ export default function OfficePage({
   markdownContent,
   breadcrumbs,
   documentSlug,
+  rehypePlugins = [],
 }: OfficePageProps) {
   const office = getOffice(documentSlug);
-  const markdownComponents = createMarkdownComponents(
-    getTypographyTheme('default')
-  );
 
   if (!office) {
     return (
@@ -161,7 +166,7 @@ export default function OfficePage({
     <div className="markdown-content">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw]}
+        rehypePlugins={rehypePlugins}
         components={markdownComponents}
       >
         {text}

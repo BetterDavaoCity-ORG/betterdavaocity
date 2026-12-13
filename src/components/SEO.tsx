@@ -1,5 +1,8 @@
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+
+// index.html's own title, read before any page changes it
+const STATIC_TITLE = document.title;
 
 interface SEOProps {
   title?: string;
@@ -50,10 +53,21 @@ export default function SEO({
   );
   const twitterHandle = import.meta.env.VITE_TWITTER_HANDLE || '';
 
+  // document.title reads the first <title>, which is index.html's static one
+  // (kept for crawlers that don't run scripts), so set it directly rather
+  // than render a second <title>.
+  // A page without <SEO> gets index.html's title back.
+  useEffect(() => {
+    document.title = fullTitle;
+    return () => {
+      document.title = STATIC_TITLE;
+    };
+  }, [fullTitle]);
+
+  // React 19 moves these tags into <head> and removes them when the page
+  // unmounts, so no head-manager library is needed.
   return (
-    <Helmet>
-      {/* Basic Meta Tags */}
-      <title>{fullTitle}</title>
+    <>
       <meta name="description" content={fullDescription} />
       <meta name="keywords" content={fullKeywords} />
       <meta name="author" content={siteName} />
@@ -80,14 +94,9 @@ export default function SEO({
         <meta property="twitter:site" content={twitterHandle} />
       )}
 
-      {/* Additional Meta Tags */}
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-      <meta name="theme-color" content="#0d2859" />
-
-      {/* Canonical URL */}
+      {/* Canonical URL. Viewport, charset, theme colour and icons are set
+          once in index.html. */}
       <link rel="canonical" href={fullUrl} />
-      {/* Favicons and the iOS home-screen icon are set once in index.html. */}
-    </Helmet>
+    </>
   );
 }

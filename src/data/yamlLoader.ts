@@ -355,6 +355,25 @@ export function officeHref(office: OfficeEntry): string | undefined {
     : undefined;
 }
 
+/**
+ * Where a search result for an office leads: its own page if written,
+ * otherwise the directory filtered to it (which still shows its phone numbers).
+ */
+export function officeSearchHref(office: OfficeEntry): string {
+  return (
+    officeHref(office) ??
+    `/government/departments?q=${encodeURIComponent(office.name)}`
+  );
+}
+
+/**
+ * Description shown on resident-facing lists. Waits for a verified source
+ * whenever descriptionVerified is explicitly false.
+ */
+export function officeListDescription(office: OfficeEntry): string | undefined {
+  return office.descriptionVerified === false ? undefined : office.description;
+}
+
 /** Lower-case and strip accents, so "espana" finds "España". */
 export function normalizeForSearch(text: string): string {
   return text
