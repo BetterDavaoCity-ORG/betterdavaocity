@@ -7,6 +7,7 @@ import {
   officeHref,
   officeSearchText,
   type OfficeEntry,
+  visibleOffices,
 } from './yamlLoader';
 
 const office = (fields: Partial<OfficeEntry>): OfficeEntry => ({
@@ -81,6 +82,12 @@ describe('content data', () => {
   });
 
   it('drops hidden offices from the directory', () => {
+    const shown = office({ slug: 'shown' });
+    const hidden = office({ slug: 'hidden', hidden: true });
+    expect(visibleOffices([shown, hidden, office({ hidden: false })])).toEqual([
+      shown,
+      office({ hidden: false }),
+    ]);
     expect(getOffices().pages.some(page => page.hidden)).toBe(false);
   });
 });

@@ -23,8 +23,15 @@ const hotlines = read('src/data/hotlines.ts');
 const pairs = [
   ...hotlines.matchAll(/number:\s*'([^']+)',\s*tel:\s*'([^']+)'/g),
 ];
-if (pairs.length === 0) {
-  errors.push('hotlines.ts: no { number, tel } pairs found; check the regex.');
+// Every `tel:` must be in a pair the pattern can read; otherwise an entry
+// written in another shape (double quotes, `tel` first) is never checked.
+const telCount = [...hotlines.matchAll(/\btel:\s*['"`]/g)].length;
+if (pairs.length === 0 || pairs.length !== telCount) {
+  errors.push(
+    `hotlines.ts: checked ${pairs.length} of ${telCount} tel entries. Write ` +
+      "each as { number: '...', tel: '...' } (single quotes, number first) " +
+      'so this check can read it.'
+  );
 }
 for (const [, number, tel] of pairs) {
   if (number.replace(/\D/g, '') !== tel) {
@@ -34,8 +41,9 @@ for (const [, number, tel] of pairs) {
 
 // 2. No service guide may still be an upstream starter-kit page. The kit's
 //    sample LGU is Lapu-Lapu City; such files count as "written" guides and
-//    get promoted on the home hub.
-const TEMPLATE_LGU = /Lapu-?Lapu/i;
+//    get promoted on the home hub. Match the city only: Davao has its own
+//    Barangay Lapu-Lapu and Lapu-Lapu Street, which are real addresses.
+const TEMPLATE_LGU = /Lapu-?Lapu\s+City/i;
 const servicesDir = join(root, 'content/services');
 for (const category of readdirSync(servicesDir, { withFileTypes: true })) {
   if (!category.isDirectory()) continue;
@@ -45,8 +53,10 @@ for (const category of readdirSync(servicesDir, { withFileTypes: true })) {
     if (TEMPLATE_LGU.test(readFileSync(join(dir, file), 'utf8'))) {
       errors.push(
         `content/services/${category.name}/${file}: starter-kit template ` +
-          'content (mentions Lapu-Lapu City). Replace it with a Davao guide ' +
-          'or delete it so the page shows "Guide being written".'
+          "content (mentions Lapu-Lapu City, the kit's sample LGU). Rewrite " +
+          'it for Davao from a verified source, or delete the file so the ' +
+          'page shows "Guide being written". Davao places named Lapu-Lapu ' +
+          '(the barangay, the street) are fine.'
       );
     }
   }

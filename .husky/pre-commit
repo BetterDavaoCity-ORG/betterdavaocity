@@ -1,2 +1,2 @@
 npx lint-staged
-node scripts/check-tasks.js
+node scripts/check-tasks.js --staged

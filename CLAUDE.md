@@ -2,8 +2,11 @@
 
 ## Claude Code notes
 
-- Project permissions in `.claude/settings.json` deny `.env*` access,
-  force-pushes, pushes to `main` and the Vercel CLI. Don't work around them.
+- Project permissions in `.claude/settings.json` block the common ways of
+  reading `.env*` files, force-pushing, pushing to `main` and running the
+  Vercel CLI. They are a backstop, not a guarantee: other spellings can slip
+  past them, so follow the rules in `AGENTS.md` either way, and don't work
+  around them.
 - Reviews: use the `code-reviewer` agent (`.claude/agents/code-reviewer.md`)
   for a separate review before a pull request. Its reports go to
   `code-reviews/`, which is gitignored.

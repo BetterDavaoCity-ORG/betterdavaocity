@@ -33,7 +33,7 @@ loaded.
 | `src/data/`              | Category YAML, home data, `hotlines.ts`, `yamlLoader.ts` (all content access) |
 | `src/lib/`               | Markdown loading and rendering, search, guide summaries, thread colours       |
 | `content/`               | The site's content; see [content-system.md](content-system.md)                |
-| `scripts/`               | `check-content.js` and one-off asset generators (SVG skyline, map, mark)      |
+| `scripts/`               | `check-content.js`, `check-tasks.js`, `smoke-routes.mcp.js`, asset generators |
 
 ## Loading
 
@@ -53,9 +53,9 @@ loaded.
 ## UI primitives
 
 `src/components/ui/`: `Section`, `Heading`, `Text`, `PageHeader`,
-`SheetBand`, `RuledList`, `Breadcrumbs`, `ScrollToTop`, and `PhoneLines`
-(tappable `tel:` lists of `PhoneLine`s; pass `label` so screen readers can
-tell the links apart). Use these rather than raw HTML for consistency. Visual
+`SheetBand`, `RuledList`, `Breadcrumbs`, `ScrollToTop`, `ErrorBanner`,
+`ExternalLink`, and `PhoneLines` (tappable `tel:` lists of `PhoneLine`s; pass
+`label` so screen readers can tell the links apart). Use these rather than raw HTML for consistency. Visual
 rules are in [`DESIGN.md`](../DESIGN.md).
 
 If Lucide icons return, import each by name; never `import * as`, which

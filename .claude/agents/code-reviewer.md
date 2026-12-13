@@ -63,7 +63,7 @@ AI agents that write content are asked to log their sources (see `AGENTS.md`). T
 <!-- Maintainers: list the official domains for your city/country here so the agent knows where to look. -->
 - Official city website: `<https://davaocity.gov.ph>`
 - National portal: `<https://www.gov.ph>`
-- Other agencies: `<...>`
+- Other agencies: the agency's own `*.gov.ph` site, as logged in `docs/data-sources.md`
 
 ---
 
@@ -114,7 +114,7 @@ git diff --name-only
 
 Classify every changed file as one of:
 
-- **Content** — markdown/MDX, CMS entries, JSON/YAML data files, `*.ts` data modules (e.g. `src/data/services.ts`), i18n/translation files, seed data, PDFs/images that contain text, **and any `.tsx` component with hard-coded user-facing text** (JSX strings, `alt`, `title`, `aria-label`, `placeholder` props, `href="tel:…"`/`mailto:` links).
+- **Content** — markdown/MDX, CMS entries, JSON/YAML data files, `*.ts` data modules (e.g. `src/data/hotlines.ts`), i18n/translation files, seed data, PDFs/images that contain text, **and any `.tsx` component with hard-coded user-facing text** (JSX strings, `alt`, `title`, `aria-label`, `placeholder` props, `href="tel:…"`/`mailto:` links).
 - **Code** — React components' logic, hooks, utilities, types, Tailwind/config, tests.
 
 A single `.tsx` file is often both — review its text as content and its logic as code.
@@ -217,7 +217,7 @@ Follow the project's existing conventions first; these are what to look for:
   interface ServiceInfo { /* ...fields... */ sources: Source[]; lastVerified: string; jurisdiction: string }
   ```
   If the project has such a type, `sources` and `lastVerified` must be required (not optional `?`) and populated. New fact fields added without sources are a High issue.
-- **Type safety:** no `any`, unchecked `as` casts, or `@ts-ignore` hiding bad data shapes; `npx tsc --noEmit` should pass.
+- **Type safety:** no `any`, unchecked `as` casts, or `@ts-ignore` hiding bad data shapes; `npm run typecheck` should pass (the root `tsconfig.json` has `"files": []`, so `npx tsc --noEmit` checks nothing).
 - **Rendering external/CMS content:** `dangerouslySetInnerHTML` with unsanitized content is Critical (XSS). Prefer a sanitizer (e.g. DOMPurify) or a markdown renderer.
 - **External links:** official links opened in a new tab use `target="_blank" rel="noopener noreferrer"`; `tel:` and `mailto:` values match the verified number/email exactly.
 - **Data fetching:** loading, error, and empty states are handled — a failed fetch must never show stale or default/placeholder values as if they were real.

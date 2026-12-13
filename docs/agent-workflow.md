@@ -12,6 +12,8 @@ remembers nothing) can pick up where this one stopped.
   steps.
   - **Agents only change `status`.** Never delete a task or reword its
     description or verification; `npm run check:tasks` fails if you do.
+    The pre-commit hook checks the staged copy, and CI compares the pull
+    request with its base branch, so `--no-verify` doesn't get past it.
   - Add new tasks at the end, with `status: "failing"`.
   - A task is `passing` only once you have done every verification step
     yourself in this session.

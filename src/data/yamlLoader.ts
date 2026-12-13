@@ -314,6 +314,11 @@ const officePages = new Set(
 
 let officeDirectory: OfficeDirectory | undefined;
 
+/** Drops rows marked `hidden: true`; they stay in the YAML but are not listed. */
+export function visibleOffices(pages: OfficeEntry[]): OfficeEntry[] {
+  return pages.filter(page => !page.hidden);
+}
+
 /** The office directory, with hidden rows dropped. */
 export function getOffices(): OfficeDirectory {
   if (!officeDirectory) {
@@ -331,7 +336,7 @@ export function getOffices(): OfficeDirectory {
     officeDirectory = {
       ...data,
       sources: data.sources ?? [],
-      pages: (data.pages ?? []).filter(page => !page.hidden),
+      pages: visibleOffices(data.pages ?? []),
     };
   }
   return officeDirectory;
