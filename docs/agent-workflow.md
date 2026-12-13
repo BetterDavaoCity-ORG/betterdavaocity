@@ -1,40 +1,33 @@
 # Agent workflow
 
-How an AI agent works through a session here, so the next session (which
-remembers nothing) can pick up where this one stopped.
+How an AI agent works through a session here.
 
-## State files
+## Where state lives
 
-- [`progress.md`](progress.md): a running log, newest first. What was done,
-  what was verified, what is blocked, and what to do next.
-- [`tasks.json`](tasks.json): the task list. Each task has an `id`, a
-  `description`, a `status` (`failing` or `passing`) and `verification`
-  steps.
-  - **Agents only change `status`.** Never delete a task or reword its
-    description or verification; `npm run check:tasks` fails if you do.
-    The pre-commit hook checks the staged copy, and CI compares the pull
-    request with its base branch, so `--no-verify` doesn't get past it.
-  - Add new tasks at the end, with `status: "failing"`.
-  - A task is `passing` only once you have done every verification step
-    yourself in this session.
+There are no state files in the repo. Each session starts from git and
+GitHub:
+
+- **The task:** what the maintainer asked for, or a GitHub issue.
+- **What was done and why:** commit messages and `git log`.
+- **How it was verified, and what's next or blocked:** the pull request
+  description, or a comment on the issue.
 
 ## Session protocol
 
-1. **Orient.** Read `AGENTS.md`, the top entry of `progress.md` and the
-   `failing` tasks in `tasks.json`. Run `git status` and look at the last
-   ten commits.
+1. **Orient.** Read `AGENTS.md` and the issue or request. Run
+   `git status` and look at the last ten commits.
 2. **Baseline.** Run `npm run check`. If it fails before you have changed
    anything, fixing that is the task.
 3. **Smoke test** (below) when the session touches pages or content.
-4. **Pick ONE task**: a `failing` task, or what the maintainer asked for.
-   Don't start a second until the first is passing or written up as
-   blocked.
+4. **Do ONE task**: what the maintainer asked for. Don't start a second
+   until the first is done or written up as blocked.
 5. **Implement** the smallest change that does it, on a branch off `main`.
-6. **Verify end to end:** `npm run check`, the task's `verification` steps,
-   and the changed pages in a browser. Then run
+6. **Verify end to end:** `npm run check`, any checks the task or issue
+   names, and the changed pages in a browser. Then run
    [review-checklist.md](review-checklist.md) against your own diff.
-7. **Record.** Set the task's `status`, and add a `progress.md` entry: date,
-   task id, what changed, how you verified it, and what's next or blocked.
+7. **Record.** Write what changed, how you verified it, and what's next or
+   blocked in the pull request description (or, before there is one, in
+   your report to the maintainer).
 8. **Commit** only after the maintainer says yes, with a Conventional
    Commit message that says why.
 
@@ -69,6 +62,6 @@ For a pull request, repeat the routes you touched on the Vercel preview URL.
 
 - A check fails: read the message; it says how to fix the problem.
 - You made a mistake that a check could have caught: add the check (see
-  "When you make a mistake, add a rule" in `AGENTS.md`), and note it in
-  `progress.md`.
+  "When you make a mistake, add a rule" in `AGENTS.md`), and say so in
+  the pull request description.
 - You are unsure whether a change alters product behaviour: stop and ask.

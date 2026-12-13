@@ -1,7 +1,5 @@
-# Runs the same gate as `npm run check` locally: lint, format check, the
-# task-list guard, unit tests, content checks, type check and production
-# build. On pull requests it also checks docs/tasks.json against the base
-# branch, which catches edits committed with --no-verify. If it fails, run
+# Runs the same gate as `npm run check` locally: lint, format check, unit
+# tests, content checks, type check and production build. If it fails, run
 # `npm run check` on your machine and fix what it reports.
 name: Check
 
@@ -23,17 +21,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          # Full history, so the task-list guard can find the merge base.
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Task list unchanged except status (vs the PR's base branch)
-        if: github.event_name == 'pull_request'
-        run: node scripts/check-tasks.js --base "origin/$BASE_REF"
-        env:
-          BASE_REF: ${{ github.base_ref }}

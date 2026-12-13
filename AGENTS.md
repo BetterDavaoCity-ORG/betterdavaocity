@@ -39,7 +39,7 @@ request (`.github/workflows/check.yml`).
 ## Read before you work
 
 - [docs/agent-workflow.md](docs/agent-workflow.md): the session protocol,
-  progress file, task list and browser smoke routes.
+  where state lives and browser smoke routes.
 - [docs/architecture.md](docs/architecture.md): routing, loading, UI
   primitives, language, environment, code style.
 - [docs/content-system.md](docs/content-system.md): how content is wired and
