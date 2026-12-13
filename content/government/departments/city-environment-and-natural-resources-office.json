@@ -1,0 +1,55 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "CENRO Motorpool, Brgy. Maa, Talomo District, Davao City",
+        "map": "https://www.google.com/maps/place/CENRO-Davao/@7.0959704,125.57832,18.5z/data=!4m6!3m5!1s0x32f96d27bcffffff:0x4bda6ea491314f23!8m2!3d7.0963482!4d125.5786093!16s%2Fg%2F11kj9096g3"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "city_enro@davaocity.gov.ph",
+        "href": "mailto:city_enro@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/cenrodavaocity",
+        "href": "https://www.facebook.com/cenrodavaocity"
+      }
+    ],
+    "source": {
+      "label": "City Environment and Natural Resources Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/city-environment-and-natural-resources-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "garbage-waste-disposal",
+      "slug": "check-garbage-collection-schedules-and-request-pickup"
+    },
+    {
+      "category": "garbage-waste-disposal",
+      "slug": "learn-proper-waste-segregation-and-disposal-methods"
+    },
+    {
+      "category": "garbage-waste-disposal",
+      "slug": "request-special-waste-collection-hazardous-materials-electronics"
+    },
+    {
+      "category": "garbage-waste-disposal",
+      "slug": "report-illegal-dumping-or-waste-management-violations"
+    },
+    {
+      "category": "environment",
+      "slug": "join-clean-up-drives-and-tree-planting-activities"
+    },
+    {
+      "category": "environment",
+      "slug": "report-illegal-logging-quarrying-or-fishing"
+    }
+  ]
+}

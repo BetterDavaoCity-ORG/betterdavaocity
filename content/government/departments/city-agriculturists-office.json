@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "City Hall Annex Building, Davao City",
+        "map": "Davao City Hall Annex Building"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "agri@davaocity.gov.ph",
+        "href": "mailto:agri@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/cityagridavao",
+        "href": "https://www.facebook.com/cityagridavao/"
+      }
+    ],
+    "source": {
+      "label": "City Agriculturist Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "agriculture-fisheries",
+      "slug": "ask-for-free-seeds-seedlings-fertilizers-or-fingerlings"
+    },
+    {
+      "category": "agriculture-fisheries",
+      "slug": "attend-farming-or-fishing-training"
+    },
+    {
+      "category": "agriculture-fisheries",
+      "slug": "borrow-farm-tools-or-equipment-from-the-lgu"
+    }
+  ]
+}

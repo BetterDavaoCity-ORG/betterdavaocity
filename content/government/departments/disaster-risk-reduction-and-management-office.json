@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Central 911 Compound, Daang Patnubay, Sandawa, Matina, Davao City",
+        "map": "Davao City Disaster Risk Reduction and Management Office"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM (office transactions; for emergencies, call 911)"
+      },
+      {
+        "label": "Email",
+        "value": "cdrrmo@davaocity.gov.ph",
+        "href": "mailto:cdrrmo@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/DavaoDRRMO",
+        "href": "https://www.facebook.com/DavaoDRRMO"
+      }
+    ],
+    "source": {
+      "label": "Disaster Risk Reduction and Management Office, City Government of Davao",
+      "url": "https://www.davaocity.gov.ph/departments/social-services/cmo-disaster-council/"
+    }
+  },
+  "services": [
+    {
+      "category": "disaster-preparedness",
+      "slug": "access-disaster-preparedness-information-and-early-warning-systems"
+    },
+    {
+      "category": "disaster-preparedness",
+      "slug": "join-disaster-drills-and-evacuation-planning"
+    },
+    {
+      "category": "disaster-preparedness",
+      "slug": "learn-about-emergency-response-procedures-and-evacuation-routes"
+    }
+  ]
+}

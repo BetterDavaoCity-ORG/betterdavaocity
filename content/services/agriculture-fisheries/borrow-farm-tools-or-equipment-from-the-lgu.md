@@ -85,9 +85,9 @@ After the site validation, the CAgrO gives you the checklist for the next stage.
 ## Contact
 
 - **City Agriculturist's Office (CAgrO)**
-  4th Floor, City Hall Annex Building, A. Pichon St., Davao City. Open 8:00 AM – 5:00 PM.
+  City Hall Annex Building, Davao City. Open 8:00 AM – 5:00 PM.
   Phone: (082) 228-6582 or (082) 241-1000 local 359/360
-  Email: agri@davaocity.gov.ph or agriculture.davaocity@gmail.com
+  Email: agri@davaocity.gov.ph
 
 ---
 

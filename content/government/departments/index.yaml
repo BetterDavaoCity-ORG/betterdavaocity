@@ -12,7 +12,9 @@
 # - `phones` uses the (082) area code and E.164 `tel`, like officials.json.
 # - `heads` copies the Directory's name and designation. Left out where the
 #   Directory and the office's own City page name different people (listed
-#   under "Needs verification" in docs/data-sources.md).
+#   under "Needs verification" in docs/data-sources.md), unless dated City
+#   news settles which one is current; each such exception says so in a
+#   comment on its entry.
 # - `aliases` holds other names for the same office, matched by search.
 # - `topic` is a service-category slug from src/data/services.yaml; set only
 #   when the office's work matches that topic.
@@ -258,6 +260,8 @@ pages:
     aliases: ['Disaster Risk Reduction and Management Office']
     group: 'safety'
     topic: 'disaster-preparedness'
+    description: 'Plans and coordinates disaster preparedness and response, with Central 911 as one of its divisions, and trains communities through drills and seminars.'
+    officePage: 'https://www.davaocity.gov.ph/departments/social-services/cmo-disaster-council/'
     heads:
       - name: 'LtCol. Alfredo D. Baloran (Ret)'
         position: 'Department Head II'
@@ -347,8 +351,16 @@ pages:
   # ------------------------------------------------------------- livelihood
   - name: "City Agriculturist's Office"
     slug: 'city-agriculturists-office'
+    acronym: 'CAgrO'
     group: 'livelihood'
     topic: 'agriculture-fisheries'
+    description: 'Helps farmers and fisherfolk with seeds and fingerlings, training, fishing licenses, boat registration, and farm machinery and irrigation.'
+    officePage: 'https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/'
+    # Exception to the `heads` rule above: the office's City page still names
+    # Mr. Leo Brian D. Leuterio, its head from 2016, but dated City news from
+    # 2025 and 2026 names Antonio Obsioma as officer-in-charge ("Dr. Antonio
+    # Obsioma" in April 2026), so `heads` keeps the Directory's entry. The
+    # Directory's "Mr." is unconfirmed (see docs/data-sources.md).
     heads:
       - name: 'Mr. Antonio R. Obsioma'
         position: 'Acting Department Head'
@@ -357,6 +369,9 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 359 or 360'
+      # From the office's City page ("(082) 228-6582"), not the Directory.
+      - display: '(082) 228-6582'
+        tel: '+63822286582'
 
   - name: "City Veterinarian's Office"
     slug: 'city-veterinarians-office'
@@ -379,6 +394,7 @@ pages:
     acronym: 'CENRO'
     group: 'livelihood'
     topic: 'environment'
+    description: 'Collects garbage, issues Solid Waste Management Certificates and quarry permits, and looks after parks, trees and watersheds.'
     officePage: 'https://davaocity.gov.ph/city-environment-and-natural-resources-office/'
     heads:
       - name: 'Ms. Dolores B. Remojo'
@@ -387,6 +403,10 @@ pages:
     phones:
       - display: '(082) 227-2655'
         tel: '+63822272655'
+      # From the office's City page ("(082) 227-2655 / (082) 244-0094"), not
+      # the Directory. Its fax line, (082) 287-4990, is left out.
+      - display: '(082) 244-0094'
+        tel: '+63822440094'
 
   - name: 'City Cooperative Development Office'
     slug: 'city-cooperative-development-office'
