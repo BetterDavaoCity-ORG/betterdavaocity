@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../hooks/useTranslation';
 import PageHeader from '../ui/PageHeader';
 import SheetBand from '../ui/SheetBand';
 import {
@@ -29,7 +29,7 @@ const EVENT_KEYS = [
  * year as a mono date column, the source at the foot of the sheet.
  */
 export default function HistorySection() {
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
 
   return (
     <div className="site-container py-6 md:py-10">

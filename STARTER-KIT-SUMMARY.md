@@ -203,7 +203,7 @@ betterlocalgov/
 - **Styling**: Tailwind CSS v4 + @bettergov/kapwa
 - **Build Tool**: Vite
 - **Content**: YAML + Markdown
-- **Internationalization**: i18next
+- **Localization**: Bundled `common.json` lookup (`src/hooks/useTranslation.ts`); i18next can be re-added behind the same `t()` keys for additional languages
 - **Routing**: React Router
 - **Icons**: Lucide React
 

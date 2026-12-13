@@ -1,6 +1,4 @@
 import { lazy, Suspense } from 'react';
-import { NuqsAdapter } from 'nuqs/adapters/react';
-import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import BetaBanner from './components/layout/BetaBanner';
@@ -56,34 +54,30 @@ function PageFallback() {
 
 function App() {
   return (
-    <HelmetProvider>
-      <Router>
-        <NuqsAdapter>
-          <div className="min-h-screen flex flex-col">
-            <a
-              href="#main"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-3 focus:rounded-lg focus:bg-white focus:text-primary-700 focus:font-semibold focus:shadow-lg"
-            >
-              Skip to main content
-            </a>
-            <Navbar />
-            <BetaBanner />
-            <ScrollToTop />
-            <main
-              id="main"
-              tabIndex={-1}
-              className="flex-grow flex flex-col focus:outline-none"
-            >
-              <Suspense fallback={<PageFallback />}>
-                <AppRoutes />
-              </Suspense>
-            </main>
-            <Footer />
-          </div>
-          <SiteInsights routes={routes} />
-        </NuqsAdapter>
-      </Router>
-    </HelmetProvider>
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-3 focus:rounded-lg focus:bg-white focus:text-primary-700 focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <Navbar />
+        <BetaBanner />
+        <ScrollToTop />
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex-grow flex flex-col focus:outline-none"
+        >
+          <Suspense fallback={<PageFallback />}>
+            <AppRoutes />
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+      <SiteInsights routes={routes} />
+    </Router>
   );
 }
 

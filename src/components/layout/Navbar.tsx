@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Menu, ChevronDown, Phone, ArrowRight, Search } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../../hooks/useTranslation';
 import { mainNavigation } from '../../data/navigation';
 import { NAVBAR_HOTLINES as HOTLINES } from '../../data/hotlines';
 import InfoStrip from './InfoStrip';
@@ -26,7 +26,7 @@ const Navbar: React.FC = () => {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  const { t } = useTranslation('common');
+  const { t } = useTranslation();
 
   // Close the menus whenever the page changes, including with Back.
   useEffect(() => {
