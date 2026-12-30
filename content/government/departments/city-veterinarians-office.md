@@ -9,7 +9,7 @@ The City Veterinarian's Office (CVO) looks after the health of the city's animal
 - Free anti-rabies vaccination for dogs and cats at least 3 months old and apparently healthy, in all barangay districts
 - Neutering of male dogs and cats 6 months and older, through the district offices
 - Impounding of stray animals, on request, to help control rabies
-- Release of impounded animals to their owners at the City Pound, Purok 3-A Cogon, Brgy. Malagos, Baguio District
+- Release of impounded animals to their owners at the City Pound, Purok 3-A, Cogon, Brgy. Malagos
 
 **Animal health**
 
@@ -34,4 +34,4 @@ The City Veterinarian's Office (CVO) looks after the health of the city's animal
 
 ---
 
-_Sources: [City Veterinarian's Office](https://davaocity.gov.ph/city-veterinarians-office/) page and the [Citizen's Charter, Revised, Volume II (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Government of Davao. Last verified: 2026-12-14._
+_Sources: [City Veterinarian's Office](https://davaocity.gov.ph/city-veterinarians-office/) page and the [Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Veterinarian's Office services (pp. 221-234), City Government of Davao. Last verified: 2026-12-29._

@@ -16,6 +16,11 @@ Barangay requirements and fees are set by each barangay. Ask your Barangay Hall 
 
 Which list to follow depends on how you apply.
 
+Online or onsite, the Business Bureau first does a **pre-assessment** of your documents to check you meet the regulatory offices' requirements. For a new permit, the 2026 Citizen's Charter asks for two more documents at pre-assessment:
+
+- **Fire Safety Inspection Certificate (FSIC) for the Occupancy Permit**, valid in the last 9 months, from the Bureau of Fire Protection
+- **Affidavit of Undertaking** that no substantial changes were made to the building (notarized)
+
 ### If you apply online
 
 Upload these on the [Online BPLS](https://appbts.davaocity.gov.ph/):
@@ -38,17 +43,17 @@ You can also attach additional documents if the Business Bureau asks for them.
 
 ### If you apply onsite at the Business Bureau
 
-The 2024 Citizen's Charter lists these documents for a **new** permit:
+The 2026 Citizen's Charter lists these documents for a **new** permit:
 
-- Notarized Unified Application Form (from the Business Bureau, busbureau.davaocity.gov.ph or the Online BPLS)
-- Sketch of the business location
+- Filled-out Unified Application Form (from the Business Bureau, busbureau.davaocity.gov.ph or the Online BPLS)
+- Sketch or Google map of the business location, with pictures of the premises
 - Certified list of employees, or a certification of no employees (notarized)
 - DTI registration (sole proprietorship); SEC registration and Articles of Incorporation (partnership or corporation); CDA certificate (cooperative); DOLE/POEA or DHSUD registration, if applicable
 - Special Power of Attorney, partnership resolution, or secretary's certificate or board resolution, if someone represents you
 - Valid IDs of the owner, representative or corporate secretary
 - Contract of lease with proof of ownership by the lessor, or proof of ownership if the location is yours, or the owner's consent
-- OR/CR of delivery vehicles, if any
-- **Valid Fire Safety Inspection Certificate** from the Bureau of Fire Protection
+- OR/CR of delivery vehicles, if any, and the owner's consent if a vehicle isn't yours
+- **Valid Fire Safety Inspection Certificate for Business** from the Bureau of Fire Protection
 - Other requirements depending on your business activity (such as a PRC license, a DTI accreditation, or an FDA license). The charter lists the required documents for specific business lines.
 
 **Validity:** a Business Permit is valid for not more than one year and expires on **December 31** of the year of issuance.
@@ -64,7 +69,7 @@ The 2024 Citizen's Charter lists these documents for a **new** permit:
 6. **Monitor your application** using Permit Tracking on the portal.
 7. **Print your Mayor's Permit** from the portal, or through the link sent to your email.
 
-The 2024 Citizen's Charter puts the Business Bureau's own processing at about **2 hours 10 minutes** for an online application and **2 hours 30 minutes** onsite. Pre-assessment takes about 10 minutes. This does not include the time the regulatory offices take to approve your application or the time you spend paying at the City Treasurer's Office. After approval and payment, you claim your **Business Identification Plate and Sticker** at the Business Bureau office. If you apply onsite, submit your documents and application form at the Bureau and receive a Control Number form with a QR code to follow the updates from the regulatory offices.
+The 2026 Citizen's Charter puts the Business Bureau's own processing at about **1 hour 9 minutes** for an online application and **2 hours 19 minutes** onsite. Pre-assessment is a separate step before that and takes about 20 minutes, online or onsite. This does not include the time the regulatory offices take to approve your application or the time you spend paying at the City Treasurer's Office. After approval and payment, you claim your **Business Identification Plate and Sticker** at the Business Bureau office. If you apply onsite, submit your documents and application form at the Bureau and receive a Control Number form with a QR code to follow the updates from the regulatory offices.
 
 ---
 
@@ -89,7 +94,7 @@ The 2024 Citizen's Charter puts the Business Bureau's own processing at about **
 
 Banks pay ₱5,000 (rural, thrift and savings), ₱8,000 (commercial, industrial and development) or ₱10,000 (universal).
 
-**Regulatory fees** are assessed at the City Treasurer's Office. Examples from the 2024 Citizen's Charter:
+**Regulatory fees** are assessed at the City Treasurer's Office. Examples from the 2026 Citizen's Charter:
 
 - Occupational permit: ₱125 per employee
 - Sanitary permit: ₱200; sanitary inspection: ₱200 per line of business
@@ -115,4 +120,4 @@ An amendment to a business permit (for example a change of address or an additio
 
 ---
 
-_Sources: [Online Business Permit Licensing System](https://appbts.davaocity.gov.ph/); [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), Business Bureau and CENRO sections; [Business Bureau](https://www.davaocity.gov.ph/?p=1391) and [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/) pages. Last verified: 2026-11-23._
+_Sources: [Online Business Permit Licensing System](https://appbts.davaocity.gov.ph/); [City Government of Davao Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Business Bureau and CENRO sections; [Business Bureau](https://www.davaocity.gov.ph/?p=1391) and [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/) pages. Last verified: 2026-12-29._

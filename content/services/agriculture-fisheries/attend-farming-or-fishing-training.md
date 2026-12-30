@@ -42,7 +42,9 @@ The CAgrO issues licenses and permits under the city's Comprehensive Fisheries O
 - The accomplished registration form
 - Proof that you are in the Registry of Fisherfolk
 - Certificate of Boat Ownership (from the barangay hall)
+- Color Coding Compliance Certification (from the CAgrO)
 - Fishing Vessel Clearance Certificate (from the PNP-Maritime)
+- Your previous Certificate of Registration (original), if you are renewing
 
 **Municipal fisheries license** (for operators of fish cages, fish corrals, shallow fish shelters and seaweed farms in Davao City waters). The CAgrO inspects the site first. Bring:
 
@@ -74,4 +76,4 @@ Fees: fish cages ₱1,000.00 per 100 sq.m. or fraction; seaweed farming ₱20.00
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Agriculturist's Office services, pp. 122-123, 129-146, 149-157 and 163-165; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news on onsite fishing license drives, [January 2025](https://davaocity.gov.ph/agriculture/cagro-fishing-license-boat-registration-continues/) and [February 2026](https://davaocity.gov.ph/agriculture/davao-city-urges-fisherfolk-to-secure-licenses/). Last verified: 2026-12-09._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Agriculturist's Office services, pp. 140-202; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news on onsite fishing license drives, [January 2025](https://davaocity.gov.ph/agriculture/cagro-fishing-license-boat-registration-continues/) and [February 2026](https://davaocity.gov.ph/agriculture/davao-city-urges-fisherfolk-to-secure-licenses/). Last verified: 2026-12-29._

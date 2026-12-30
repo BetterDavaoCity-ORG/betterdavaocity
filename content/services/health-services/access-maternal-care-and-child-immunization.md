@@ -28,7 +28,7 @@ The **City Health Office (CHO)** provides **prenatal and post-partum care**, **i
 2. Bring your child's immunization record, if you have one.
 3. Ask staff for the schedule of prenatal and immunization services at that center.
 
-The CHO's published pages and the 2024 Citizen's Charter do not list per-center schedules or requirements for prenatal care or immunization, so confirm them with your health center.
+The CHO's published pages and the 2026 Citizen's Charter do not list per-center schedules or requirements for prenatal care or immunization, so confirm them with your health center.
 
 ---
 
@@ -41,4 +41,4 @@ The CHO's published pages and the 2024 Citizen's Charter do not list per-center 
 
 ---
 
-_Sources: [City Health Office department page](https://davaocity.gov.ph/departments/social-services/city-health-office/); [City Government of Davao Citizen's Charter, Volume I (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf) (City Health Office services); [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf) (office directory); City Government of Davao news on the [CHO immunization campaign, April 2026](https://davaocity.gov.ph/health/cho-boosts-immunization-campaign/) and the [Buntis Congress, June 2026](https://davaocity.gov.ph/health/buntis-congress-boosts-maternal-healthcare/). Last verified: 2026-11-28._
+_Sources: [City Health Office department page](https://davaocity.gov.ph/departments/social-services/city-health-office/); [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/): Volume I (City Health Office services, pp. 562-594) and Volume II (office directory, p. 706); City Government of Davao news on the [CHO immunization campaign, April 2026](https://davaocity.gov.ph/health/cho-boosts-immunization-campaign/) and the [Buntis Congress, June 2026](https://davaocity.gov.ph/health/buntis-congress-boosts-maternal-healthcare/). Last verified: 2026-12-29._

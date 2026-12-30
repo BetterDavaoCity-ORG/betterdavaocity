@@ -26,11 +26,18 @@ OSCA checks each senior's address, voter registration and IDs before adding them
 
 - Application form (from the Officer of the Day at OSCA)
 - Proof of age: one photocopy of a birth certificate, baptismal certificate, marriage certificate, voter's certification, passport, SSS/UMID, postal ID, driver's license, PhilHealth ID, PRC card or TIN card
-- One barangay certification of Davao City residency
+- One barangay certification of residency that shows your voter's precinct number. You must be a registered voter of Davao City.
 - Two 1x1 pictures
 - An authorization letter and valid ID, if a spouse, child or next of kin processes it for you
 
-**Death benefit:** the 2024 Citizen's Charter describes it as financial assistance of "not more than Php5,000.00 granted to the family/benefactor of the senior citizens, who is not a member of SSS/GSIS/PVAO". The CSWDO assesses whether the claimant qualifies (the 2022 Citizen's Charter described it as for the family of an indigent senior). File at the CSWDO district office with the death certificate, the senior's OSCA ID or another valid government ID, and proof of relationship (a marriage contract for a surviving spouse, or a birth certificate or barangay certification for next of kin).
+**Death benefit:** the 2026 Citizen's Charter describes it as financial assistance of "not more than Php 5,000.00 granted to the family/benefactor of the senior citizens". It is for the family or benefactor of a senior who was not a member of SSS, GSIS or PVAO and had no life insurance. The CSWDO assesses whether the claimant qualifies. File at the CSWDO district office with:
+
+- Certified true copy of the death certificate (1 original, 2 photocopies)
+- Photocopy of the senior's OSCA ID or another valid government ID, and a valid government ID of the benefactor (3 copies)
+- Proof of relationship: a certified true copy of the marriage contract for a surviving spouse, or a record such as a birth certificate showing your relationship to the senior (1 original, 2 photocopies)
+- Barangay certification of residency of the senior and the benefactor (1 original, 2 photocopies)
+
+The charter lists about 7 days and 6 hours of processing.
 
 **OSCA contact:** ground floor, Legislative Building, Sangguniang Panlungsod, Magallanes St. Phone (082) 222-8061 or (082) 241-1000 local 394. Email osca@davaocity.gov.ph.
 
@@ -56,16 +63,16 @@ Under Executive Order No. 25, Series of 2024 (the implementing rules of the city
 
 Submit them at your **nearest CSWDO district office**. The CSWDO passes on payout schedules and other information through the city's organized solo parent groups. Solo parents can also ask for **Assistance to Individuals in Crisis Situation (AICS)**, and the CSWDO offers capability-building programs and sociocultural and psychosocial support.
 
-**Solo Parent ID** (CSWDO district office). The ID is **free**, and the 2024 Citizen's Charter lists about **7 days** to process, including a Solo Parent Orientation. The documents depend on why you are a solo parent. Everyone submits the child's **birth certificate** and a **sworn affidavit** that you are not cohabiting with a partner or co-parent and have sole parental care and support of the child. For the yearly renewal of the ID or booklet, you submit a new affidavit (and, in some categories, updated supporting documents). Examples:
+**Solo Parent ID** (CSWDO district office). The ID is **free**, and the 2026 Citizen's Charter lists about **7 days and 1 hour** to process, including a Solo Parent Orientation. The documents depend on why you are a solo parent. Everyone submits the child's **birth certificate** and a **sworn affidavit** that you are not cohabiting with a partner or co-parent and have sole parental care and support of the child. For the yearly renewal of the ID or booklet, you submit a new affidavit (and, in some categories, updated supporting documents). Examples:
 
 - **Death of spouse:** marriage certificate and death certificate
 - **Unmarried parent:** CENOMAR and an affidavit from a barangay official that you live in the barangay and the children are in your care
 - **Abandonment:** marriage certificate, an affidavit of two disinterested persons, and a police or barangay record
 - **Spouse in detention:** marriage certificate and a certificate of detention from the BJMP (Bureau of Jail Management and Penology), police or court
-- **Spouse incapacitated:** marriage certificate and a medical record or abstract issued not more than three months before you apply
+- **Spouse incapacitated:** marriage certificate or affidavit of cohabitation, and a medical record or abstract issued not more than three months before you apply
 - **Separation, annulment, or OFW family:** the matching court decree or OFW documents (Overseas Employment Certificate and passport stamps)
 
-To receive the subsidy and discounts, the charter also asks for one of these: an affidavit of no employment, an Income Tax Return, a social case study from the DSWD or CSWDO, or other verifiable proof of income.
+To receive the subsidy and discounts, the charter also asks for one of these: an affidavit of no employment, an Income Tax Return (if you are employed), a social case study from the CSWDO, or other verifiable proof of income.
 
 ---
 
@@ -88,13 +95,12 @@ City Ordinance No. 049-25 (approved November 25, 2025) grants **₱1,500 a year*
 - **Skills training:** the CSWDO's PWD Welfare Program provides capacity-building skills training for PWDs.
 - **Where to go:** PDAO, CSWDO Annex, City Hall Building. Phone 0952-599-7710 (Globe) or 0962-505-8784 (Smart), or the Persons with Disability Affairs Office – Davao City Facebook page.
 
-**How to get a PWD ID.** Apply at your **CSWDO district office** (for PWDs residing in Davao City). The district office forwards your application to the PDAO, which prepares the ID. The ID is **free**, and the 2024 Citizen's Charter lists about **7 days** to process. Bring:
+**How to get a PWD ID.** The ID is for PWDs residing in Davao City. Apply with the **CSWDO**; the PDAO reviews your documents, interviews you and prepares the ID. The ID is **free**. The 2026 Citizen's Charter does not print a total processing time; its steps add up to about 1 day and 8 hours. Bring:
 
 1. Barangay certification of residency
 2. Certificate of Disability confirmed or signed by a government or private physician (from the City Health Office, a district health center, your attending physician or the Southern Philippines Medical Center)
-3. Medical certificate
-4. Recent 1x1 ID picture
-5. PWD application form (from the CSWDO district office or at pwd.doh.gov.ph)
+3. Two recent 1x1 ID pictures
+4. PWD application form (from the CSWDO district office or at pwd.doh.gov.ph)
 
 ---
 
@@ -105,4 +111,4 @@ Phone: (082) 225-0417, 227-1617 or 295-3500. Email: cswdo@davaocity.gov.ph.
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf); [2022 Citizen's Charter Handbook](https://www.davaocity.gov.ph/wp-content/uploads/2022/04/The-City-Government-of-Davao-Citizens-Charter-Handbook-1-compressed.pdf); City Government of Davao news: [OSCA on the 2026 annual aid](https://davaocity.gov.ph/social-services/osca-says-200k-seniors-to-get-annual-aid/), [senior subsidies, April 2025](https://www.davaocity.gov.ph/?p=19398), [expanded centenarian subsidy, July 2025](https://www.davaocity.gov.ph/?p=20462), [centenarian ordinance IRR](https://www.davaocity.gov.ph/?p=7317), [solo parent subsidies, May 2025](https://davaocity.gov.ph/social-services/cswdo-continues-giving-subsidies-to-4k-solo-parents/), [PDAO services, March 2025](https://www.davaocity.gov.ph/?p=19125), [IRR for the PWD aid ordinance](https://davaocity.gov.ph/local-government/davao-city-issues-irr-for-pwd-aid-ordinance/), [free movies for PWDs](https://davaocity.gov.ph/social-services/sp-grants-free-movie-access-to-pwds/) and [NCCC cinema agreement](https://davaocity.gov.ph/local-government/sp-authorizes-city-to-sign-a-moa-expanding-free-cinema-areas-for-pwds/); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); [OSCA department page](https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/). Last verified: 2026-11-23._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Volume II (CSWDO: Death Benefit Assistance, pp. 14-16, Solo Parent ID and subsidy, pp. 28-36, PWD ID, pp. 44-45; OSCA, pp. 609-616); [2022 Citizen's Charter Handbook](https://www.davaocity.gov.ph/wp-content/uploads/2022/04/The-City-Government-of-Davao-Citizens-Charter-Handbook-1-compressed.pdf); City Government of Davao news: [OSCA on the 2026 annual aid](https://davaocity.gov.ph/social-services/osca-says-200k-seniors-to-get-annual-aid/), [senior subsidies, April 2025](https://www.davaocity.gov.ph/?p=19398), [expanded centenarian subsidy, July 2025](https://www.davaocity.gov.ph/?p=20462), [centenarian ordinance IRR](https://www.davaocity.gov.ph/?p=7317), [solo parent subsidies, May 2025](https://davaocity.gov.ph/social-services/cswdo-continues-giving-subsidies-to-4k-solo-parents/), [PDAO services, March 2025](https://www.davaocity.gov.ph/?p=19125), [IRR for the PWD aid ordinance](https://davaocity.gov.ph/local-government/davao-city-issues-irr-for-pwd-aid-ordinance/), [free movies for PWDs](https://davaocity.gov.ph/social-services/sp-grants-free-movie-access-to-pwds/) and [NCCC cinema agreement](https://davaocity.gov.ph/local-government/sp-authorizes-city-to-sign-a-moa-expanding-free-cinema-areas-for-pwds/); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); [OSCA department page](https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/). Last verified: 2026-12-29._

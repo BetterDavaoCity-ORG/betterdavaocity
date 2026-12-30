@@ -24,4 +24,4 @@ The City Engineer's Office is the City Government's engineering arm. It builds, 
 
 ---
 
-_Sources: [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/) page and the [Citizen's Charter, Revised, Volume I (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Government of Davao. Last verified: 2026-12-14._
+_Sources: [City Engineer's Office](https://davaocity.gov.ph/departments/infrastructure/city-engineers-office/) page and the [Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Engineer's Office services (pp. 492-531), City Government of Davao. Last verified: 2026-12-29._

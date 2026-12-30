@@ -3,28 +3,30 @@
 Where the facts shown to residents come from. Every factual claim on the site
 should trace back to an entry here.
 
-| Source                                                                                                                                                                                 | Publisher / author                                                   | Document date                                          | Type                                   | Supports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Last checked                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| [DAVAO: A BRIEF HISTORY (PDF)](https://davaocity.gov.ph/wp-content/uploads/2018/09/Davao-History.pdf)                                                                                  | Davao City Government; excerpts from Ernesto I. Corcino's manuscript | September 2018                                         | Official (city government website)     | Home page history timeline (`src/locales/en/common.json`, `history.*` keys)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 2026-11-17                                   |
-| [Standing Committees of the 21st City Council (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2025/07/21st-COUNCIL-STANDING-COMMITTEE-1.pdf)                                    | Office of the Sangguniang Panlungsod, Davao City                     | As of July 1, 2025                                     | Official (city government website)     | Councilor names in `content/government/officials/officials.json` (`councilDistricts`); committee chairs (`chairs` on each member) and `COMMITTEES_AS_OF`. The Vice Mayor's two chairs are left out: he held them as a councilor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 2026-12-05                                   |
-| [21st City Council of Davao, member list (image on "Listing of SP Members")](https://sp.davaocity.gov.ph/?page_id=13095)                                                               | Office of the Sangguniang Panlungsod, Davao City                     | As of September 15, 2025                               | Official (city council website)        | `councilDistricts` in `officials.json` (which district each councilor represents, the 1st District vacancy and name spellings; both official lists print "Myrna G. L' Dalodo-Ortiz", and the stray "L'" is left out on purpose because it is unclear what it stands for), `exOfficioMembers` (names, roles, dates assumed) and the council composition sentence in `officials.md`                                                                                                                                                                                                                                                                                                                                                             | 2026-12-05                                   |
-| [Updated Barangay Directory (PDF)](https://davaocity.gov.ph/wp-content/uploads/2025/02/Updated-Barangay-Directory.pdf)                                                                 | Davao City Government                                                | February 2025                                          | Official (city government website)     | `districtAreas` in `officials.json`: the 182 barangays grouped by congressional and administrative district (54 / 46 / 82). "Cat. Grande" and "Cat. Pequeno" written out as Catalunan Grande and Catalunan Pequeño                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-05                                   |
-| [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/)                                   | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `MAYOR`, `VICE_MAYOR`, `MAYOR_CONTACT` and `VICE_MAYOR_CONTACT` in `officials.json`, and `MAYOR_PHONES` and `VICE_MAYOR_PHONES`, which split the same numbers into dialable lines with the Davao area code (082) added ("222-0855 to 63" read as lines 222-0855 to 222-0863; the page links the first. The directory does not say which line "Local 228/428" belongs to, so the page shows the locals on both lines until the Office of the Vice Mayor confirms). The `*_CONTACT` keys keep the directory's original text on purpose, so the split can be checked against it: update both when the numbers change. Lists "Sebastian Z. Duterte, City Mayor" and "Rodrigo S. Duterte II, Vice Mayor", so the page says Mayor, not Acting Mayor | 2026-12-05                                   |
-| [Rigo Duterte Official Portrait 2026 (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Rigo_Duterte_Official_Portrait_2026.jpg)                                             | Office of the City Vice Mayor (via its Facebook page)                | February 27, 2026                                      | Image (government work, public domain) | `public/images/officials/rodrigo-duterte-ii.jpg` (resized to 300px wide for the page). Government works carry no copyright in the Philippines (RA 8293, Sec. 176)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2026-12-05                                   |
-| [Sebastian "Baste" Z. Duterte (09-29-2026) (cropped) (Wikimedia Commons)](<https://commons.wikimedia.org/wiki/File:Sebastian_%22Baste%22_Z._Duterte_(09-29-2026)_(cropped).jpg>)       | Wendell D. Alinea, Senate Social Media Unit                          | September 29, 2026                                     | Image (government work, public domain) | `public/images/officials/sebastian-duterte.jpg` (resized to 300px wide for the page). Taken at the Vice President's impeachment trial; no official portrait of the Mayor was found, so this is used until one is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 2026-12-05                                   |
-| [House member portraits, 20th Congress](https://congress.gov.ph/house-members)                                                                                                         | House of Representatives of the Philippines                          | Undated (20th Congress)                                | Image (government work)                | `paolo-duterte.jpg`, `omar-duterte.jpg` and `isidro-ungab.jpg` in `public/images/officials/` (re-compressed copies of `docs.congress.hrep.online/members/20th/duterte-p.jpg`, `duterte-o.jpg` and `ungab.jpg`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 2026-12-05                                   |
-| [House Members – 20th Congress](https://congress.gov.ph/house-members)                                                                                                                 | House of Representatives of the Philippines                          | Undated (20th Congress, 2025–2028)                     | Official (House of Representatives)    | `congressionalReps` in `officials.json`: Paolo Z. Duterte (1st District), Omar Vincent S. Duterte (listed as "Omar Vincent Sangkola", 2nd District), Isidro T. Ungab (3rd District). The site blocks scripts; open it in a browser                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-05                                   |
-| [Baste, Rigo take oath as mayor, vice mayor of Davao City](https://www.gmanetwork.com/regionaltv/news/112564/baste-rigo-take-oath-as-mayor-vice-mayor-of-davao-city/story/)            | GMA Regional TV                                                      | January 2026                                           | News                                   | `MAYOR` and `VICE_MAYOR` in `officials.json`, and the 1st District council vacancy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-11-17 (search listing only)             |
-| [Acting Mayor Sebastian, Vice Mayor Rodrigo Duterte II formally assume posts](https://mb.com.ph/2026/01/23/acting-mayor-sebastian-vice-mayor-rodrigo-duterte-ii-formally-assume-posts) | Manila Bulletin                                                      | January 23, 2026                                       | News                                   | Same as above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 2026-11-17 (search listing only)             |
-| [Highlights of the Davao Region population, 2024 Census of Population](https://rsso11.psa.gov.ph/content/highlights-davao-regions-population-based-2024-census-population-popcen)      | Philippine Statistics Authority, Region XI                           | 2025 (counts as of July 1, 2024; Proclamation No. 973) | Official (PSA)                         | Population `1,848,947` in `src/data/glance.yaml`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 2026-11-25                                   |
-| [Davao del Sur statistical tables, QS-2025-02PSO24-04 (PDF)](https://rsso11.psa.gov.ph/system/files/11RSSO-DEL-SUR/Attachments/QS-2025-02PSO24-04.pdf)                                 | Philippine Statistics Authority, Davao del Sur                       | 2025                                                   | Official (PSA)                         | 182 barangays, 11 administrative districts, 3 congressional districts in `src/data/glance.yaml`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 2026-11-25                                   |
-| [Davao City profile](https://www.philatlas.com/mindanao/r11/davao-city.html)                                                                                                           | PhilAtlas                                                            | Undated                                                | Secondary (directory)                  | Land area 2,443.61 km² in `src/data/glance.yaml` (`verified: false`, hidden on the site)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 2026-11-25                                   |
-| [“Davao's Golden Time of 2021”, Facebook post](https://www.facebook.com/photo/?fbid=1777249352458452&set=pcb.1777255865791134)                                                         | Rembert Vergara Jr. (first-place entry, per the post)                | 2021                                                   | Image (third-party artwork)            | `public/images/city-of-davao-artwork.jpeg` and `-900.jpg`, shown on the home page Melting Pot section and the History page; credited by link in `src/data/artwork.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 2026-11-25 (link supplied by the maintainer) |
-| [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/)                                   | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `content/government/departments/index.yaml`: office names, `heads` and `contact` for 50 of the Directory's 51 rows (DILG Field Operations Office left out as a national office). `contact` keeps the Directory's text; `phones` splits it into dialable lines with the (082) area code. Its "City Mayor's Office" row (the Chief of Staff) is folded into Office of the City Mayor, and its three City Administrator rows into one office                                                                                                                                                                                                                                                                                                     | 2026-12-07                                   |
-| [Davao City Departments](https://davaocity.gov.ph/departments/)                                                                                                                        | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `index.yaml`: offices missing from the Directory (Business Bureau, Davao City Central 911 Emergency, Peace 911, Office for Senior Citizens Affairs, Educational Benefit System Unit, Lingap, City Information Office, and City Archives and Records Office and Records and Correspondence Division as two offices), the other names in `aliases`, and `officePage` links. Its City Veterinarian's Office link is malformed ("https:https://") and is fixed in `index.yaml`                                                                                                                                                                                                                                                                    | 2026-12-07                                   |
-| City office pages (listed below the table)                                                                                                                                             | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | What each office does, which sets its `group` in `index.yaml`; the City Information Office line (082) 227-2500 in its `phones`; and the head and phone conflicts listed under "Needs verification"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-07                                   |
-| [Citizen's Charter, Revised, Volume I (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf)                        | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | That Business Bureau and the Directory's Business Permits and Licenses Division are one office in `index.yaml`: the charter's "Business Bureau" section lists "Issuance of Business Permit" with "Office or Division: City Mayor's Office - Permits & Licenses Division". It names the City Information Office only as "Office of the City Mayor – City Information Office (CIO)", never the Public Information & Production Division                                                                                                                                                                                                                                                                                                         | 2026-12-08                                   |
-| [Citizen's Charter, Revised, Volume II (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf)                      | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | The "Services in the Citizen's Charter" list in `city-social-welfare-and-development-office.md` (its CSWDO section, items 1 to 15; items 14 and 15 have the same title and description, so they are listed once). Its closing directory gives the CSWDO's old address, the Old City Library Building (not used; see the CSWDO entry below the table)                                                                                                                                                                                                                                                                                                                                                                                          | 2026-12-10                                   |
+| Source                                                                                                                                                                                      | Publisher / author                                                   | Document date                                          | Type                                   | Supports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Last checked                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| [DAVAO: A BRIEF HISTORY (PDF)](https://davaocity.gov.ph/wp-content/uploads/2018/09/Davao-History.pdf)                                                                                       | Davao City Government; excerpts from Ernesto I. Corcino's manuscript | September 2018                                         | Official (city government website)     | Home page history timeline (`src/locales/en/common.json`, `history.*` keys)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 2026-11-17                                   |
+| [Standing Committees of the 21st City Council (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2025/07/21st-COUNCIL-STANDING-COMMITTEE-1.pdf)                                         | Office of the Sangguniang Panlungsod, Davao City                     | As of July 1, 2025                                     | Official (city government website)     | Councilor names in `content/government/officials/officials.json` (`councilDistricts`); committee chairs (`chairs` on each member) and `COMMITTEES_AS_OF`. The Vice Mayor's two chairs are left out: he held them as a councilor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 2026-12-05                                   |
+| [21st City Council of Davao, member list (image on "Listing of SP Members")](https://sp.davaocity.gov.ph/?page_id=13095)                                                                    | Office of the Sangguniang Panlungsod, Davao City                     | As of September 15, 2025                               | Official (city council website)        | `councilDistricts` in `officials.json` (which district each councilor represents, the 1st District vacancy and name spellings; both official lists print "Myrna G. L' Dalodo-Ortiz", and the stray "L'" is left out on purpose because it is unclear what it stands for), `exOfficioMembers` (names, roles, dates assumed) and the council composition sentence in `officials.md`                                                                                                                                                                                                                                                                                                                                                             | 2026-12-05                                   |
+| [Updated Barangay Directory (PDF)](https://davaocity.gov.ph/wp-content/uploads/2025/02/Updated-Barangay-Directory.pdf)                                                                      | Davao City Government                                                | February 2025                                          | Official (city government website)     | `districtAreas` in `officials.json`: the 182 barangays grouped by congressional and administrative district (54 / 46 / 82). "Cat. Grande" and "Cat. Pequeno" written out as Catalunan Grande and Catalunan Pequeño                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-05                                   |
+| [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/)                                        | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `MAYOR`, `VICE_MAYOR`, `MAYOR_CONTACT` and `VICE_MAYOR_CONTACT` in `officials.json`, and `MAYOR_PHONES` and `VICE_MAYOR_PHONES`, which split the same numbers into dialable lines with the Davao area code (082) added ("222-0855 to 63" read as lines 222-0855 to 222-0863; the page links the first. The directory does not say which line "Local 228/428" belongs to, so the page shows the locals on both lines until the Office of the Vice Mayor confirms). The `*_CONTACT` keys keep the directory's original text on purpose, so the split can be checked against it: update both when the numbers change. Lists "Sebastian Z. Duterte, City Mayor" and "Rodrigo S. Duterte II, Vice Mayor", so the page says Mayor, not Acting Mayor | 2026-12-05                                   |
+| [Rigo Duterte Official Portrait 2026 (Wikimedia Commons)](https://commons.wikimedia.org/wiki/File:Rigo_Duterte_Official_Portrait_2026.jpg)                                                  | Office of the City Vice Mayor (via its Facebook page)                | February 27, 2026                                      | Image (government work, public domain) | `public/images/officials/rodrigo-duterte-ii.jpg` (resized to 300px wide for the page). Government works carry no copyright in the Philippines (RA 8293, Sec. 176)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2026-12-05                                   |
+| [Sebastian "Baste" Z. Duterte (09-29-2026) (cropped) (Wikimedia Commons)](<https://commons.wikimedia.org/wiki/File:Sebastian_%22Baste%22_Z._Duterte_(09-29-2026)_(cropped).jpg>)            | Wendell D. Alinea, Senate Social Media Unit                          | September 29, 2026                                     | Image (government work, public domain) | `public/images/officials/sebastian-duterte.jpg` (resized to 300px wide for the page). Taken at the Vice President's impeachment trial; no official portrait of the Mayor was found, so this is used until one is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 2026-12-05                                   |
+| [House member portraits, 20th Congress](https://congress.gov.ph/house-members)                                                                                                              | House of Representatives of the Philippines                          | Undated (20th Congress)                                | Image (government work)                | `paolo-duterte.jpg`, `omar-duterte.jpg` and `isidro-ungab.jpg` in `public/images/officials/` (re-compressed copies of `docs.congress.hrep.online/members/20th/duterte-p.jpg`, `duterte-o.jpg` and `ungab.jpg`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 2026-12-05                                   |
+| [House Members – 20th Congress](https://congress.gov.ph/house-members)                                                                                                                      | House of Representatives of the Philippines                          | Undated (20th Congress, 2025–2028)                     | Official (House of Representatives)    | `congressionalReps` in `officials.json`: Paolo Z. Duterte (1st District), Omar Vincent S. Duterte (listed as "Omar Vincent Sangkola", 2nd District), Isidro T. Ungab (3rd District). The site blocks scripts; open it in a browser                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-05                                   |
+| [Baste, Rigo take oath as mayor, vice mayor of Davao City](https://www.gmanetwork.com/regionaltv/news/112564/baste-rigo-take-oath-as-mayor-vice-mayor-of-davao-city/story/)                 | GMA Regional TV                                                      | January 2026                                           | News                                   | `MAYOR` and `VICE_MAYOR` in `officials.json`, and the 1st District council vacancy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-11-17 (search listing only)             |
+| [Acting Mayor Sebastian, Vice Mayor Rodrigo Duterte II formally assume posts](https://mb.com.ph/2026/01/23/acting-mayor-sebastian-vice-mayor-rodrigo-duterte-ii-formally-assume-posts)      | Manila Bulletin                                                      | January 23, 2026                                       | News                                   | Same as above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 2026-11-17 (search listing only)             |
+| [Highlights of the Davao Region population, 2024 Census of Population](https://rsso11.psa.gov.ph/content/highlights-davao-regions-population-based-2024-census-population-popcen)           | Philippine Statistics Authority, Region XI                           | 2025 (counts as of July 1, 2024; Proclamation No. 973) | Official (PSA)                         | Population `1,848,947` in `src/data/glance.yaml`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 2026-11-25                                   |
+| [Davao del Sur statistical tables, QS-2025-02PSO24-04 (PDF)](https://rsso11.psa.gov.ph/system/files/11RSSO-DEL-SUR/Attachments/QS-2025-02PSO24-04.pdf)                                      | Philippine Statistics Authority, Davao del Sur                       | 2025                                                   | Official (PSA)                         | 182 barangays, 11 administrative districts, 3 congressional districts in `src/data/glance.yaml`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 2026-11-25                                   |
+| [Davao City profile](https://www.philatlas.com/mindanao/r11/davao-city.html)                                                                                                                | PhilAtlas                                                            | Undated                                                | Secondary (directory)                  | Land area 2,443.61 km² in `src/data/glance.yaml` (`verified: false`, hidden on the site)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 2026-11-25                                   |
+| [“Davao's Golden Time of 2021”, Facebook post](https://www.facebook.com/photo/?fbid=1777249352458452&set=pcb.1777255865791134)                                                              | Rembert Vergara Jr. (first-place entry, per the post)                | 2021                                                   | Image (third-party artwork)            | `public/images/city-of-davao-artwork.jpeg` and `-900.jpg`, shown on the home page Melting Pot section and the History page; credited by link in `src/data/artwork.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 2026-11-25 (link supplied by the maintainer) |
+| [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/)                                        | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `content/government/departments/index.yaml`: office names, `heads` and `contact` for 50 of the Directory's 51 rows (DILG Field Operations Office left out as a national office). `contact` keeps the Directory's text; `phones` splits it into dialable lines with the (082) area code. Its "City Mayor's Office" row (the Chief of Staff) is folded into Office of the City Mayor, and its three City Administrator rows into one office                                                                                                                                                                                                                                                                                                     | 2026-12-07                                   |
+| [Davao City Departments](https://davaocity.gov.ph/departments/)                                                                                                                             | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | `index.yaml`: offices missing from the Directory (Business Bureau, Davao City Central 911 Emergency, Peace 911, Office for Senior Citizens Affairs, Educational Benefit System Unit, Lingap, City Information Office, and City Archives and Records Office and Records and Correspondence Division as two offices), the other names in `aliases`, and `officePage` links. Its City Veterinarian's Office link is malformed ("https:https://") and is fixed in `index.yaml`                                                                                                                                                                                                                                                                    | 2026-12-07                                   |
+| City office pages (listed below the table)                                                                                                                                                  | Davao City Government                                                | Undated (footer © 2026)                                | Official (city government website)     | What each office does, which sets its `group` in `index.yaml`; the City Information Office line (082) 227-2500 in its `phones`; and the head and phone conflicts listed under "Needs verification"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 2026-12-07                                   |
+| [Citizen's Charter, Revised, Volume I (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf)                             | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | That Business Bureau and the Directory's Business Permits and Licenses Division are one office in `index.yaml`: the charter's "Business Bureau" section lists "Issuance of Business Permit" with "Office or Division: City Mayor's Office - Permits & Licenses Division". It names the City Information Office only as "Office of the City Mayor – City Information Office (CIO)", never the Public Information & Production Division                                                                                                                                                                                                                                                                                                         | 2026-12-08                                   |
+| [Citizen's Charter, Revised, Volume II (PDF)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf)                           | Davao City Government                                                | April 26, 2024                                         | Official (city government website)     | The "Services in the Citizen's Charter" list in `city-social-welfare-and-development-office.md` (its CSWDO section, items 1 to 15; items 14 and 15 have the same title and description, so they are listed once). Its closing directory gives the CSWDO's old address, the Old City Library Building (not used; see the CSWDO entry below the table)                                                                                                                                                                                                                                                                                                                                                                                          | 2026-12-10                                   |
+| [Citizen's Charter 2026, Volume I](https://davaocity.gov.ph/transparency/citizens-charter-handbook/) (linked from the City's Citizen's Charter page as "Open Volume 1", a Google Drive PDF) | Davao City Government                                                | August 25, 2026 (PDF creation date)                    | Official (city government website)     | Replaces the 2024 Volume I for every guide and office page that cites the Charter: business permits, CEE market stalls, cemeteries and the Recreation Center, CAgrO, CHO, CENRO, CEE, CGSO, CPDO zoning and locational clearances, CDRRMO and other Volume I offices. See "Citizen's Charter 2026 check" below the table                                                                                                                                                                                                                                                                                                                                                                                                                      | 2026-12-29                                   |
+| [Citizen's Charter 2026, Volume II](https://davaocity.gov.ph/transparency/citizens-charter-handbook/) (linked from the same page as "Open Volume 2", a Google Drive PDF)                    | Davao City Government                                                | August 25, 2026 (PDF creation date)                    | Official (city government website)     | Replaces the 2024 Volume II: CSWDO, PESO, CVO, Housing Office, City Library, EBSU, Lingap, OCBO, OSCA, CTTMO, City Treasurer's market and cemetery charges, and the list of offices (pp. 705-709). See "Citizen's Charter 2026 check" below the table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 2026-12-29                                   |
 
 City office pages used for `index.yaml` (all Davao City Government, undated,
 footer © 2026; last checked 2026-12-07):
@@ -49,7 +51,8 @@ footer © 2026; last checked 2026-12-07):
   address, hours, email, Facebook, the service groups and the ₱50.00 BREQS
   fee (described there as an "NSO service outlet"; the page is undated, so the
   office page asks residents to confirm it still runs). The full list of services and the district registration extension
-  offices come from the 2024 Citizen's Charter (see the table). Its address
+  offices come from the 2026 Citizen's Charter (Volume I, pp. 365 to 429;
+  see the table). Its address
   ("A. Pichon Magallanes Street") and the Business Bureau's (San Pedro St.)
   name different streets for the same Sangguniang Panlungsod Building; each is
   kept as its own City page gives it, by choice. (On Google Maps the building
@@ -58,17 +61,20 @@ footer © 2026; last checked 2026-12-07):
   (checked 2026-12-08). Source of its office page (`city-assessors-office.md`
   and `.json`) and its `description`: address (Ground Floor, SP Building, San
   Pedro St.), hours and email. The full list of services and the district
-  offices (Bunawan, Talomo, Toril, Tugbok and Calinan, Volume I p.264) come
-  from the 2024 Citizen's Charter (see the table). The page gives local 372
+  offices (Bunawan, Talomo, Toril, Tugbok and Calinan, Volume I p. 347) come
+  from the 2026 Citizen's Charter (Volume I, pp. 217 to 352; see the table). The page gives local 372
   where the Directory gives 370 (see "Needs verification"). Its Facebook link
   comes from the Davao City Departments page (checked 2026-12-10).
 - [City Health Office](https://davaocity.gov.ph/departments/social-services/city-health-office/)
   (checked 2026-12-08). Source of its office page (`city-health-office.md` and
   `.json`) and its `description`: services, address (Magallanes Street), hours,
   both emails, and the two mobile numbers added to its `phones`. Further
-  services (outpatient, admission, emergency, health cards, autopsy,
-  insurance-claim certificates, temporary shelter for psychotic vagrants) come
-  from the 2024 Citizen's Charter. Its Facebook link comes from the Davao City
+  services (hospital admission at the Marilog and Paquibato District
+  Hospitals, health cards, home death certification, exhumation permits, the
+  Mental Wellness Center for the Homeless) come from the 2026 Citizen's
+  Charter, Volume I (pp. 562 to 593). The outpatient, accident and emergency,
+  autopsy and insurance-claim certificate services the 2024 edition listed
+  are not in the 2026 edition and were removed on 2026-12-29. Its Facebook link comes from the Davao City
   Departments page (checked 2026-12-10). The page names a different head from
   the Directory (see "Needs verification").
 - [City Social Welfare and Development Office](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/)
@@ -102,8 +108,8 @@ footer © 2026; last checked 2026-12-07):
   gives figures (112 barangays, 21 parks, 7 monuments, 8 nurseries) that the
   undated page may not keep current, so the office page leaves them out. The
   certificate, quarry permit, special collection, Emission Discharge Ticket
-  and citation ticket services come from the CENRO section of the 2024
-  Citizen's Charter, Volume I (pp. 450 to 466). Its map link is covered in
+  and citation ticket services come from the CENRO section of the 2026
+  Citizen's Charter, Volume I (pp. 532 to 550). Its map link is covered in
   the map note below.
 - [City Agriculturist Office](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/)
   (checked 2026-12-13). Source of its office page (`city-agriculturists-office.md`
@@ -116,8 +122,8 @@ footer © 2026; last checked 2026-12-07):
   page links this office to "#", not to this page, so the page was found
   through the agriculture guides' sources. Its Facebook link comes from the
   Departments page (checked 2026-12-13). The full list of services comes from
-  the City Agriculturist's Office section of the 2024 Citizen's Charter,
-  Volume I (pp. 121 to 183, services 1 to 25). The page names Mr. Leo Brian
+  the City Agriculturist's Office section of the 2026 Citizen's Charter,
+  Volume I (pp. 140 to 202, services 1 to 25). The page names Mr. Leo Brian
   D. Leuterio as head; the Directory names Mr. Antonio R. Obsioma (Acting
   Department Head), and `heads` follows the Directory (resolved 2026-12-13), a
   deliberate exception to the `heads` rule in `index.yaml` because dated City
@@ -155,7 +161,7 @@ footer © 2026; last checked 2026-12-07):
   this office to "#", not to this page, so the page was found through the
   disaster guides' sources. The full list of services, and Central 911 as its
   Local Emergency Communications and Response Division, come from the CDRRMO
-  section of the 2024 Citizen's Charter, Volume I (pp. 376 to 384, services 1
+  section of the 2026 Citizen's Charter, Volume I (pp. 451 to 465, services 1
   to 5).
 - [City Veterinarian's Office](https://davaocity.gov.ph/city-veterinarians-office/)
   (checked 2026-12-14). Source of its office page (`city-veterinarians-office.md`
@@ -181,8 +187,8 @@ footer © 2026; last checked 2026-12-07):
   and Dr. Pallar as "Acting Officer-in-Charge of the CVO" on
   [January 29, 2026](https://davaocity.gov.ph/health/over-160k-pets-vaccinated-as-cvo-boosts-animal-welfare-program/),
   so `heads` follows the Directory. The dog and cat services and the City
-  Pound address come from the CVO section of the 2024 Citizen's Charter,
-  Volume II (pp. 203 to 216, services 1 to 6).
+  Pound address come from the CVO section of the 2026 Citizen's Charter,
+  Volume II (pp. 221 to 234, services 1 to 6).
 - [Medical Assistance](https://davaocity.gov.ph/services/social-services/medical-assistance/)
   (checked 2026-12-14). Source of the Lingap office page (`lingap.md` and
   `.json`) and its `description`: the program belongs to the City Mayor's
@@ -192,8 +198,8 @@ footer © 2026; last checked 2026-12-07):
   link comes from the Departments page (checked 2026-12-14; the
   `?mibextid=ZbWKwL` tracking parameter is left out). The kinds of
   assistance, the steps, the Guarantee Letter and certificates, and "no fee"
-  come from the Lingap Para sa Mahirap Program section of the 2024 Citizen's
-  Charter, Volume II (pp. 429 to 433). The satellite offices come from
+  come from the Lingap Para sa Mahirap Program section of the 2026 Citizen's
+  Charter, Volume II (pp. 479 to 482). The satellite offices come from
   [City disburses over 1.7 Billion on Lingap Assistance from 2022-2024](https://davaocity.gov.ph/local-government/city-disburses-over-1-7-billion-on-lingap-assistance-from-2022-2024/)
   (March 20, 2025). The three main-office mobile numbers in `phones`
   (0966-860-1552, 0945-399-3775, 0962-335-6853) appear in City news five
@@ -221,8 +227,8 @@ footer © 2026; last checked 2026-12-07):
   the middle initial is left out because no City source gives it. Its Facebook
   link comes from the Davao City Departments page (checked 2026-12-14). The
   ID, complaint, veterans' burial assistance and certification services come
-  from the OSCA section of the 2024 Citizen's Charter, Volume II (pp. 555 to
-  568). Its map uses the Sangguniang Panlungsod pin checked for the Business
+  from the OSCA section of the 2026 Citizen's Charter, Volume II (pp. 608 to
+  620). Its map uses the Sangguniang Panlungsod pin checked for the Business
   Bureau.
 - [City Transport and Traffic Management Office](https://davaocity.gov.ph/departments/infrastructure/city-transport-and-traffic-management-office/)
   (checked 2026-12-14). Source of its office page
@@ -232,8 +238,8 @@ footer © 2026; last checked 2026-12-07):
   Its phones match the Directory's. It also gives cttmodavao@outlook.com and
   tmc_davaocity@yahoo.com, left out in favour of the official address. Its
   Facebook link comes from the Departments page. The full list of services
-  comes from the CTTMO section of the 2024 Citizen's Charter, Volume II (pp.
-  42 to 136, services 1 to 31). The page names PCol. Dionisio C. Abude (Ret)
+  comes from the CTTMO section of the 2026 Citizen's Charter, Volume II (pp.
+  46 to 155, services 1 to 37). The page names PCol. Dionisio C. Abude (Ret)
   as head; `heads` follows the Directory's Atty. Tristan Dwight P. Domingo
   (Acting Department Head). City news names Mr. Abude as CTTMO head as late as
   [June 30, 2026](https://davaocity.gov.ph/transportation-planning-traffic-management/cttmo-issues-fare-matrix-for-tricycles/),
@@ -249,13 +255,13 @@ footer © 2026; last checked 2026-12-07):
   Its body also gives ocbo.davao@gmail.com, left out. The Davao City
   Departments page links this office to "#"; the page was found by searching
   davaocity.gov.ph. The full list of permits comes from the OCBO section of
-  the 2024 Citizen's Charter, Volume II (pp. 445 to 548, services 1 to 17).
+  the 2026 Citizen's Charter, Volume II (pp. 496 to 601, services 1 to 17).
   Its address, "CEO and OCBO Building, A. Pichon St.", is marked unverified
   (see "Needs verification").
 - Davao City Housing Office: no City page (the Departments page links it to
   "#"). Its office page (`davao-city-housing-office.md` and `.json`) and
-  `description` come from the DCHO section of the 2024 Citizen's Charter,
-  Volume II (pp. 217 to 245, services 1 to 13), and its email,
+  `description` come from the DCHO section of the 2026 Citizen's Charter,
+  Volume II (pp. 235 to 290, services 1 to 20), and its email,
   dcho@davaocity.gov.ph, from the Departments page (checked 2026-12-14). The
   Directory's head, Ms. Estela D. Malate, matches City news of
   [August 12, 2026](https://davaocity.gov.ph/local-government/city-govt-partner-agencies-launch-balai-calinan-housing-project/)
@@ -279,7 +285,7 @@ footer © 2026; last checked 2026-12-07):
   and `.json`) and its `description`: its role, hours, the
   ceo@davaocity.gov.ph email, and the (082) 227-2960 line added to its
   `phones`. The full list of services comes from the City Engineer's Office
-  section of the 2024 Citizen's Charter, Volume I (pp. 410 to 446). The page
+  section of the 2026 Citizen's Charter, Volume I (pp. 492 to 531). The page
   names Atty. Joseph Dominic S. Felizarta as head; `heads` follows the
   Directory's Atty. Janis Louis H. Esparcia (Officer-In-Charge). SunStar names
   Mr. Felizarta "CEO head" on
@@ -291,8 +297,8 @@ footer © 2026; last checked 2026-12-07):
   (July 14, 2026) lists an indorsement "from Atty. Janis Louis H. Esparcia,
   OIC, Office of the City Engineer". The Directory now lists Mr. Felizarta as
   Acting Assistant City Administrator. Its address, "CEO and OCBO Building,
-  A. Pichon St.", comes from the 2024 Citizen's Charter, Volume II list of
-  offices (p. 626: "CEO and OCBO Building, Pichon St. Davao City") and the
+  A. Pichon St.", comes from the 2024 and 2026 Citizen's Charter, Volume II lists of
+  offices (2024 p. 626, 2026 p. 706: "CEO and OCBO Building, Pichon St. Davao City") and the
   City's Bids and Awards Committee bid proposal form
   [B15-2026-06](https://davaocityportal.com/baxia/interface/serve.php?id=21988)
   (November 4, 2026), which gives the office as "4TH FLOOR, CITY ENGINEERS
@@ -331,10 +337,12 @@ footer © 2026; last checked 2026-12-07):
   Charter and a second City page give davao_peso@yahoo.com, ewc_peso@yahoo.com
   and ewc_peso@gmail.com; they are left out in favour of the official address,
   which the Davao City Departments page gives too. The full list of services
-  (PESLA, job fair permits, SPES, Jobstart, TUPAD, job referral, employer
-  registration, PEIS, and No Objection Certificates for local and special
-  recruitment activities) comes from the PESO section of the 2024 Citizen's
-  Charter, Volume II (pp. 571 to 589).
+  (PESLA, job fair permits, SPES, TUPAD, job referral, employer registration
+  and PhilJobNet, jobseeker registration on PhilJobNet, PEIS, and No Objection
+  Certificates for local and special recruitment activities) comes from the
+  PESO section of the 2026 Citizen's Charter, Volume II (pp. 623 to 642).
+  Jobstart, listed in 2024, is not in the 2026 edition, but the office's City
+  page still lists it (checked 2026-12-30), so the page keeps it with a note.
 - [Educational Benefit System Unit](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/)
   (checked 2026-12-14). Source of its office page
   (`educational-benefit-system-unit.md` and `.json`) and its `description`:
@@ -348,8 +356,8 @@ footer © 2026; last checked 2026-12-07):
   page was found through a site search. Its Facebook link comes from the
   Departments page (checked 2026-12-14). The full list of programs, the
   April/June application period, the no-fee rule and the eScholar portal link
-  come from the EBSU section of the 2024 Citizen's Charter, Volume II (pp. 337
-  to 350, programs 1 to 6); the office page says the amounts are 2024
+  come from the EBSU section of the 2026 Citizen's Charter, Volume II (pp. 389
+  to 402, programs 1 to 6); the office page says the amounts are 2026
   Charter figures. The two education guides now use
   the davaocity.gov.ph address and the Departments page's Facebook link
   (updated 2026-12-14; they gave ebsustep@gmail.com before).
@@ -378,10 +386,13 @@ footer © 2026; last checked 2026-12-07):
   Directory (as "Librarian IV"); City news calls her "Officer-in-Charge of
   DCLIC" on July 14, 2026
   ([Davao City launches Local Governance Resource Center](https://davaocity.gov.ph/local-government/davao-city-launches-local-governance-resource-center/)).
-  The card, borrowing and mobile library services and their 2024 fees come
-  from the Davao City Library and Information Center section of the 2024
-  Citizen's Charter, Volume II (pp. 250 to 257, services 1 to 5). That
-  Charter's closing directory (p. 626) still gives the old address (3rd
+  The card, borrowing and mobile library services and their fees come
+  from the Davao City Library and Information Center section of the 2026
+  Citizen's Charter, Volume II (pp. 297 to 310). Its district library card
+  shows ₱30.00 in one step but "TOTAL: None" (p. 307), so the page gives no
+  fee for it. Researched 2026-12-30: the library brochure (July 2025) and page
+  give no card fees; SunStar (January 19, 2025) quotes the Calinan librarian
+  that a library ID is needed only to borrow. The 2026 Charter's closing directory (p. 707) still gives the old address (3rd
   Floor, SP Building) and 225-3137 (fax)/222-7845; the office page says the
   library moved to C. Bangoy Street in 2022, so those are not used.
 
@@ -441,6 +452,80 @@ Risk Reduction and Management Office" (CDRRMO) was checked on 2026-12-13 and
 lands on a single pin, which Google gives as "Central 911, Bldg Daang
 Patnubay, Talomo".
 
+### Citizen's Charter 2026 check (December 2026)
+
+On 2026-12-29 every guide and office page that cited the 2024 Citizen's
+Charter was checked against the August 2026 edition (both volumes, linked from
+the [Citizen's Charter page](https://davaocity.gov.ph/transparency/citizens-charter-handbook/)).
+The March 2026 Volumes I-E and II-E were not used, since the August files are
+newer. Each changed fact was read in the 2026 text before it was applied, and
+each page now cites the 2026 edition with its page numbers. No peso amount on
+the business, market, cemetery or facilities pages changed. The main changes:
+
+- Business permits (Vol I pp. 41-69): the Unified Application Form is no
+  longer notarized; pre-assessment is now a separate 20-minute service that
+  asks for an FSIC for the Occupancy Permit from the last 9 months and a
+  notarized Affidavit of Undertaking; processing is 1 hour 9 minutes online
+  and 2 hours 19 minutes onsite.
+- Market stall raffle (Vol I pp. 471-472): the bank certificate is dropped,
+  the letter needs 3 notarized originals, the total is 4 hours, and the
+  Notice of Vacancy may also go on the City's Facebook page.
+- Cemeteries (Vol I pp. 475-479): the separate notarization step is gone and
+  the total is 55 minutes. Step 3 of the niche lease lists a "5TH Level –
+  5,280.00" fee, but the TOTAL cell and the Treasurer's Cemetery Charges
+  (Vol II pp. 218-220) list four levels, so it is not shown (see "Needs
+  verification").
+- City Health Office (Vol I pp. 562-594): only Hospital Admission remains at
+  the Marilog and Paquibato District Hospitals (outpatient and accident and
+  emergency services are gone); Nutrition Services is gone; the PMC
+  schedule (Thursdays, Mondays in Marilog) is gone, and a ₱1,550 fee for
+  foreign nationals is added; medical certificates now need lab and imaging
+  results; "ERIG" is now "RIG infiltration", without "optional". Annex A
+  (p. 594) is still a jumbled table; its values and order match 2024, so the
+  existing reading of the certificate and dental fees is kept.
+- CSWDO (Vol II pp. 11-45): AICS now also needs a photocopy of a valid
+  government ID; the PWD ID no longer needs a medical certificate and takes
+  2 pictures (no total time is printed; the steps add up to about 1 day and
+  8 hours); the livelihood loan drops the BBMT certificate and feasibility
+  study, adds the Livelihood Availment Form and a valid ID, and takes 36 days,
+  7 hours and 30 minutes; educational assistance takes 11 days and 4 hours;
+  the death benefit lists new documents and excludes holders of life
+  insurance; Admission to a Residential Care Facility is gone.
+- OSCA (Vol II p. 609): the barangay certification must show the voter's
+  precinct number, and applicants must be registered voters of Davao City.
+- Housing Office (Vol II pp. 235-290): the New Matina Sites and Services
+  lots, the monthly amortization and both ₱500 fees are gone. New services:
+  online census tagging through the HMIS, Certificate of Awardee (₱50), Deed
+  of Sale (S.I.R. and other sites), Deed of Donation (Panacan), site
+  inspections, notices of violation and certificates of no objection. Census
+  tagging takes 15 days and 2 hours (TFRR: 19 days and 1 hour); validation 15
+  days.
+- CAgrO (Vol I pp. 141-200): soil ameliorants added to the seeding materials
+  service; boat registration adds a Color Coding Compliance Certification and,
+  for renewals, the previous certificate; machinery assistance adds the
+  organization's agricultural profile.
+- CPDO and OCBO (Vol I pp. 640-683; Vol II p. 496): zoning certification
+  takes 3 days, 6 hours and 50 minutes and the 2-storey locational clearance
+  4 days, 2 hours and 25 minutes; the floodway and landslide items are gone
+  from the 2-storey checklist; the building permit adds architectural and
+  civil/structural permit forms.
+- City Library (Vol II pp. 297-310), CVO (Vol II pp. 221-234; the City Pound
+  address no longer says "Baguio District") and the office pages: see each
+  page's Sources line.
+
+- Animal bite treatment and shelter assistance (researched 2026-12-30): the
+  ABTC requirements in the check-ups guide come from City news, ["Davao City
+  Animal Bite Treatment Center reminds public to take rabies seriously"](https://davaocity.gov.ph/animal-welfare/davao-city-animal-bite-treatment-center-reminds-public-to-take-rabies-seriously/)
+  (April 13, 2023): "patients need to present an ID or a birth certificate for
+  registration", and PhilHealth ID or MDR holders get a zero balance. The
+  relief guide's shelter assistance amounts (₱20,000 totally damaged, ₱15,000
+  partially damaged; ₱10,000 sharers and renters, ₱5,000 boarders) come from
+  City news of [October 3, 2025](https://davaocity.gov.ph/social-services/cswdo-extends-cash-aid-to-barangay-23-c-fire-victims/)
+  and [June 11, 2026](https://davaocity.gov.ph/social-services/cswdo-consolidates-quake-hit-families-for-shelter-aid/),
+  which also show the program still runs although neither the 2024 nor the
+  2026 Charter lists it. Neither article lists documents, so the guide keeps
+  the 2022 Charter's requirements and says to ask.
+
 ### Needs verification
 
 Confirm these with the office concerned, or find an official page that lists
@@ -454,7 +539,10 @@ empty.
   reports a reshuffle: PD 957 housing to Councilor J. Melchor Quitain Jr.,
   Future Generation merged into Information Technology under Councilor Bonz
   Andre Militar, and new committees including Migrant Workers and Culture and
-  the Arts. These four changes are shown to residents in the "As reported"
+  the Arts. Checked 2026-12-30: the SP's Standing Committees page
+  (https://sp.davaocity.gov.ph/?page_id=13776) lists 42 committees, including
+  Migrant Workers and "Arts and Culture", with hearings to December 2026 but no
+  chairs; one committee page gives a term "December 10, 2025 ~ June 30, 2028". These four changes are shown to residents in the "As reported"
   callout under `# Committee changes` in `officials.md`. The council's
   Standing Committees page (https://sp.davaocity.gov.ph/?page_id=13776) lists
   committee names but no chairs or date. Get the current list from the Office
@@ -483,7 +571,7 @@ empty.
   Information Office is taken to be the Directory's Public Information &
   Production Division. Both list Mr. Harvey James C. Lanticse as head, the
   office's City page sits at the slug `cmo-public-information-production` and
-  gives (082) 227-2500, but no City page or the 2024 Citizen's Charter says
+  gives (082) 227-2500, but no City page or the 2024 or 2026 Citizen's Charter says
   they are one office. Confirm with the office. The entry carries a comment
   pointing here. Until then it shows only local 219 (from its own page), with
   a `phoneCaveat` naming the Directory's local 264; the division name stays as
@@ -499,7 +587,7 @@ empty.
   [September 2, 2022](https://davaocity.gov.ph/social-services/dabawenyos-urged-to-avail-of-lingap-services-online/)
   and at the "Southern Philippines Medical Center in Bajada" on
   [September 26, 2024](https://davaocity.gov.ph/health/lingap-opens-another-satellite-office/),
-  and the 2024 Citizen's Charter (Vol. II directory) gives "DMC Compound, J.P.
+  and the 2024 and 2026 Citizen's Charters (Vol. II directory; 2026 p. 707) give "DMC Compound, J.P.
   Laurel Ave." (SPMC's former name), but no 2025 or 2026 source gives the
   address. The undated Medical Assistance page instead gives "ground floor,
   City Hall Bldg, San Pedro St." and (082) 227-2577, and the Charter and 2022
@@ -507,15 +595,20 @@ empty.
   neither is shown. The latest named head is "Ytalia Bohol, Officer-In-Charge
   of the Lingap Program" (City news,
   [February 13, 2025](https://davaocity.gov.ph/social-services/city-govt-allots-p600m-for-lingap-program-2025/));
-  no 2026 source names one, so `heads` is left out. No source gives hours.
+  no 2026 source names one, so `heads` is left out. Hours: only City news of
+  [September 2, 2022](https://davaocity.gov.ph/social-services/dabawenyos-urged-to-avail-of-lingap-services-online/)
+  gives them ("the Lingap SPMC main office, open 24/7"; private-hospital
+  patients 8 a.m. to 11 p.m.; satellite offices 8 a.m. to 5 p.m.), too old to
+  show without confirmation (researched 2026-12-30; lingap.davaocity.gov.ph
+  shows only a maintenance notice).
   The guide `go-to-the-local-hospital-for-treatment-or-confinement.md` gives
   the same SPMC address and the 2025 main-office numbers, with a note to
   confirm before going (updated 2026-12-14). The office page cites the 2022
   and 2024 news for the address and says the Medical Assistance page gives
   City Hall instead. The three main-office numbers are also only from 2025:
   confirm they still take text messages.
-- Office of the City Building Official address: the 2024 Citizen's Charter,
-  Volume II list of offices (p. 626) puts it with the City Engineer's Office
+- Office of the City Building Official address: the 2024 and 2026 Citizen's
+  Charter, Volume II lists of offices (2024 p. 626, 2026 p. 706) put it with the City Engineer's Office
   in the "CEO and OCBO Building, Pichon St." (the CEO's address there is
   confirmed by a November 2026 City bid form; see the City Engineer's Office
   entry). The OCBO's City page (undated) and the Online BPLS contact page
@@ -556,9 +649,33 @@ empty.
   [Citizen's Charter, Volume II-E](https://davaocity.gov.ph/wp-content/uploads/2026/03/CGD_CC2026_VOLUMEIIE.pdf)
   (uploaded March 2026) has a DCHO section (p. 223 on) with no hours, and
   its list of offices (pp. 646 to 650) has no DCHO row; that list repeats
-  the 2024 edition (it still puts the City Library in the SP Building). The CPDO's 8:00 AM to 5:00 PM is not used,
+  the 2024 edition (it still puts the City Library in the SP Building). The August 2026
+  edition (Vol II pp. 235-290 and 705-709) also has no hours and no DCHO
+  row (checked 2026-12-29). The CPDO's 8:00 AM to 5:00 PM is not used,
   since the office is now in a separate building. Ask the office
   (dcho@davaocity.gov.ph).
+- Fifth-level niche fee at the Wireless Public Cemetery: the 2026 Citizen's
+  Charter (Vol I p. 478) lists "5TH Level – 5,280.00" in one step, but its
+  TOTAL cell (p. 479) and the Cemetery Charges (Vol II pp. 218-220) list only
+  four levels. Researched 2026-12-30: no ordinance or City news mentions a
+  fifth level; City news on Tagakpan Cemetery (May 31, 2024) gives niche fees
+  "from P6,160 to P8,800"; the 2017 Revenue Code PDF on busbureau.davaocity.gov.ph
+  returns 404. Not shown until CEE Cemetery Operations confirms it.
+- Housing Office HMIS portal: the 2026 Citizen's Charter (Vol II pp. 263-266)
+  describes online census tagging through the Housing Management Information
+  System but gives no web address and no total time. Ask the office.
+  Researched 2026-12-30: a web app at https://hmis.davaocity.gov.ph/ is titled
+  "Housing Management Information System" and has applicant registration
+  pages, but no City page, news item or Charter names it (it was found by
+  checking subdomains), so it is not shown. City news of May 27, 2024 said
+  CITC was still developing the HMIS. Ask DCHO whether it is the public portal.
+- 2-storey locational clearance filing fee: a 2026 step (Vol I p. 671) shows
+  "Filing Fee PHP 300.00", while the fee table keeps ₱150 (residential) and
+  ₱300 (commercial). The guide keeps the fee table.
+  The CPDO's own site (https://cpdo.davaocity.gov.ph/faqs and /charter,
+  undated, checked 2026-12-30) gives a third figure: "₱750.00 per hectare"
+  for a zoning certificate and locational clearance. Ask the CPDO Zoning
+  Division.
 - City Assessor's Office local: the Directory gives 241-1000 Local 370, the
   office's City page local 372. The Directory's is shown, with a
   `phoneCaveat`.
@@ -566,7 +683,7 @@ empty.
   Directory gives both 241-1000 Local 241/242. One may be a copy error. Both
   show a `phoneCaveat`. Checked again on 2026-12-14: the Directory (last
   modified September 15, 2025) still gives both offices the same locals, the
-  2024 Citizen's Charter has no Housing Office phone, and the September 2026
+  2024 and 2026 Citizen's Charters have no Housing Office phone, and the September 2026
   news reports give only the City hotline, 241-1000. The City's September 24,
   2026 advisory puts the office in the Dakudao & Sons Building, outside City
   Hall, so the City Hall locals may not reach it.

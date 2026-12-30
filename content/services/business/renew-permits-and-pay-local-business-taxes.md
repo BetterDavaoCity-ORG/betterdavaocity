@@ -6,7 +6,7 @@ Business permits in Davao City must be renewed every year. You can renew online 
 
 ## When to Renew
 
-A Business Permit is valid for not more than one year and **expires on December 31**. The 2024 Citizen's Charter says it **must be renewed within the month of January**. For 2026 the renewal period ran **January 5 to 31**, with extra processing sites at Almendras Gym, Gaisano Grand Citygate Mall and district processing sites ([SunStar, January 3, 2026](https://www.sunstar.com.ph/davao/davao-city-sets-jan-5-31business-permit-renewal)). Check with the Business Bureau for this year's dates, sites and hours.
+A Business Permit is valid for not more than one year and **expires on December 31**. The 2026 Citizen's Charter says it **must be renewed within the month of January**. For 2026 the renewal period ran **January 5 to 31**, with extra processing sites at Almendras Gym, Gaisano Grand Citygate Mall and district processing sites ([SunStar, January 3, 2026](https://www.sunstar.com.ph/davao/davao-city-sets-jan-5-31business-permit-renewal)). Check with the Business Bureau for this year's dates, sites and hours.
 
 ### If you renew late
 
@@ -32,7 +32,7 @@ You will also need a valid **Solid Waste Management Certificate** from CENRO. It
 
 ---
 
-If you renew **onsite**, the 2024 Citizen's Charter lists these renewal requirements: a list of employees with names and positions; a Special Power of Attorney, partnership resolution, or board resolution or secretary's certificate, if someone represents you; a valid ID of a newly designated representative; a valid Fire Safety Inspection Certificate; and specific requirements for your line of business. The portal's list above is the one to follow when you renew online.
+If you renew **onsite**, the 2026 Citizen's Charter lists these renewal requirements: a list of employees with names and positions; a Special Power of Attorney, partnership resolution, or board resolution or secretary's certificate, if someone represents you; a valid ID of a newly designated representative; a valid Fire Safety Inspection Certificate; and specific requirements for your line of business. The portal's list above is the one to follow when you renew online.
 
 **Onsite or online, the Bureau** pre-assesses your documents (about 10 minutes) and tells you if your permit is blocked and which regulatory office's requirements you must meet. Once you have paid, it checks, approves and releases the permit.
 
@@ -66,4 +66,4 @@ The Mayor's Permit fee (by asset size and type of business), the regulatory fees
 
 ---
 
-_Sources: [Online Business Permit Licensing System](https://appbts.davaocity.gov.ph/); [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), Business Bureau and CENRO sections; [Business Bureau](https://www.davaocity.gov.ph/?p=1391) and [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/) pages; [SunStar Davao, January 3, 2026](https://www.sunstar.com.ph/davao/davao-city-sets-jan-5-31business-permit-renewal) (news report). Last verified: 2026-11-23._
+_Sources: [Online Business Permit Licensing System](https://appbts.davaocity.gov.ph/); [City Government of Davao Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Business Bureau and CENRO sections; [Business Bureau](https://www.davaocity.gov.ph/?p=1391) and [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/) pages; [SunStar Davao, January 3, 2026](https://www.sunstar.com.ph/davao/davao-city-sets-jan-5-31business-permit-renewal) (news report). Last verified: 2026-12-29._

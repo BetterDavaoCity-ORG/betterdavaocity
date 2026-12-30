@@ -26,4 +26,4 @@ No citywide calendar of trade fairs or application procedure is published on the
 
 ---
 
-_Sources: [Davao City tourism website](https://tourism.davaocity.gov.ph/) and its [contact page](https://tourism.davaocity.gov.ph/contact-us/); [Business Bureau](https://www.davaocity.gov.ph/?p=1391) page; landline numbers from the [City Government of Davao Citizen's Charter (2022) office directory](https://www.davaocity.gov.ph/wp-content/uploads/2022/04/The-City-Government-of-Davao-Citizens-Charter-Handbook-1-compressed.pdf). Last verified: 2026-11-23._
+_Sources: [Davao City tourism website](https://tourism.davaocity.gov.ph/) and its [contact page](https://tourism.davaocity.gov.ph/contact-us/); [Business Bureau](https://www.davaocity.gov.ph/?p=1391) page; landline numbers from the [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Volume II, list of offices (p. 707). Last verified: 2026-12-29._

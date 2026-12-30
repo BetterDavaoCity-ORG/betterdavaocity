@@ -43,8 +43,8 @@ sources:
 
 pages:
   # ---------------------------------------------------------------- permits
-  # The Directory's Business Permits and Licenses Division: the 2024 Citizen's
-  # Charter lists the Bureau's business permits under "City Mayor's Office -
+  # The Directory's Business Permits and Licenses Division: the 2024 and 2026
+  # Citizen's Charters list the Bureau's business permits under "City Mayor's Office -
   # Permits & Licenses Division" (see docs/data-sources.md).
   - name: 'Business Bureau'
     slug: 'business-bureau'
@@ -192,7 +192,7 @@ pages:
     acronym: 'DCHO'
     group: 'health-social'
     topic: 'housing-land-use'
-    description: 'Handles relocation and socialized housing: census and tagging, relocation certifications, and the sale of New Matina Sites and Services lots.'
+    description: 'Handles relocation and socialized housing: census and tagging, online housing applications, relocation certifications, and the sale or donation of City lots to awarded beneficiaries.'
     heads:
       - name: 'Ms. Estela D. Malate, Enp'
         position: 'Acting Department Head'
@@ -444,7 +444,7 @@ pages:
         position: 'Acting Head'
     contact: '241-1000 Local 351/349'
     # Not the Directory's locals: the Directory, the office's City page and
-    # the 2024 Citizen's Charter each give different ones, while every dated
+    # the 2024 and 2026 Citizen's Charters each give different ones, while every dated
     # City news item from 2025 to December 2026 gives (082) 225-3050 (see
     # docs/data-sources.md).
     phones:
@@ -595,7 +595,7 @@ pages:
     officePage: 'https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/'
     # Departments page only, so there is no Directory `contact` or `heads`.
     # Phone from the office's City page ("(082) 241-1000 local 247"); the
-    # 2024 Citizen's Charter, Volume II directory gives the same.
+    # 2024 and 2026 Citizen's Charter, Volume II directories give the same.
     phones:
       - display: '(082) 241-1000'
         tel: '+63822411000'

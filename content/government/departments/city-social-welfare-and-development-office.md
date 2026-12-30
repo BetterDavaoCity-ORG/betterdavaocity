@@ -15,11 +15,10 @@ The City Social Welfare and Development Office (CSWDO) is the City Government's 
 - Certificates of indigency or eligibility
 - Solo Parent ID cards
 - Persons with Disability (PWD) ID cards
-- Parenting capability assessment reports, used in decisions on a child's custody
+- Parenting capability assessment reports, for government and non-government institutions: an assessment of a parent's ability to meet a child's needs, often used in legal, child welfare or alternative care decisions
 - Permits to travel for minors, for children living in Davao City or outside it
-- Admission to and discharge from the office's residential care facilities
 
-The Charter lists the office's district offices for most of these, and its residential care facilities for admission and discharge.
+The Charter lists the office's district offices for most of these.
 
 **Programs on the office's City page**
 
@@ -36,4 +35,4 @@ Other City services also ask for papers from this office. For example, Volume I 
 
 ---
 
-_Sources: [City Social Welfare and Development Office](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/) page, the [Davao City Departments](https://davaocity.gov.ph/departments/) page, and the [Citizen's Charter, Revised, Volume I (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf) and [Volume II (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Government of Davao. Last verified: 2026-12-10._
+_Sources: [City Social Welfare and Development Office](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/) page, the [Davao City Departments](https://davaocity.gov.ph/departments/) page, and the [Citizen's Charter 2026, Volumes I and II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/) (Volume II, pages 10 to 45, for the office's services; Volume I, pages 407 to 475, for the papers other services ask for), City Government of Davao. Last verified: 2026-12-29._

@@ -19,7 +19,7 @@ See [Enroll children in daycare or preschool programs](/services/education/enrol
 - **Special Educational Assistance Program (SEAP)**: up to ₱10,000 per school year
 - **Technical and Vocational Assistance Program**: up to ₱15,000
 - **Educational Assistance Program for Persons with Disability**: up to ₱10,000 a year
-- **Financial Assistance Program for Lumads**: a ₱1,500 monthly stipend (2024 Citizen's Charter)
+- **Financial Assistance Program for Lumads**: a ₱1,500 monthly stipend (2026 Citizen's Charter)
 - **Medical and Law Education Assistance Program** for Davao City residents admitted to a Davao City-based medical or law school
 
 Applications are made online through the [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/). See [Apply for local scholarships](/services/education/apply-for-local-scholarships) for amounts, qualifications and documents.
@@ -28,17 +28,17 @@ Applications are made online through the [EBSU eScholar portal](https://ebsu-esc
 
 ## 3) CSWDO Educational Assistance
 
-The CSWDO gives financial educational assistance to eligible in-school children and youth. The charter lists who may avail as "Children in Need of Special Protection (Children at Risk, Children in Conflict with the Law) and Disadvantaged Youth".
+The CSWDO gives financial educational assistance to eligible in-school children and youth. The charter lists who may avail as "Children in Need of Special Protection (Children at Risk, Children in Conflict with the Law) and Disadvantaged Youth who are residents of Davao City".
 
 Apply at your **CSWDO district office** with:
 
 1. Barangay Certification from your Barangay Hall (1 original, 1 photocopy)
 2. Student Permanent Record, for college students (1 original, 1 photocopy)
-3. Statement of Account, for technical-vocational and college students (1 original, 1 photocopy)
+3. Statement of Account, for college students (1 original, 1 photocopy)
 4. Certificate of Enrolment, for elementary, high school, vocational and college students (1 original, 1 photocopy)
 5. The _Kasabutan_ from the CSWDO district office (1 original, 1 photocopy). _Kasabutan_ is Cebuano for "agreement"; the charter does not describe the form further, so ask the district office about it.
 
-There is no fee, and the charter lists about **7 days** of processing. It includes an intake interview, a home visit and an assessment.
+There is no fee, and the charter lists about **11 days and 4 hours** of processing. It includes a first interview, a home visit and an assessment.
 
 ---
 
@@ -66,4 +66,4 @@ The city's published pages do not list other school-level assistance, such as sc
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), pp. 10–11 (CSWDO) and 337–350 (EBSU); [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/); [EBSU office page](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) (email); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [Child Development Centers, March 2026](https://davaocity.gov.ph/social-services/28k-kids-benefit-from-davao-city-child-development-centers/) and [ECCD enrollment, June 2026](https://davaocity.gov.ph/social-services/cswdo-tells-parents-enrol-kids-in-eccd/). Last verified: 2026-12-14._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), pp. 11–13 (CSWDO) and 390–402 (EBSU); [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/); [EBSU office page](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) (email); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [Child Development Centers, March 2026](https://davaocity.gov.ph/social-services/28k-kids-benefit-from-davao-city-child-development-centers/) and [ECCD enrollment, June 2026](https://davaocity.gov.ph/social-services/cswdo-tells-parents-enrol-kids-in-eccd/). Last verified: 2026-12-29._

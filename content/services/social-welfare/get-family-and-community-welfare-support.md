@@ -31,16 +31,15 @@ The **City Social Welfare and Development Office (CSWDO)** is the city's social 
 2. Explain your situation. A **social worker** assesses your case.
 3. Bring your valid ID, a barangay certification, and any documents the social worker asks for.
 
-The social worker will tell you what is needed for each program. The 2024 Citizen's Charter lists these CSWDO services:
+The social worker will tell you what is needed for each program. The 2026 Citizen's Charter lists these CSWDO services:
 
-- **Educational assistance** for in-school children and youth who are in need of special protection or are disadvantaged. Bring a barangay certification, a certificate of enrolment, a student permanent record (college) or statement of account (technical-vocational), and the _Kasabutan_ from the district office. No fee; the charter lists about 7 days.
-- **Death benefit** of up to ₱5,000 for the family of a senior citizen who was not a member of SSS, GSIS or PVAO. See [senior citizen, solo parent and PWD assistance](/services/social-welfare/apply-for-senior-citizen-solo-parent-or-pwd-assistance).
+- **Educational assistance** for in-school children and youth who are in need of special protection or are disadvantaged, and who are residents of Davao City. Bring a barangay certification, a certificate of enrolment, a student permanent record and statement of account (college students), and the _Kasabutan_ from the district office. No fee; the charter lists about 11 days and 4 hours.
+- **Death benefit** of up to ₱5,000 for the family of a senior citizen who was not a member of SSS, GSIS or PVAO and had no life insurance. See [senior citizen, solo parent and PWD assistance](/services/social-welfare/apply-for-senior-citizen-solo-parent-or-pwd-assistance).
 - **Livelihood assistance**, see [livelihood and skills programs](/services/social-welfare/join-livelihood-or-skills-training-programs).
-- **AICS** (Assistance to Individuals in Crisis Situation), needing only a barangay certification of residency.
+- **AICS** (Assistance to Individuals in Crisis Situation). Bring a barangay certification of residency (1 original, 1 photocopy) and a photocopy of any valid government ID.
 - **Social Case Study Report, Certificate of Indigency or Eligibility**, and other social welfare documents.
 - **Solo Parent ID** and **PWD ID**.
 - **Permit to Travel** for minors.
-- **Admission to a CSWDO Residential Care Facility.**
 
 ---
 
@@ -53,4 +52,4 @@ The social worker will tell you what is needed for each program. The 2024 Citize
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [solo parent subsidies, May 2025](https://davaocity.gov.ph/social-services/cswdo-continues-giving-subsidies-to-4k-solo-parents/). Last verified: 2026-11-23._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Volume II, CSWDO (pp. 11-45); [CSWDO department page](https://davaocity.gov.ph/departments/social-services/city-social-services-development-office/); City Government of Davao news on [solo parent subsidies, May 2025](https://davaocity.gov.ph/social-services/cswdo-continues-giving-subsidies-to-4k-solo-parents/). Last verified: 2026-12-29._

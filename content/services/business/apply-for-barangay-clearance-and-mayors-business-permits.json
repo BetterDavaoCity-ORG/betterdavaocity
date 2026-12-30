@@ -7,7 +7,7 @@
       },
       {
         "label": "Processing",
-        "value": "About 2 hours 10 minutes at the Business Bureau for an online application, not counting other offices and payment"
+        "value": "About 1 hour 9 minutes at the Business Bureau for an online application, after a 20-minute pre-assessment, not counting other offices and payment"
       },
       {
         "label": "Mayor's permit fee",
@@ -19,8 +19,8 @@
       }
     ],
     "source": {
-      "label": "City Government of Davao Citizen's Charter, Volume I (2024 revision)",
-      "url": "https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf"
+      "label": "City Government of Davao Citizen's Charter 2026, Volume I (August 2026 edition)",
+      "url": "https://davaocity.gov.ph/transparency/citizens-charter-handbook/"
     },
     "action": {
       "label": "Open the Online BPLS",

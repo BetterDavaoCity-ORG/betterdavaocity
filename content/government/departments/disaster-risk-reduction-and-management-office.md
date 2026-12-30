@@ -22,4 +22,4 @@ The Davao City Local Disaster Risk Reduction and Management Office, also called 
 
 ---
 
-_Sources: [Disaster Risk Reduction and Management Office](https://www.davaocity.gov.ph/departments/social-services/cmo-disaster-council/) page and the [Citizen's Charter, Revised, Volume I (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Government of Davao. Last verified: 2026-12-13._
+_Sources: [Disaster Risk Reduction and Management Office](https://www.davaocity.gov.ph/departments/social-services/cmo-disaster-council/) page and the [Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), CDRRMO services (pp. 451-465), City Government of Davao. Last verified: 2026-12-29._

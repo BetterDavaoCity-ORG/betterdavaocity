@@ -11,7 +11,7 @@ The **City Agriculturist's Office (CAgrO)** distributes planting materials and f
 - **Fingerlings:** tilapia and hito, for fish farmers with ponds or inland bodies of water
 - **Biological control agents:** _Trichogramma_ wasps (against the Asian corn borer and similar pests) and _Trichoderma_, two biological control agents produced by the CAgrO under the City Organic Agriculture Ordinance No. 0384-10 and distributed to interested farmers
 
-The charter does not list a fertilizer service.
+- **Soil ameliorants:** the charter also lists soil ameliorants (materials that improve the soil). It does not name which ones.
 
 > **As reported by the City Information Office:** the CAgrO gave free fertilizer to [200 durian farmers in April 2024](https://davaocity.gov.ph/agriculture/200-durian-farmers-receive-free-fertilizer-from-cagro/) and to [200 cacao farmers in June 2024](https://davaocity.gov.ph/agri-business/davao-city-lgu-provides-free-fertilizers-to-cacao-farmers/), as support for those crops. Ask your district office whether a program covers your crop, and confirm with the office before you go.
 
@@ -56,4 +56,4 @@ Related help from the CAgrO: [training and technical assistance](/services/agric
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Agriculturist's Office services, pp. 124-128, 139-143 and 147-148; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news on free fertilizer for [durian farmers, April 2024](https://davaocity.gov.ph/agriculture/200-durian-farmers-receive-free-fertilizer-from-cagro/) and [cacao farmers, June 2024](https://davaocity.gov.ph/agri-business/davao-city-lgu-provides-free-fertilizers-to-cacao-farmers/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Agriculturist's Office services, pp. 140-202; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news on free fertilizer for [durian farmers, April 2024](https://davaocity.gov.ph/agriculture/200-durian-farmers-receive-free-fertilizer-from-cagro/) and [cacao farmers, June 2024](https://davaocity.gov.ph/agri-business/davao-city-lgu-provides-free-fertilizers-to-cacao-farmers/). Last verified: 2026-12-29._

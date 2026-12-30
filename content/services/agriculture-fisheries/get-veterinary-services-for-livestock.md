@@ -52,7 +52,7 @@ The charter also describes AI for **sows** (letter request, dewormed by the CVO,
   - 1 bottle of isopropyl or ethyl alcohol
   - 1 syringe per animal: 1cc for cats, 3cc for dogs
   - A signed waiver
-- **Impounding:** stray animals are impounded at the **City Pound, Purok 3-A Cogon, Brgy. Malagos, Baguio District**. To claim an animal, get an order of payment at the City Pound, pay at the City Treasurer's Office at the Malagos Slaughterhouse or the Calinan District Hall, and return with the receipt. Impounded dogs are vaccinated against rabies before release. Fees:
+- **Impounding:** stray animals are impounded at the **City Pound, Purok 3-A Cogon, Brgy. Malagos**. To claim an animal, get an order of payment at the City Pound, pay at the City Treasurer's Office at the Malagos Slaughterhouse or the Calinan District Hall, and return with the receipt. Impounded dogs are vaccinated against rabies before release. Fees:
   - Dogs: ₱500.00 for the first day and ₱50.00 per day for the next 2 days
   - Large animals: ₱1,000.00 and ₱100.00 per day until claimed
 
@@ -70,4 +70,4 @@ Vaccination cards are issued at the Ground Floor of the City Hall Annex (Magalla
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Veterinarian's Office services, pp. 204-216, and office directory; [CVO department page](https://davaocity.gov.ph/departments/economic-development/city-verterinarians-office/) and [CVO office page](https://davaocity.gov.ph/city-veterinarians-office/); City Government of Davao news, ["City Vet rolling out services in barangays, December schedule bared" (December 2026)](https://davaocity.gov.ph/health/city-vet-rolling-out-services-in-barangays-december-schedule-bared/) for the phone number. Last verified: 2026-12-14._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Veterinarian's Office services, pp. 221-234, and office directory (p. 709); [CVO department page](https://davaocity.gov.ph/departments/economic-development/city-verterinarians-office/) and [CVO office page](https://davaocity.gov.ph/city-veterinarians-office/); City Government of Davao news, ["City Vet rolling out services in barangays, December schedule bared" (December 2026)](https://davaocity.gov.ph/health/city-vet-rolling-out-services-in-barangays-december-schedule-bared/) for the phone number. Last verified: 2026-12-29._

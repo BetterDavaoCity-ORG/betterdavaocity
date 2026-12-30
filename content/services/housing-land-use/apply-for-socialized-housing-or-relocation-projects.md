@@ -10,40 +10,51 @@ A census of the households in a community is the basis for deciding who qualifie
 
 1. Write a **letter request** for census tagging and interview, and submit it to the Davao City Housing Office.
 2. The Housing Office assigns a census team. The team verifies the site with you, in coordination with the barangay officials, and **interviews each household**.
-3. You verify the answers and **sign the Census Form**. The team gives you a duplicate (pink) copy.
+3. You verify the answers and **sign the Census Form**. The team gives you a duplicate copy (the green census form).
 
-There is **no fee**. The charter lists a processing time of about **14 days**, depending on the number of households and the size of the area.
+There is **no fee**. The charter lists a processing time of about **15 days and 2 hours**, depending on the number of households and the size of the area.
 
 ---
 
 ## Step 2: Validation
 
-Submit a **letter request** for validation. Census validators check each informal settler family's qualifications for relocation and socialized housing under the UDHA, and the Housing Office sends a **reply letter with a validation report**. No fee, about 14 days. The data is then encoded in the city's Housing Information System.
+Submit a **letter request** for validation. Census validators check each informal settler family's qualifications for relocation and socialized housing under the UDHA, and the Housing Office sends a **reply letter with a validation report**. No fee, about 15 days. The data is then encoded in the city's Housing Information System.
 
 ---
 
-## If You Were Awarded a Lot (New Matina Sites and Services)
+## If You Were Awarded a Lot
 
-**New Matina Sites and Services lots** are sold to qualified beneficiaries who have already been awarded a lot. The Housing Office's Estate Management Division handles the Agreement to Sell or Lease Purchase Agreement, the monthly amortization, the Deed of Sale, and releasing the deed. Documents commonly required:
+The 2026 Citizen's Charter lists these Housing Office services for relocation and resettlement beneficiaries who have been awarded a lot:
 
-- Latest 2x2 picture (2 copies)
+- **Preparing your lot payment** under the Urban Land Reform Program (ULRP). The amount is based on the abstract of payment.
+- **Certificate of Awardee:** bring a request letter (2 copies), a barangay certificate, a photocopy of the awardee's valid ID with 3 signatures, and your latest official receipt. The fee is **₱50**, and the charter lists about 7 days.
+- **Deed of Sale**, for lots in the Slum Improvement and Resettlement (S.I.R.) project and other city sites sold to beneficiaries. The charter lists about 19 days, 2 hours and 20 minutes.
+- **Deed of Donation**, for the Panacan Relocation Project, where lots are donated to beneficiaries.
+
+For the Deed of Sale, the charter lists:
+
+- 2x2 pictures (2 copies for each spouse)
 - Cedula (Community Tax Certificate), current year
-- Marriage contract
-- Assessor's Certificate of No Landholding
-- Latest Barangay Clearance
-- Receipts of all lot payments
-- Certificate of Full Payment (for the Deed of Sale)
-- If the original awardee has died: death certificate and an Extra-Judicial Settlement or Partition with Special Power of Attorney (SPA), published for 3 consecutive weeks
+- Birth certificate
+- Affidavit of singleness, marriage contract, or affidavit of non-legal separation (with an affidavit of two disinterested persons)
+- Assessor's Certificate of No Landholding, and a notarized Affidavit of No Landholding
+- Latest barangay clearance
+- Receipt of your last full lot payment
+- If the awardee or a spouse has died: death certificate and an Extra-Judicial Settlement or Partition with Special Power of Attorney (SPA), with an affidavit of publication for 3 consecutive weeks
 
-**Fees in the charter:** **₱500** when you receive the signed Agreement to Sell or Lease Purchase Agreement for notarization, and **₱500** when the Deed of Sale is released.
-
-**Utility certification:** beneficiaries can get a Housing Office certification for a **water connection** (Davao City Water District) and for **building and electrical permits** (Davao Light and Power Company). The certification fee is **₱50**, paid at the City Treasurer's Office, and the charter lists about 3 days to process.
+**Utility certification:** beneficiaries can get a Housing Office certification for a **water connection** (Davao City Water District) and for **building and electrical permits** (Davao Light and Power Company). The certification fee is **₱50**, paid at the City Treasurer's Office, and the charter lists about 3 days to process. If you are not a beneficiary, also bring a barangay certification.
 
 ---
 
 ## New Housing Projects
 
-The charter and the city's pages do not list a general application form or an eligibility checklist for new socialized housing applicants. Ask the Housing Office about current projects and how to register.
+The 2026 Citizen's Charter adds an **online application**: census tagging through the Housing Office's **Housing Management Information System (HMIS)**. It is open to families or individuals seeking government housing support. Register on the HMIS portal and upload:
+
+- Letter of intent
+- Certificate of No Landholding (from the City Assessor's Office)
+- Affidavit of No Landholding
+
+The census team reviews your documents and sends you a text message with your schedule for the census interview. There is no fee. The charter does not give the portal's address or a total processing time, so ask the Housing Office how to register.
 
 One current project is **Balai Calinan** in Barangay Talomo River. The city broke ground in August 2026, and it is expected to provide around **630 socialized housing units** for public rental under the city's Public Rental Transitory Housing Scheme.
 
@@ -66,4 +77,4 @@ The Housing Office has run orientations on land documentation and titling for be
 
 ---
 
-_Sources: City Government of Davao [Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), Davao City Housing Office services, pp. 232-245; ["City gears up to address housing backlogs"](https://davaocity.gov.ph/poverty-alleviation/city-gears-up-to-address-housing-backlogs/) (May 27, 2024); ["City Housing Office holds seminar on land titling"](https://davaocity.gov.ph/local-government/city-housing-office-holds-seminar-on-land-titling/) (Oct 22, 2024); ["City gov't creates Housing Appraisal Committee"](https://davaocity.gov.ph/local-government/city-govt-creates-housing-appraisal-committee/) (Feb 2024); ["City gov't, partner agencies launch Balai Calinan housing project"](https://davaocity.gov.ph/local-government/city-govt-partner-agencies-launch-balai-calinan-housing-project/) (Aug 12, 2026); [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/) (DCHO phone); [Davao City Departments](https://davaocity.gov.ph/departments/) (DCHO email); the Housing Office's [public advisory](https://www.facebook.com/photo/?fbid=1115314047677167) (City Government of Davao Facebook page, Sept 24, 2026; DCHO address); SunStar Davao, ["DCHO warns vs paying fees outside office"](https://www.sunstar.com.ph/davao/dcho-warns-vs-paying-fees-outside-office) (Sept 27, 2026; news report). Last verified: 2026-11-24._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Davao City Housing Office services, pp. 259-284; ["City gears up to address housing backlogs"](https://davaocity.gov.ph/poverty-alleviation/city-gears-up-to-address-housing-backlogs/) (May 27, 2024); ["City Housing Office holds seminar on land titling"](https://davaocity.gov.ph/local-government/city-housing-office-holds-seminar-on-land-titling/) (Oct 22, 2024); ["City gov't creates Housing Appraisal Committee"](https://davaocity.gov.ph/local-government/city-govt-creates-housing-appraisal-committee/) (Feb 2024); ["City gov't, partner agencies launch Balai Calinan housing project"](https://davaocity.gov.ph/local-government/city-govt-partner-agencies-launch-balai-calinan-housing-project/) (Aug 12, 2026); [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/) (DCHO phone); [Davao City Departments](https://davaocity.gov.ph/departments/) (DCHO email); the Housing Office's [public advisory](https://www.facebook.com/photo/?fbid=1115314047677167) (City Government of Davao Facebook page, Sept 24, 2026; DCHO address); SunStar Davao, ["DCHO warns vs paying fees outside office"](https://www.sunstar.com.ph/davao/dcho-warns-vs-paying-fees-outside-office) (Sept 27, 2026; news report). Last verified: 2026-12-29._

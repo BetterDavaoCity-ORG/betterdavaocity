@@ -18,7 +18,7 @@ A certification based on the Integrated Zoning Ordinance (2019-2028). It can be 
 
 **Steps:** get the application form at the Public Assistance Counter → present the application and requirements to get an Order of Payment → pay the zoning fee at the City Treasurer's Office (Sangguniang Panlungsod Building) → receive the certification.
 
-**Fee and time:** the charter lists a zoning fee of **₱750 per hectare** and a processing time of about **3 days and 5 hours**.
+**Fee and time:** the charter lists a zoning fee of **₱750 per hectare** and a processing time of about **3 days, 6 hours and 50 minutes**.
 
 ---
 
@@ -40,18 +40,18 @@ A written authority from the CPDO, required before you apply for a building perm
 **Extra clearances** apply depending on where the site is:
 
 - **Water resource zone:** a resolution of the Water Resource Management Council (WRMC)
-- **Floodway mitigation zone:** for new development, a Mines and Geosciences Bureau (MGB) clearance from the Department of Environment and Natural Resources (DENR), approved flood-protection measures, and a geohazard and structural study by a licensed geologist and structural engineer
-- **Landslide mitigation sub-zone:** for new development, a DENR-MGB clearance, approved slope-protection measures, and a geohazard and structural study
 - **Certificate of Ancestral Domain Title (CADT) area:** a Certification Precondition from the National Commission on Indigenous Peoples (NCIP), a Barangay Council Resolution of No Objection, a Memorandum of Agreement with the Tribal Council, and the geographic coordinates
 - **If applicable:** an approved Traffic Impact Assessment
+- **If a committee covers the site** (such as the WRMC or a zoning board): its approved resolution
+- **Poultry and piggery:** an Environmental Compliance Certificate, a Barangay Council Resolution of No Objection, GIS plotting with a 1 km radius, and a Certificate of Compatibility
 
-Buildings of 3 storeys and above have a longer checklist. See the CPDO section of the [Citizen's Charter, Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), pp. 572-578.
+Buildings of 3 storeys and above have a longer checklist. See the CPDO section of the [Citizen's Charter 2026, Volume I](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), pp. 652-667.
 
 **Fees and time (2 storeys or below):**
 
 - Zoning fee: **1/10 of 1% of the building cost**
 - Filing fee: **₱150 per application** for agricultural and residential buildings, **₱300** for commercial and industrial buildings
-- Processing time: about **3 days and 3 hours**
+- Processing time: about **4 days, 2 hours and 25 minutes**
 
 The CPDO issues the Order of Payment with the final amount.
 
@@ -62,7 +62,9 @@ The CPDO issues the Order of Payment with the final amount.
 A building permit is required before any building or structure is **erected, constructed, altered, repaired, moved, converted or demolished**. The charter lists:
 
 - Notarized application letter
-- Notarized Unified Building Permit Form with civil and architectural plans (5 sets), signed and sealed by a licensed civil engineer or architect
+- Notarized Unified Building Permit Form (5 copies) with civil and architectural plans, signed and sealed by a licensed civil engineer or architect
+- Architectural permit form (3 copies) with architectural plans (5 sets), signed and sealed by a licensed architect
+- Civil/structural permit form (3 copies) with civil/structural plans (5 sets), signed and sealed by a licensed civil engineer
 - Sanitary/plumbing, electrical, electronics and mechanical permit forms with signed and sealed plans
 - **Zoning Locational Clearance** (CPDO)
 - **Fire Safety Evaluation Certificate** (Bureau of Fire Protection)
@@ -82,7 +84,7 @@ A building permit is required before any building or structure is **erected, con
 - A Traffic Impact Assessment for major developments such as malls and convention centers
 - A **Road Right of Way clearance** from the City Engineer's Office for structures along city, barangay or subdivision roads
 
-**Fees and time:** the charter lists a processing time of about **19 days and 6 hours**. The fee is computed from the National Building Code schedule of fees, based on floor area and type of occupancy. For example, the charter's sample for a 75 sq m residential building (Division A-1) is ₱4.80 per sq m, or a ₱360 building fee. The full schedule is in the [Citizen's Charter, Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), p. 455 onward.
+**Fees and time:** the charter lists a processing time of about **19 days, 6 hours and 25 minutes**. The fee is computed from the National Building Code schedule of fees, based on floor area and type of occupancy. For example, the charter's sample for a 75 sq m residential building (Division A-1) is ₱4.80 per sq m, or a ₱360 building fee. The full schedule is in the [Citizen's Charter 2026, Volume II](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), pp. 504-505 onward.
 
 OCBO also issues occupancy, fencing, excavation, scaffolding, demolition and sign permits, among others.
 
@@ -103,4 +105,4 @@ OCBO also issues occupancy, fencing, excavation, scaffolding, demolition and sig
 
 ---
 
-_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Planning and Development Office, pp. 563-584; [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), Office of the City Building Official, pp. 445-548, and office directory, p. 626; contacts from the [Online BPLS contact page](https://appbts.davaocity.gov.ph/contact) and the [CPDO page](https://davaocity.gov.ph/city-planning-and-development-office/). Last verified: 2026-11-26._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/): Volume I, City Planning and Development Office, pp. 640-683; Volume II, Office of the City Building Official, pp. 496-601, and office directory, p. 706; contacts from the [Online BPLS contact page](https://appbts.davaocity.gov.ph/contact) and the [CPDO page](https://davaocity.gov.ph/city-planning-and-development-office/). Last verified: 2026-12-29._
