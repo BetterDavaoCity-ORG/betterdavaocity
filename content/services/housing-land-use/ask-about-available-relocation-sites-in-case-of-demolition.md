@@ -6,7 +6,7 @@ When a court orders eviction and demolition, the **Task Force on Relocation and 
 
 ## How It Works
 
-1. **Census tagging.** The court's sheriff sends the Housing Office a request together with the court order. The Housing Office's census team interviews the affected households and sends a **validation report** to the sheriff. No fee, about 14 days.
+1. **Census tagging.** The court's sheriff sends the Housing Office a request together with the court order. The Housing Office's census team interviews the affected households and sends a **validation report** to the sheriff. No fee, about 19 days and 1 hour.
 2. **Dialogue and meeting.** The TFRR sends notices to the sheriff, plaintiffs, defendants and their counsels, and holds a dialogue and meeting.
 3. **Certification for relocation.** The TFRR issues a certification that lists the families who are **qualified or disqualified** for relocation. The charter says the sheriff or plaintiff claims this certification. No fee, about 20 days.
 
@@ -42,7 +42,7 @@ The summary demolition checklist does not include a relocation-site certificatio
 
 ## Relocation Sites
 
-The city's published pages do not list specific relocation sites. The **New Matina Sites and Services** lots in the charter are for beneficiaries who have already been awarded a lot, not an open relocation option. See [Apply for socialized housing or relocation projects](/services/housing-land-use/apply-for-socialized-housing-or-relocation-projects) for current housing projects.
+The city's published pages do not list specific relocation sites. The lot sales and donations in the charter (such as the S.I.R. project and the Panacan Relocation Project) are for beneficiaries who have already been awarded a lot, not an open relocation option. See [Apply for socialized housing or relocation projects](/services/housing-land-use/apply-for-socialized-housing-or-relocation-projects) for current housing projects.
 
 To ask which sites are available for your community, contact the Housing Office or attend the TFRR dialogue if you have been notified.
 
@@ -66,4 +66,4 @@ To ask which sites are available for your community, contact the Housing Office 
 
 ---
 
-_Sources: City Government of Davao [Citizen's Charter, Volume II (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), Davao City Housing Office services, pp. 217-231; ["City gears up to address housing backlogs"](https://davaocity.gov.ph/poverty-alleviation/city-gears-up-to-address-housing-backlogs/) (May 27, 2024); [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/) (DCHO phone); [Davao City Departments](https://davaocity.gov.ph/departments/) (DCHO email); the Housing Office's [public advisory](https://www.facebook.com/photo/?fbid=1115314047677167) (City Government of Davao Facebook page, Sept 24, 2026; DCHO address). Last verified: 2026-11-24._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Davao City Housing Office services, pp. 235-290; ["City gears up to address housing backlogs"](https://davaocity.gov.ph/poverty-alleviation/city-gears-up-to-address-housing-backlogs/) (May 27, 2024); [Directory of Davao City Government Department Heads](https://davaocity.gov.ph/know-davao-city/directory-of-davao-city-government-department-heads/) (DCHO phone); [Davao City Departments](https://davaocity.gov.ph/departments/) (DCHO email); the Housing Office's [public advisory](https://www.facebook.com/photo/?fbid=1115314047677167) (City Government of Davao Facebook page, Sept 24, 2026; DCHO address). Last verified: 2026-12-29._

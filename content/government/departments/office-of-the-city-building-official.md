@@ -37,4 +37,4 @@ The Office of the City Building Official (OCBO) issues building permits and occu
 
 ---
 
-_Sources: [Office of the Building Official](https://davaocity.gov.ph/departments/infrastructure/office-of-the-building-official/) page and the [Citizen's Charter, Revised, Volume II (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Government of Davao. Last verified: 2026-12-14._
+_Sources: [Office of the Building Official](https://davaocity.gov.ph/departments/infrastructure/office-of-the-building-official/) page and the [Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Office of the City Building Official services (pp. 496-601), City Government of Davao. Last verified: 2026-12-29._

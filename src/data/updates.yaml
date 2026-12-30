@@ -6,6 +6,11 @@
 # href is optional and should point to a page on this site.
 
 updates:
+  - date: '2026-12-30'
+    type: updated
+    title: "Guides checked against the 2026 Citizen's Charter"
+    detail: 'Fees, requirements and processing times in 46 guides and office pages'
+    href: '/services'
   - date: '2026-11-24'
     type: updated
     title: 'Housing and land use guides updated'

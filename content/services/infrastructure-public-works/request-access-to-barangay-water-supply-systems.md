@@ -23,7 +23,7 @@ DCWD handles new service connections (NSC). Its official website is [davao-water
 Beneficiaries of the city's relocation and resettlement projects can get a certification from the **Davao City Housing Office (DCHO)** for a **water connection** (required by DCWD) and for building and electrical permits (required by Davao Light and Power Company).
 
 - The DCHO checks your name against its master list of beneficiaries and issues an order of payment. If you are not a housing beneficiary, you submit a **barangay certification** when you request.
-- Pay the **₱50 certification fee** at the City Treasurer's Office window, then show the receipt at the Housing Division.
+- Pay the **₱50 certification fee** at the City Treasurer's Office window, then give a copy of the receipt to the Davao City Housing Office.
 - You get a claim stub. The charter says the certification is claimed after about **3 days**.
 
 See [Apply for socialized housing](/services/housing-land-use/apply-for-socialized-housing-or-relocation-projects) for the Housing Office's other services.
@@ -36,4 +36,4 @@ The City Government's published sources do not describe how a barangay or commun
 
 ---
 
-_Sources: City Government of Davao Citizen's Charter (2024 revision), [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), Davao City Housing Office, Issuance of Certification for Water Connection Permit and Building and Electrical Permit (pp. 235-236); news reports linked above (Edge Davao and SunStar Davao, 2024-2025). DCWD is not part of the City Government. Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Volume II, Davao City Housing Office, Issuance of Certification for Water Connection Permit and Building and Electrical Permit (pp. 267-268); news reports linked above (Edge Davao and SunStar Davao, 2024-2025). DCWD is not part of the City Government. Last verified: 2026-12-29._

@@ -37,7 +37,8 @@ The same division gives technical assistance on the provision of **agricultural 
 2. Letter of intent from the farmers' organization
 3. Barangay resolution
 4. Certified true copy of the organization's registration (DOLE, CDA or SEC)
-5. Barangay agricultural profile
+5. The farmers' organization's agricultural profile (photocopy)
+6. Barangay agricultural profile
 
 **Steps:** submit the documents to your district office, which endorses them to the main office. The CAgrO sets a schedule, conducts a **site validation** and confirms the feasibility of the project. It then prepares a project design and technical specifications and submits them to the **Local Finance Committee** for budget approval, and your group is told the funding status. The charter's steps end with this funding request. They do not say when, or whether, equipment is released.
 
@@ -91,4 +92,4 @@ After the site validation, the CAgrO gives you the checklist for the next stage.
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Agriculturist's Office services (Agricultural and Biosystems Engineering Division), pp. 171-186; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news, ["CAgrO to farmers: Aid, services available in district offices" (August 2024)](https://davaocity.gov.ph/agriculture/cagro-to-farmers-aid-services-available-in-district-offices/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Agriculturist's Office services (Agricultural and Biosystems Engineering Division), pp. 188-200; [CAgrO department page](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/); City Government of Davao news, ["CAgrO to farmers: Aid, services available in district offices" (August 2024)](https://davaocity.gov.ph/agriculture/cagro-to-farmers-aid-services-available-in-district-offices/). Last verified: 2026-12-29._

@@ -6,7 +6,7 @@ The City Agriculturist's Office (CAgrO) helps the city's farmers and fisherfolk.
 
 **Seeds, inputs and farm projects**
 
-- Seeds, seedlings, tissue-cultured plantlets, and tilapia and hito fingerlings, for farmers with land and fish farmers with ponds
+- Seeds, seedlings, tissue-cultured plantlets, tilapia and hito fingerlings, and soil ameliorants (materials added to improve the soil), for farmers with land and fish farmers with ponds
 - Biological control agents (Trichoderma and Trichogramma) for farmers who want to use them on their crops
 - Small pump irrigation support
 - Rainwater catchment projects: checking a proposed project, and building it
@@ -44,4 +44,4 @@ The City Agriculturist's Office (CAgrO) helps the city's farmers and fisherfolk.
 
 ---
 
-_Sources: [City Agriculturist Office](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/) page and the [Citizen's Charter, Revised, Volume I (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Government of Davao. Last verified: 2026-12-13._
+_Sources: [City Agriculturist Office](https://davaocity.gov.ph/departments/economic-development/city-agriculturist-office/) page and the [Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Agriculturist's Office services (pp. 140-202), City Government of Davao. Last verified: 2026-12-29._

@@ -12,11 +12,11 @@ CEE leases stalls to the public in the city-owned public markets. See [Rent stal
 
 ## 2) Public Cemeteries
 
-CEE Cemetery Operations accepts applications for **grave lots, compartmentalized niches and ossuaries**, and for the accommodation of a **pauper's burial** in the city-owned public cemeteries. The fees below are from the 2024 Citizen's Charter. Confirm the current amounts with CEE Cemetery Operations.
+CEE Cemetery Operations accepts applications for **grave lots, compartmentalized niches and ossuaries**, and for the accommodation of a **pauper's burial** in the city-owned public cemeteries. The fees below are from the 2026 Citizen's Charter. Confirm the current amounts with CEE Cemetery Operations.
 
 ### Lease of a Grave Lot
 
-**Requirements** (2024 Citizen's Charter, Vol. I, pp. 397-398):
+**Requirements** (2026 Citizen's Charter, Vol. I, pp. 476-477):
 
 - Notarized application letter and Contract to Lease (prescribed form), 2 originals, from Cemetery Operations, City Economic Enterprise Office (City Hall)
 - Death certificate, 1 photocopy, from the Local Civil Registrar
@@ -28,15 +28,14 @@ CEE Cemetery Operations accepts applications for **grave lots, compartmentalized
 1. Apply for a permit to lease a grave lot. You receive the application form and the contract of lease form.
 2. Get the **Tax Order of Payment** from Cemetery Operations.
 3. Pay at the **City Treasurer's Central Office**: **₱2,200 (adult)** or **₱1,100 (child)**.
-4. Have the contract of lease notarized by a notary public or the City Legal Office. The notarial fee depends on the lawyer.
-5. Cemetery Operations reviews the contract for signature by the City Economic Enterprise Manager.
-6. Show the receipt and the approved contract to the cemetery caretaker, who schedules the burial.
+4. Have the contract of lease approved: Cemetery Operations reviews it for signature by the City Economic Enterprise Manager.
+5. Show the receipt and the approved contract to the cemetery caretaker, who schedules the burial.
 
-The charter lists about 1 hour and 10 minutes in total.
+The charter lists about 55 minutes in total.
 
 ### Compartmentalized Niches and Ossuaries (Wireless Public Cemetery)
 
-Niches and ossuaries are leased at the **Wireless Public Cemetery**. The requirements and steps are the same as for a grave lot. At the last step, you present the approved contract to the Officer-in-Charge of the Operation of Cemeteries at the Wireless Public Cemetery (2024 Citizen's Charter, Vol. I, pp. 399-400).
+Niches and ossuaries are leased at the **Wireless Public Cemetery**. The requirements and steps are the same as for a grave lot. At the last step, you present the approved contract to the Officer-in-Charge of the Operation of Cemeteries at the Wireless Public Cemetery (2026 Citizen's Charter, Vol. I, pp. 478-479).
 
 | Compartmentalized niches and ossuaries | Fee              |
 | -------------------------------------- | ---------------- |
@@ -48,7 +47,7 @@ Niches and ossuaries are leased at the **Wireless Public Cemetery**. The require
 
 ### Pauper's Burial (Ma-a Public Cemetery)
 
-This is burial assistance for **indigent residents of Davao City**. There is **no fee**, and the burial takes place at the **Ma-a Public Cemetery** (2024 Citizen's Charter, Vol. I, pp. 395-396).
+This is burial assistance for **indigent residents of Davao City**. There is **no fee**, and the burial takes place at the **Ma-a Public Cemetery** (2026 Citizen's Charter, Vol. I, p. 475).
 
 **Requirements:**
 
@@ -67,7 +66,7 @@ This is burial assistance for **indigent residents of Davao City**. There is **n
 
 ## 3) Cemetery Fees in the Revenue Code
 
-The City Treasurer's Office collects cemetery charges under **Section 317 of the 2017 Revenue Code of the City of Davao** (Ordinance No. 0291-17). The rental of a city cemetery lot runs for **six years** (2024 Citizen's Charter, Vol. II, Annex 17, pp. 201-202).
+The City Treasurer's Office collects cemetery charges under **Section 317 of the 2017 Revenue Code of the City of Davao** (Ordinance No. 0291-17). The rental of a city cemetery lot runs for **six years** (2026 Citizen's Charter, Vol. II, Cemetery Charges, pp. 218-220).
 
 **A. Rehabilitated and newly established public cemetery**
 
@@ -108,14 +107,14 @@ According to the City Government's February 2025 report on CEE cemetery operatio
 
 - **Bunawan Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Calinan Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
-- **Ma-a Public Cemetery** (2024 Citizen's Charter, Vol. I, pp. 395-396; [CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Ma-a Public Cemetery** (2026 Citizen's Charter, Vol. I, p. 475; [CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Mintal Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Panacan Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Tagakpan Public Cemetery** — newly rehabilitated and opened in May 2024 ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/)); also houses a dedicated **Muslim Cemetery** developed through CEE ([City Council report, November 2026](https://davaocity.gov.ph/local-government/sp-approves-one-time-grave-lot-fee-exempts-indigent-muslims-from-payment/))
 - **Tibungco Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Toril (Lubogan) Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Tugbok Public Cemetery** ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
-- **Wireless Public Cemetery** (2024 Citizen's Charter, Vol. I, pp. 399-400; [CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
+- **Wireless Public Cemetery** (2026 Citizen's Charter, Vol. I, pp. 478-479; [CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 - **Davao City Crematorium** — public crematorium managed by CEE ([CEE report, February 2025](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/))
 
 Ask CEE Cemetery Operations about space availability and which fee category applies to your cemetery. For the list of city-owned public markets, see [Rent stalls in public markets](/services/business/rent-stalls-in-public-markets).
@@ -133,4 +132,4 @@ Ask CEE Cemetery Operations about space availability and which fee category appl
 
 ---
 
-_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Economic Enterprise, Cemetery (pp. 395-400); [Volume II](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Treasurer's Office, Cemetery Charges and Annex 17 (pp. 201-202), and list of offices (p. 625); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) page; City Government of Davao news: ["CEE: Cemetery operations collection is up"](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/) (February 24, 2025) and ["SP approves one-time grave lot fee, exempts indigent Muslims from payment"](https://davaocity.gov.ph/local-government/sp-approves-one-time-grave-lot-fee-exempts-indigent-muslims-from-payment/) (November 10, 2026). Last verified: 2026-12-09._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/): Volume I, City Economic Enterprise, Cemetery (pp. 475-479); Volume II, City Treasurer's Office, Cemetery Charges (pp. 218-220), and list of offices (p. 705); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) page; City Government of Davao news: ["CEE: Cemetery operations collection is up"](https://davaocity.gov.ph/economy/cee-cemetery-operations-collection-is-up/) (February 24, 2025) and ["SP approves one-time grave lot fee, exempts indigent Muslims from payment"](https://davaocity.gov.ph/local-government/sp-approves-one-time-grave-lot-fee-exempts-indigent-muslims-from-payment/) (November 10, 2026). Last verified: 2026-12-29._

@@ -21,24 +21,13 @@ The **City Health Office (CHO)** runs disease-prevention and treatment programs 
 
 ## 2) Nutrition Services (Dietary Counseling and Medical Nutrition Therapy)
 
-The City Government of Davao Citizen's Charter (2024) lists this service under the CHO Nutrition Division.
-
-- **Who may avail:** "Patients having Cardiovascular diseases, Tuberculosis, AIDS, patients referred by SPMC and other government/private hospital upon discharge that needs diet modification/diet plan" and "Parents/Guardian of malnourished children".
-- **What to bring:** an MNT Kardex Form or Individual Treatment Record Form (1 original), which you get from the CHO Nutrition Division.
-- **Fee:** none. The charter lists about **25 minutes** of processing.
-
-**Steps:**
-
-1. Go to the Nutrition Division for counseling and say why you need medical nutrition therapy.
-2. Fill out the MNT Kardex Form or Individual Treatment Record Form. Returning clients have their record pulled from the file.
-3. The Nutrition Officer assesses your condition and prepares a **diet plan**, including your daily calorie needs and which foods to avoid and which are allowed.
-4. Come back for follow-up if the officer sets a schedule.
+The CHO lists nutrition among its services. The 2024 Citizen's Charter published steps for dietary counseling and medical nutrition therapy at the CHO Nutrition Division; the 2026 edition no longer lists that service. Ask your health center or the CHO Nutrition Division how to get counseling or a diet plan.
 
 ---
 
 ## 3) HIV Counseling and Testing (VCT)
 
-The charter describes this as "Free Voluntary Counseling and Testing (VCT) Services" at the CHO **Reproductive Health and Wellness Center**.
+The charter describes this service as "HIV testing with counseling before and after testing in a confidential setting", at the CHO **Reproductive Health and Wellness Center**.
 
 - **Who may avail:** all
 - **What to bring:** no requirements
@@ -56,7 +45,7 @@ For the link-to-care step, the charter lists laboratory fees "If RHWC labs": **â
 
 ## 4) TB, Dengue and Other Programs
 
-Of the programs above, only **nutrition services** and **HIV counseling and testing** have published steps in the 2024 Citizen's Charter. The charter does not describe enrollment steps for TB treatment or dengue control, so ask your health center or the CHO.
+Of the programs above, only **HIV counseling and testing** has published steps in the 2026 Citizen's Charter. The charter does not describe enrollment steps for TB treatment or dengue control, so ask your health center or the CHO.
 
 ---
 
@@ -83,4 +72,4 @@ The CHO runs **Purok Kalusugan**, a program of lectures and education campaigns 
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume I (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf) (City Health Office: Nutrition Services, p. 492; Voluntary Counseling and Testing, pp. 500-501); [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf) (office directory); [City Health Office department page](https://davaocity.gov.ph/departments/social-services/city-health-office/); City Government of Davao news on the [CHO immunization campaign, April 2026](https://davaocity.gov.ph/health/cho-boosts-immunization-campaign/). Last verified: 2026-11-28._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/): Volume I (City Health Office: Voluntary Counseling and Testing, pp. 585-586) and Volume II (office directory, p. 706); [City Government of Davao Citizen's Charter, Volume I (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf) (Nutrition Services, p. 492); [City Health Office department page](https://davaocity.gov.ph/departments/social-services/city-health-office/); City Government of Davao news on the [CHO immunization campaign, April 2026](https://davaocity.gov.ph/health/cho-boosts-immunization-campaign/). Last verified: 2026-12-29._

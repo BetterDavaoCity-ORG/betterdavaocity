@@ -23,4 +23,4 @@ The Office for Senior Citizens Affairs (OSCA) serves Davao City residents aged 6
 
 ---
 
-_Sources: [Office for Senior Citizens Affairs](https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/) page and the [Citizen's Charter, Revised, Volume II (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Government of Davao. Last verified: 2026-12-14._
+_Sources: [Office for Senior Citizens Affairs](https://davaocity.gov.ph/departments/social-services/office-for-senior-citizens-affairs/) page and the [Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), OSCA services (pp. 608-620), City Government of Davao. Last verified: 2026-12-29._

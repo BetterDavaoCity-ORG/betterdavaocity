@@ -6,7 +6,7 @@ The Educational Benefit System Unit (EBSU) runs the City's scholarships and educ
 
 **Scholarships and assistance**
 
-The amounts below are from the 2024 Citizen's Charter. Confirm the current amounts with EBSU before you apply.
+The amounts below are from the 2026 Citizen's Charter. Confirm the current amounts with EBSU before you apply.
 
 - Scholarship on Tertiary Education Program (STEP), for underprivileged students with high intellectual ability who want to go to college
 - Special Educational Assistance Program (SEAP), up to ₱10,000 a school year, and no more than ₱5,000 a term or semester
@@ -22,4 +22,4 @@ The amounts below are from the 2024 Citizen's Charter. Confirm the current amoun
 
 ---
 
-_Sources: [Educational Benefit System Unit](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) page and the [Citizen's Charter, Revised, Volume II (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Government of Davao. Last verified: 2026-12-14._
+_Sources: [Educational Benefit System Unit](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) page and the [Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), EBSU services (pp. 389-402), City Government of Davao. Last verified: 2026-12-29._

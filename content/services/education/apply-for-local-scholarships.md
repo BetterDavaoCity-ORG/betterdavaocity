@@ -13,7 +13,7 @@ The City Government of Davao offers educational assistance through the **Educati
 | **Special Educational Assistance Program (SEAP)**              | Davao City residents                                                      | Up to **₱10,000 per school year**, and no more than **₱5,000 per term or semester**                                                                                                                                               |
 | **Technical and Vocational Assistance Program**                | Davao City residents enrolling in a TESDA-accredited school               | Up to **₱15,000** for tuition and other school requirements                                                                                                                                                                       |
 | **Educational Assistance Program for Persons with Disability** | Differently-abled persons or persons with disability                      | Up to **₱10,000 a year** for tuition, transportation and other education-related expenses                                                                                                                                         |
-| **Financial Assistance Program for Lumads**                    | Indigent students from an indigenous tribe of Davao City                  | **₱1,500 monthly stipend** (2024 Citizen's Charter). See the note below.                                                                                                                                                          |
+| **Financial Assistance Program for Lumads**                    | Indigent students from an indigenous tribe of Davao City                  | **₱1,500 monthly stipend** (2026 Citizen's Charter). See the note below.                                                                                                                                                          |
 | **Medical and Law Education Assistance Program**               | Davao City residents admitted to a Davao City-based medical or law school | A full or half scholarship grant plus a book allowance. See the note below.                                                                                                                                                       |
 
 **Medical and Law:** the charter describes a "full/half scholarship grant" covering tuition, miscellaneous and other fees assessed by the school, plus a book allowance "amounting to Twenty Thousand Pesos (P20,000.00) and Ten Thousand Pesos (P10,000.00) respectively" for medical school, and "Eight Thousand Pesos (P8,000.00) and Four Thousand Pesos (P4,000.00) respectively" for law school. It does not say which allowance goes with which grant, so ask the EBSU.
@@ -28,7 +28,7 @@ The archived Technical and Vocational page (2024) says the benefit is paid to th
 
 ## 2) STEP Qualifications
 
-The 2024 Citizen's Charter lists only "Resident of Davao City". The archived EBSU STEP page (2024) gives these qualifications:
+The 2026 Citizen's Charter lists only "Resident of Davao City". The archived EBSU STEP page (2024) gives these qualifications:
 
 - A **resident of Davao City** with good moral character.
 - From an **indigent or below-average income family**, as pre-determined by the City Social Welfare and Development Office (CSWDO).
@@ -43,7 +43,7 @@ To check whether a school and course are CHED-recognized, see CHED Region XI's [
 
 ## 3) Documents
 
-For STEP, STEP-FA, SEAP and Technical and Vocational, the 2024 Citizen's Charter lists:
+For STEP, STEP-FA, SEAP and Technical and Vocational, the 2026 Citizen's Charter lists:
 
 **Initial requirements**
 
@@ -93,4 +93,4 @@ There is no fee to apply.
 
 ---
 
-_Sources: [City Government of Davao Citizen's Charter, Volume II (2024 revision, archived copy)](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), pp. 337–350; [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/); [EBSU office page](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) (email); archived EBSU program pages, July 2024: [STEP](https://web.archive.org/web/20240725032746/https://ebsu.davaocity.gov.ph/index.php/scholarship-on-tertiary-education-program/), [Technical and Vocational](https://web.archive.org/web/20240725023643/https://ebsu.davaocity.gov.ph/index.php/technical-and-vocational-skills-training-program/), [Financial Assistance for Lumad](https://web.archive.org/web/20240725033458/https://ebsu.davaocity.gov.ph/index.php/financial-assistance-for-lumad/); City Government of Davao news on [EBSU applications, April 2025](https://davaocity.gov.ph/education/ebsu-to-accept-scholarship-applications-starting-april-21/) and [IP and Moro scholarships, April 2025](https://davaocity.gov.ph/education/city-govt-grants-scholarship-to-ip-moro-students/); [SunStar Davao, April 2026](https://www.sunstar.com.ph/davao/davao-city-ebsu-scholarship-now-open) (as reported); [CHED Region XI list of HEIs and programs](https://ro11.ched.gov.ph/list-of-heis-and-programs/). Last verified: 2026-12-14._
+_Sources: [City Government of Davao Citizen's Charter 2026, Volume II (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), pp. 390–402; [EBSU eScholar portal](https://ebsu-escholar.davaocity.gov.ph/); [EBSU office page](https://davaocity.gov.ph/departments/economic-development/education-benefit-system-unit/) (email); archived EBSU program pages, July 2024: [STEP](https://web.archive.org/web/20240725032746/https://ebsu.davaocity.gov.ph/index.php/scholarship-on-tertiary-education-program/), [Technical and Vocational](https://web.archive.org/web/20240725023643/https://ebsu.davaocity.gov.ph/index.php/technical-and-vocational-skills-training-program/), [Financial Assistance for Lumad](https://web.archive.org/web/20240725033458/https://ebsu.davaocity.gov.ph/index.php/financial-assistance-for-lumad/); City Government of Davao news on [EBSU applications, April 2025](https://davaocity.gov.ph/education/ebsu-to-accept-scholarship-applications-starting-april-21/) and [IP and Moro scholarships, April 2025](https://davaocity.gov.ph/education/city-govt-grants-scholarship-to-ip-moro-students/); [SunStar Davao, April 2026](https://www.sunstar.com.ph/davao/davao-city-ebsu-scholarship-now-open) (as reported); [CHED Region XI list of HEIs and programs](https://ro11.ched.gov.ph/list-of-heis-and-programs/). Last verified: 2026-12-29._

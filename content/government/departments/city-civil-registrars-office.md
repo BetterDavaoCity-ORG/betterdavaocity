@@ -38,4 +38,4 @@ The City's page also describes a Batch Request Entry System (BREQS) station at t
 
 ---
 
-_Sources: [City Civil Registrar's Office](https://davaocity.gov.ph/city-civil-registrars-office/) page and the [Citizen's Charter, Revised, Volume I (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Government of Davao. Last verified: 2026-12-08._
+_Sources: [City Civil Registrar's Office](https://davaocity.gov.ph/city-civil-registrars-office/) page and the [Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Civil Registrar's Office services (pp. 365-429), City Government of Davao. Last verified: 2026-12-29._

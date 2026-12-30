@@ -6,26 +6,25 @@ The city-owned public markets are operated by the **City Economic Enterprise** u
 
 ## How to Get a Stall
 
-Vacant stalls are leased through a **raffle**, per the 2024 Citizen's Charter (City Economic Enterprise, "Leasing of Market Stalls to the Public through Raffling"). It is open to **residents of Davao City**.
+Vacant stalls are leased through a **raffle**, per the 2026 Citizen's Charter (City Economic Enterprise, "Leasing of Market Stalls to the Public through Raffling"). It is open to **residents of Davao City**.
 
 **Requirements:**
 
-- Notarized application letter on the prescribed form (from the Market Supervisor)
+- Notarized application letter on the prescribed form (from the Market Supervisor), 3 originals
 - Birth certificate (1 original, 1 photocopy), from the PSA or the Local Civil Registrar
 - Official receipt for the **₱400 application fee** (non-refundable), paid at a City Treasurer's Office district office
-- Bank certificate as proof of financial capacity
 - Two recent 2×2 ID pictures
 
 **Steps:**
 
-1. Watch for a **Notice of Vacancy**. It is posted for at least 10 days on the City Hall bulletin board, on the vacant stall, and in a visible place in the market.
+1. Watch for a **Notice of Vacancy**. It is posted for at least 10 days on the City Hall bulletin board, on the vacant stall, and in a visible place in the market, and may also be posted on the City Government of Davao Facebook page.
 2. Submit your application letter and requirements to pre-qualify for the raffle. The Market Committee validates the applicants and posts the names of qualified bidders.
 3. Be present at the raffle of the vacant stall.
 4. If you win, sign the contract.
 5. Pay the **occupancy fee** (see below) using the Tax Order of Payment the Market Supervisor issues.
 6. Occupy the stall.
 
-The charter puts the total processing time at about 3 hours 55 minutes, not counting the posting period. Ask the **Market Supervisor** of the market you want, or the City Economic Enterprise, about current vacancies.
+The charter puts the total processing time at about 4 hours, not counting the posting period. Ask the **Market Supervisor** of the market you want, or the City Economic Enterprise, about current vacancies.
 
 ---
 
@@ -76,12 +75,12 @@ Better-located stalls pay an **added percentage**: front corner stalls 20%, fron
 ## How and When to Pay
 
 1. Get the **Tax Order of Payment** from the Economic Enterprise Unit of the Market Master.
-2. Get a priority number from the Officer of the Day at the City Treasurer's Office collection unit, then pay at window 2 of the CTO District Office or the market's collection unit. The 2024 Citizen's Charter puts processing at about 13 minutes.
+2. Get a priority number from the Officer of the Day at the City Treasurer's Office collection unit, then pay at window 2 of the CTO District Office or the market's collection unit. The 2026 Citizen's Charter puts processing at about 13 minutes.
 3. Keep your official receipt.
 
 **Monthly rentals are due within the first 20 days of the month.** Late payment carries a **25% surcharge** plus **2% interest per month**, up to 36 months.
 
-Market certifications and clearances for stall holders are also issued by the Treasurer's Office (Bankerohan Public Market collection unit), with a ₱50 secretary's fee listed in the 2024 Citizen's Charter.
+Market certifications and clearances for stall holders are also issued by the Treasurer's Office (Bankerohan Public Market collection unit), with a ₱50 secretary's fee listed in the 2026 Citizen's Charter.
 
 ---
 
@@ -96,4 +95,4 @@ Market certifications and clearances for stall holders are also issued by the Tr
 
 ---
 
-_Sources: City Government of Davao Citizen's Charter (2024 revision): [Volume I](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Economic Enterprise section (stall raffle); [Volume II](https://web.archive.org/web/2025/https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-II_20240426.pdf), City Treasurer's Office market fees (Annex 13, Sec. 347-348) and office directory; [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) and [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/) pages. Last verified: 2026-11-23._
+_Sources: [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/): Volume I, City Economic Enterprise section (stall raffle, pp. 471-472); Volume II, City Treasurer's Office market fees (Annex 13, Sec. 347-348, pp. 198-201), market certifications (pp. 204-206) and office directory (p. 705); [City Economic Enterprise](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/) and [City Treasurer's Office](https://davaocity.gov.ph/departments/fiscal-management/city-treasurers-office/) pages. Last verified: 2026-12-29._

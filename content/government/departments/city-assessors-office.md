@@ -13,15 +13,16 @@ The City Assessor's Office values land, buildings and machinery in Davao City fo
 
 **Assessments**
 
-- New assessment of a building, condominium, land, machinery, or public land
+- New assessment of a building, condominium, land (titled or untitled), machinery, or public land
 - Subdivision, consolidation and segregation of land
 - Transfer of assessment of land and buildings (when a property changes owner)
-- Cancellation of assessment of land and buildings
+- Cancellation of the assessment of a building, improvement, agricultural crops or machinery when it has been demolished
 - Re-classification of a property
-- Re-assessment disputes, for a physical change to the property or for wrong information in the records
+- Re-assessment after a physical change to the property, or after part of it is destroyed (not for land)
+- Re-assessment disputes over wrong information in the records
 
 Certified true copies of tax declarations (electronic printouts) are also issued at the office's district offices in Bunawan, Talomo, Toril, Tugbok and Calinan.
 
 ---
 
-_Sources: [City Assessor's Office](https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/) page and the [Citizen's Charter, Revised, Volume I (2024)](https://www.davaocity.gov.ph/wp-content/uploads/2024/05/CITY-GOVERNMENT-OF-DAVAO_REVISED-CC_VOLUME-I_20240426.pdf), City Government of Davao. Last verified: 2026-12-10._
+_Sources: [City Assessor's Office](https://davaocity.gov.ph/departments/fiscal-management/city-assessors-office/) page and the [Citizen's Charter 2026, Volume I (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), City Assessor's Office services (pp. 217-352), City Government of Davao. Last verified: 2026-12-29._
