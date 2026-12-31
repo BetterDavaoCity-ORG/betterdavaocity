@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Davao-Bukidnon Road, Talomo, Davao City",
+        "map": "City College of Davao"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "president@ccd.edu.ph",
+        "href": "mailto:president@ccd.edu.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/CityCollegeofDavaoOfficial",
+        "href": "https://www.facebook.com/CityCollegeofDavaoOfficial/"
+      }
+    ],
+    "source": {
+      "label": "City College of Davao, City Government of Davao",
+      "url": "https://davaocity.gov.ph/city-college-of-davao/"
+    }
+  }
+}

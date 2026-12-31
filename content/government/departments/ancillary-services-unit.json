@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Rooms 7, 8 and 9, Magsaysay Park Complex, Magsaysay Avenue, Davao City",
+        "map": "Ramon Magsaysay Park, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "asu@davaocity.gov.ph",
+        "href": "mailto:asu@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "Ancillary Services Unit",
+        "href": "https://www.facebook.com/people/Ancillary-Services-Unit/100095602269953/"
+      }
+    ],
+    "source": {
+      "label": "Ancillary Services Unit, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/"
+    }
+  }
+}

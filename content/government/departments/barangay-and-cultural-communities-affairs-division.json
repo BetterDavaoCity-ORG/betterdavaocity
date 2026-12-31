@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Room 3, Ground Floor, City Hall, San Pedro Street, Davao City",
+        "map": "Davao City Hall"
+      },
+      {
+        "label": "Email",
+        "value": "bccad@davaocity.gov.ph",
+        "href": "mailto:bccad@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "Barangay and Cultural Communities Affairs Division - BCCAD",
+        "href": "https://www.facebook.com/people/Barangay-and-Cultural-Communities-Affairs-Division-BCCAD/100086935406096/"
+      }
+    ],
+    "source": {
+      "label": "Davao City Departments, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/"
+    }
+  }
+}

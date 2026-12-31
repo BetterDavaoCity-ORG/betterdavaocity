@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Purok 7, Bago Oshiro, Tugbok District, Davao City",
+        "map": "Davao City Treatment and Rehabilitation Center for Drug Dependents"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "dctrcdd@gmail.com",
+        "href": "mailto:dctrcdd@gmail.com"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/DCTRCDD",
+        "href": "https://www.facebook.com/DCTRCDD"
+      }
+    ],
+    "source": {
+      "label": "Davao City Treatment and Rehabilitation Center for Drug Dependents, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/davao-city-treatment-and-rehabilitation-center-for-drug-dependents/"
+    }
+  }
+}

@@ -205,8 +205,11 @@ pages:
 
   - name: 'Davao City Treatment and Rehabilitation Center for Drug Dependents'
     slug: 'davao-city-treatment-and-rehabilitation-center'
+    acronym: 'DCTRCDD'
     group: 'health-social'
     topic: 'health-services'
+    description: 'Runs a residential drug rehabilitation program of at least six months, and issues certificates of rehabilitation to former residents.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/davao-city-treatment-and-rehabilitation-center-for-drug-dependents/'
     heads:
       - name: 'Dr. Michelle Maville B. Schlosser'
         position: 'Officer-In-Charge'
@@ -217,8 +220,11 @@ pages:
 
   - name: 'Integrated Gender and Development Division'
     slug: 'integrated-gender-and-development-division'
+    acronym: 'IGDD'
     group: 'health-social'
     topic: 'social-welfare'
+    description: 'Helps women and children who have experienced violence with free legal consultations and referrals, and provides speakers for gender-related trainings.'
+    officePage: 'https://davaocity.gov.ph/departments/social-services/integrated-gender-and-development-division/'
     heads:
       - name: 'Ms. Lorna B. Mandin'
         position: 'Officer-In-Charge'
@@ -227,14 +233,25 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 205 or 339'
+      # From the office's Facebook page and City news of March 10, 2025, not the
+      # Directory. 226-8011 is left out: the 2026 Charter marks it as a fax line
+      # and the Facebook page does not list it (see docs/data-sources.md).
+      - display: '0939 896 7296'
+        tel: '+639398967296'
+        note: 'mobile'
 
   - name: 'City Anti-Drug Abuse Council'
     slug: 'city-anti-drug-abuse-council'
     acronym: 'CADAC'
     group: 'health-social'
+    description: "Leads the City's drug abuse prevention work, with education campaigns in schools and communities and training for barangay anti-drug councils."
     officePage: 'https://davaocity.gov.ph/departments/social-services/cmo-sports-cadac/'
-    # Heads left out: the Directory names Jaffar U. Marohomsalic, the
-    # office's City page names Michael Denton P. Aportadera.
+    # The office's City page still names Michael Denton P. Aportadera; City
+    # news from July to November 2026 names Jaffar Marohomsalic, as the
+    # Directory does (see docs/data-sources.md).
+    heads:
+      - name: 'Jaffar U. Marohomsalic'
+        position: 'Action Officer'
     contact: '225-1216'
     phones:
       - display: '(082) 225-1216'
@@ -294,7 +311,20 @@ pages:
 
   - name: 'Peace 911'
     slug: 'peace-911'
+    aliases: ['Center for Peacebuilding']
     group: 'safety'
+    description: "Coordinates the City's peacebuilding programs, helps focus barangays with peace and development requests, and assists former rebels."
+    officePage: 'https://davaocity.gov.ph/peace-911/'
+    # On the Departments page only, so there is no Directory `contact`. Phone
+    # and head from the office's City page; City news of March and September
+    # 2026 names the same head (see docs/data-sources.md).
+    heads:
+      - name: 'Atty. Jonah Margarette F. Presto'
+        position: 'Officer-In-Charge'
+    phones:
+      - display: '(082) 241-1000'
+        tel: '+63822411000'
+        note: 'local 279'
 
   - name: 'Davao City Local Disaster Risk Reduction and Management Office'
     slug: 'disaster-risk-reduction-and-management-office'
@@ -319,8 +349,14 @@ pages:
   - name: 'Public Safety and Security Office'
     slug: 'public-safety-and-security-office'
     acronym: 'PSSO'
-    aliases: ['Public Safety and Security Command Office']
+    aliases:
+      [
+        'Public Safety and Security Command Office',
+        'Public Safety and Security Command Center',
+        'PSSCC',
+      ]
     group: 'safety'
+    description: "Coordinates the city's security and safety units, handles requests to view CCTV footage, approves event security plans and registers drones."
     officePage: 'https://davaocity.gov.ph/public-safety-and-security-office/'
     heads:
       - name: 'PLtCol. Angel B. Sumagaysay (Ret)'
@@ -356,9 +392,14 @@ pages:
     slug: 'vices-regulation-unit'
     acronym: 'VRU'
     group: 'safety'
+    description: "Enforces the City's anti-smoking and liquor ban ordinances, and gives free counseling to people who want to quit smoking."
     officePage: 'https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/'
-    # Heads left out: the Directory names Jacy Jay B. Francia, the office's
-    # City page names Hernando Q. Las.
+    # The office's City page (last changed in 2022) still names Hernando Q.
+    # Las; City news from January to November 2026 names Jacy Jay Francia, as
+    # the Directory does (see docs/data-sources.md).
+    heads:
+      - name: 'Mr. Jacy Jay B. Francia'
+        position: 'Acting Head'
     contact: '224-0079'
     phones:
       - display: '(082) 224-0079'
@@ -393,6 +434,7 @@ pages:
     aliases: ['Ancillary Service Unit']
     group: 'public-works'
     topic: 'infrastructure-public-works'
+    description: 'Clears drainage to help prevent flooding, and removes illegal vendors and structures from sidewalks and streets.'
     officePage: 'https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/'
     heads:
       - name: 'Mr. Paul Previldo E. Bermejo'
@@ -472,23 +514,33 @@ pages:
 
   - name: 'City Cooperative Development Office'
     slug: 'city-cooperative-development-office'
+    acronym: 'CCDO'
     aliases: ['City Cooperative and Development Office']
     group: 'livelihood'
     topic: 'business'
+    description: 'Helps cooperatives register, train and meet CDA rules, and offers livelihood skills training and zero-interest loans.'
+    officePage: 'https://davaocity.gov.ph/departments/economic-development/city-cooperative-development-office/'
+    # The Directory names Ms. Donna P. España; City news from December 2025 to
+    # October 2026 names Prialyn Carpio (see docs/data-sources.md).
     heads:
-      - name: 'Ms. Donna P. España'
+      - name: 'Prialyn Carpio'
         position: 'Officer-In-Charge'
     contact: '241-1000 Local 354/357'
     phones:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 354 or 357'
+      # From City news of May 21 and October 2, 2025, not the Directory.
+      - display: '(082) 225-0393'
+        tel: '+63822250393'
 
   - name: 'Davao City Investment Promotion Center'
     slug: 'davao-city-investment-promotion-center'
     acronym: 'DCIPC'
     group: 'livelihood'
     topic: 'business'
+    description: "Promotes the city to investors, helps them with local permits, and handles applications for the City's investment incentives."
+    officePage: 'https://davaocity.gov.ph/departments/economic-development/davao-city-investment-promotion-center/'
     heads:
       - name: 'Ms. April Marie C. Dayap'
         position: 'Officer-In-Charge'
@@ -496,12 +548,18 @@ pages:
     phones:
       - display: '(082) 227-2860'
         tel: '+63822272860'
+      # From the office's City page, not the Directory.
+      - display: '(082) 285-5750'
+        tel: '+63822855750'
 
   - name: 'City Economic Enterprise Office'
     slug: 'city-economic-enterprise-office'
+    acronym: 'CEE'
     aliases: ['City Economic Enterprises']
     group: 'livelihood'
     topic: 'business'
+    description: "Runs the City's public markets, cemeteries, slaughterhouses, Sta. Ana Port and the Davao City Recreation Center (Almendras Gym)."
+    officePage: 'https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/'
     heads:
       - name: 'Mr. Maximo P. Macalipes, Jr. MPA, MPM'
         position: 'Economic Enterprise Manager'
@@ -510,15 +568,24 @@ pages:
       - display: '(082) 241-1000'
         tel: '+63822411000'
         note: 'local 218'
+      # From the office's City page and the 2026 Charter, not the Directory.
+      - display: '(082) 225-3240'
+        tel: '+63822253240'
 
   - name: 'City Tourism Operations Office'
     slug: 'city-tourism-operations-office'
+    acronym: 'CTOO'
     group: 'livelihood'
+    description: 'Promotes tourism, helps visitors with information, and issues the yearly City Tourism Certificate that tourism businesses need.'
+    officePage: 'https://davaocity.gov.ph/departments/economic-development/city-tourism-operations-office/'
     heads:
       - name: 'Mr. Willenito P. Tormis, Jr.'
         position: 'Office-In-Charge'
     contact: '222-1956-59'
     phones:
+      # From City news of September to November 2026, not the Directory.
+      - display: '(082) 285-5755'
+        tel: '+63822855755'
       - display: '(082) 222-1956'
         tel: '+63822221956'
         note: 'or any line up to 222-1959'
@@ -547,8 +614,10 @@ pages:
   # -------------------------------------------------------------- community
   - name: 'City College of Davao'
     slug: 'city-college-of-davao'
+    acronym: 'CCD'
     group: 'community'
     topic: 'education'
+    description: "Runs the City's own college, which offers bachelor's degree programs with free tuition."
     officePage: 'https://davaocity.gov.ph/city-college-of-davao/'
     heads:
       - name: 'Dr. Wenefredo E. Cagape, EdD, PhD'
@@ -604,6 +673,9 @@ pages:
   - name: 'Museo Dabawenyo'
     slug: 'museo-dabawenyo'
     group: 'community'
+    description: "Runs the City's museum of Davao history, culture and arts, with free admission and guided tours."
+    # This page still shows the address from before the museum's 2025 move.
+    officePage: 'https://davaocity.gov.ph/departments/economic-development/museo-dabawenyo/'
     heads:
       - name: 'Mr. Jason Maverick U. Arceo'
         position: 'Officer-In-Charge'
@@ -614,7 +686,16 @@ pages:
 
   - name: 'Davao City Culture and the Arts Office'
     slug: 'davao-city-culture-and-the-arts-office'
+    aliases:
+      [
+        'Davao City Office for Culture and the Arts',
+        'DCOCA',
+        'Office for Culture and the Arts',
+        'Office of Culture, Arts, and Heritage',
+        'OCAH',
+      ]
     group: 'community'
+    description: "Supports Dabawenyo artists and cultural workers, and promotes the city's culture and heritage."
     heads:
       - name: 'Mr. Oscar G. Casaysay'
         position: 'Officer-in-Charge'
@@ -626,7 +707,10 @@ pages:
 
   - name: 'Sports Development Division'
     slug: 'sports-development-division'
+    acronym: 'SDD'
+    aliases: ['City Sports Development Division', 'City Sports']
     group: 'community'
+    description: 'Helps athletes and sports groups with competitions and equipment, endorses sports events, and runs free sports training for young people.'
     heads:
       - name: 'Mr. Michael Denton P. Aportadera'
         position: 'Acting Head'
@@ -641,9 +725,13 @@ pages:
     slug: 'davao-city-muslim-affairs-office'
     acronym: 'DCMAO'
     group: 'community'
-    # Heads left out: the Directory gives "Mr. Gabriel F. Nakan,
-    # Chairman-Council of 11 Tribal Deputy Mayors", which does not read as
-    # this office's head.
+    description: 'Links Muslim residents to government assistance and to local and national offices, and runs programs for Muslim communities.'
+    # The Directory gives "Mr. Gabriel F. Nakan, Chairman-Council of 11 Tribal
+    # Deputy Mayors"; City news of July 2, 2026 says Arumpac replaced him as
+    # this office's chairman on June 30 (see docs/data-sources.md).
+    heads:
+      - name: 'Pamikeren Latip P. Arumpac Jr.'
+        position: 'Chairman'
     contact: '293-6065'
     phones:
       - display: '(082) 293-6065'
@@ -654,6 +742,7 @@ pages:
     acronym: 'BCCAD'
     aliases: ['Barangay Cultural Community Affairs Office']
     group: 'community'
+    description: 'Works with the 182 barangays and cultural communities, and gives out barangay records and endorsements for studies or programs in barangays.'
     heads:
       - name: 'Mr. Julius I. Villafuerte'
         position: 'Officer-In-Charge'
@@ -665,7 +754,9 @@ pages:
 
   - name: 'Madrasah Comprehensive Development and Promotion Unit'
     slug: 'madrasah-comprehensive-development-and-promotion-unit'
+    acronym: 'MCDPU'
     group: 'community'
+    description: 'Runs the City program for traditional Madrasah education, registers Madrasah centers and mosques, and helps Muslim residents with religious documents.'
     officePage: 'https://davaocity.gov.ph/madrasah-comprehensive-development-and-promotion-unit/'
     heads:
       - name: 'Mr. Alim Jamal S. Munib'

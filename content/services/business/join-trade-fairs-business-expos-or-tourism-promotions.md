@@ -17,8 +17,8 @@ No citywide calendar of trade fairs or application procedure is published on the
 ## Contacts
 
 - **City Tourism Operations Office**
-  2nd Floor, Pasalubong Center, Palma Gil St., Davao City
-  Phone: (082) 222-1956, 222-1957 or 222-1958; mobile 0995-136-5173 (Globe) or 0968-223-0613 (Smart)
+  4th Floor, Davao City Tourism, Investment and Promotions Building, Palma Gil St., Davao City
+  Phone: (082) 285-5755, or (082) 222-1956, 222-1957 or 222-1958; mobile 0995-136-5173 (Globe) or 0968-223-0613 (Smart)
   Email: ctoo@davaocity.gov.ph
 - **Business Bureau**
   Ground Floor, Sangguniang Panlungsod Bldg., Davao City
@@ -26,4 +26,4 @@ No citywide calendar of trade fairs or application procedure is published on the
 
 ---
 
-_Sources: [Davao City tourism website](https://tourism.davaocity.gov.ph/) and its [contact page](https://tourism.davaocity.gov.ph/contact-us/); [Business Bureau](https://www.davaocity.gov.ph/?p=1391) page; landline numbers from the [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Volume II, list of offices (p. 707). Last verified: 2026-12-29._
+_Sources: [Davao City tourism website](https://tourism.davaocity.gov.ph/) and its [contact page](https://tourism.davaocity.gov.ph/contact-us/); [City Tourism Operations Office](https://davaocity.gov.ph/departments/economic-development/city-tourism-operations-office/) page (address); City news of [November 18, 2026](https://davaocity.gov.ph/tourism/ctoo-unveils-pasko-fiesta-sayawan-guidelines/) ((082) 285-5755); [Business Bureau](https://www.davaocity.gov.ph/?p=1391) page; other tourism landline numbers from the [City Government of Davao Citizen's Charter 2026 (August 2026 edition)](https://davaocity.gov.ph/transparency/citizens-charter-handbook/), Volume II, list of offices (p. 707). Last verified: 2026-12-31._
