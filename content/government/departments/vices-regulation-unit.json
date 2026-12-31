@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Door 7, Ramon Magsaysay Park, Davao City",
+        "map": "Vices Regulation Unit, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Friday, 8:00 AM to 5:00 PM"
+      },
+      {
+        "label": "Email",
+        "value": "vru@davaocity.gov.ph",
+        "href": "mailto:vru@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "Vices Regulation Unit, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/"
+    }
+  }
+}

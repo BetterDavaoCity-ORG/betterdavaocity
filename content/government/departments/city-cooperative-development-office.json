@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "3rd Floor, City Hall Annex Building, 113 A. Pichon St., Davao City",
+        "map": "Davao City Hall Annex Building"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "coop@davaocity.gov.ph",
+        "href": "mailto:coop@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/DavaoCCDO",
+        "href": "https://www.facebook.com/DavaoCCDO/"
+      }
+    ],
+    "source": {
+      "label": "City Cooperative Development Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/economic-development/city-cooperative-development-office/"
+    }
+  }
+}

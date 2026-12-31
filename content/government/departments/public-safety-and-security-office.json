@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Daang Patnubay, corner Aquino Street, SIR Phase II, Matina, Davao City",
+        "map": "Public Safety and Security Command Center, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "psso@davaocity.gov.ph",
+        "href": "mailto:psso@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/PSSODavao",
+        "href": "https://www.facebook.com/PSSODavao/"
+      }
+    ],
+    "source": {
+      "label": "Public Safety and Security Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/public-safety-and-security-office/"
+    }
+  }
+}

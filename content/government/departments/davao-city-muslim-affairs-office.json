@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Magsaysay Park, Davao City",
+        "map": "Ramon Magsaysay Park, Davao City"
+      },
+      {
+        "label": "Email",
+        "value": "dcmao@davaocity.gov.ph",
+        "href": "mailto:dcmao@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "Davao City Muslim Affairs Office gets two new vehicles, City Government of Davao, November 24, 2025",
+      "url": "https://davaocity.gov.ph/local-government/davao-city-muslim-affairs-office-gets-two-new-vehicles/"
+    }
+  }
+}

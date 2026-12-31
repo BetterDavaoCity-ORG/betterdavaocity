@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Room 9, Mezzanine Floor, City Hall Building, San Pedro St., Davao City",
+        "map": "Davao City Hall"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "",
+        "lines": [
+          {
+            "value": "igdo@davaocity.gov.ph",
+            "href": "mailto:igdo@davaocity.gov.ph"
+          },
+          {
+            "value": "igdd.davao@gmail.com",
+            "href": "mailto:igdd.davao@gmail.com"
+          }
+        ]
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/igdd.davao",
+        "href": "https://www.facebook.com/igdd.davao"
+      }
+    ],
+    "source": {
+      "label": "Integrated Gender and Development Division, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/integrated-gender-and-development-division/"
+    }
+  }
+}

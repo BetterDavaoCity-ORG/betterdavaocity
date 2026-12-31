@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Room 15, 2nd Floor, City Hall Building, City Hall Drive, Davao City",
+        "map": "Davao City Hall"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "cee@davaocity.gov.ph",
+        "href": "mailto:cee@davaocity.gov.ph"
+      }
+    ],
+    "source": {
+      "label": "City Economic Enterprise Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/"
+    }
+  },
+  "services": [
+    {
+      "category": "business",
+      "slug": "rent-stalls-in-public-markets"
+    },
+    {
+      "category": "infrastructure-public-works",
+      "slug": "rent-stalls-in-public-markets-or-use-lgu-managed-cemeteries"
+    },
+    {
+      "category": "infrastructure-public-works",
+      "slug": "use-public-facilities-like-gyms-barangay-halls-or-multipurpose-centers"
+    }
+  ]
+}

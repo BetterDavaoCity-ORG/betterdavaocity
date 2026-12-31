@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Davao City Recreation Center (Almendras Gym), Quimpo Boulevard, Davao City",
+        "map": "Davao City Anti Drug Abuse Council (CADAC Davao)"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "adac@davaocity.gov.ph",
+        "href": "mailto:adac@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/CADACDavao",
+        "href": "https://www.facebook.com/CADACDavao"
+      }
+    ],
+    "source": {
+      "label": "City Anti-Drug Abuse Council, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/social-services/cmo-sports-cadac/"
+    }
+  }
+}

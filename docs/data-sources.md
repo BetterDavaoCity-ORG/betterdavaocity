@@ -258,6 +258,27 @@ footer © 2026; last checked 2026-12-07):
   the 2026 Citizen's Charter, Volume II (pp. 496 to 601, services 1 to 17).
   Its address, "CEO and OCBO Building, A. Pichon St.", is marked unverified
   (see "Needs verification").
+- Offices added 2026-12-31 (all checked that day). Each is the source of the
+  office's page and its `description`. Emails and Facebook links not credited
+  otherwise come from the Davao City Departments page:
+  - Davao City Treatment and Rehabilitation Center: [City page](https://davaocity.gov.ph/departments/social-services/davao-city-treatment-and-rehabilitation-center-for-drug-dependents/): address, hours, services and programs. City news of [November 6, 2026](https://davaocity.gov.ph/peace-and-order/dctrcdd-marks-23-years-of-transforming-lives-through-sustainable-recovery/): program length, monthly fees, email, and the Directory's phone and head (the City page and the Charter list give an older number, 293-0252). The 2026 Citizen's Charter, Volume II (pp. 387-388): certificate of rehabilitation. The Charter's office list says "Purok 5"; the City page and City news of November 7, 2025 say Purok 7, which is shown.
+  - Integrated Gender and Development Division: [City page](https://davaocity.gov.ph/departments/social-services/integrated-gender-and-development-division/): address, hours, email, role and services. The 2026 Citizen's Charter, Volume II (pp. 472-478): services. City news of [October 3, 2025](https://davaocity.gov.ph/peace-and-order/igdd-urges-public-to-recognize-report-domestic-violence/) and [March 7, 2025](https://davaocity.gov.ph/local-government/igdd-fight-vs-vaw-starts-with-awareness-report-cases-to-authority/): other places to seek help, economic abuse. The mobile number and igdd.davao@gmail.com come from City news of [March 10, 2025](https://davaocity.gov.ph/womens-month/igdd-various-women-concerns-addressed-through-annual-womens-summit/) and the office's Facebook page (read by the maintainer on 2026-12-31), which lists them with local 205. The City page and City news of March 7, 2025 also give 226-8011, but the Charter's office list (p. 707) marks it as a fax line and the Facebook page does not list it, so it is not shown.
+  - City Anti-Drug Abuse Council: [City page](https://davaocity.gov.ph/departments/social-services/cmo-sports-cadac/): role, address and hours. It carries the Sports Development Division's head and phone, but the council's own Google Maps pin (given by the maintainer on 2026-12-31) is in the same Recreation Center compound and gives the same 8 AM to 5 PM hours. Activities come from City news of [March 21, 2025](https://davaocity.gov.ph/peace-and-order/city-anti-drug-abuse-council-heightens-youth-education-vs-illegal-drugs/), [October 12](https://davaocity.gov.ph/peace-and-order/cadac-empowers-barangays-boosts-drug-free-community/), [October 27](https://davaocity.gov.ph/peace-and-order/cadac-firms-up-community-based-drug-abuse-prevention-programs/) and [November 24, 2026](https://davaocity.gov.ph/peace-and-order/davao-city-youth-leaders-tapped-for-drug-free-communities/); the last names Jaffar Marohomsalic "Action Officer", matching the Directory's name. Not in the 2026 Charter.
+  - Peace 911: [City page](https://davaocity.gov.ph/peace-911/): address, hours, email, phone (local 279) and head. The 2026 Citizen's Charter, Volume II (p. 622): barangay requests. [2025 Annual Report](https://davaocity.gov.ph/wp-content/uploads/2026/04/2025-P911-HIGHLIGHTS-OF-ACCOMPLISHMENTS.pdf): focus programs and 2025 activities. City news of [December 12, 2024](https://davaocity.gov.ph/peace-and-order/peace-911-leads-in-facilitating-frs-amnesty-applications/): amnesty and E-CLIP. City news of March 25, 2026 calls the same head "Acting Head". The line saying it is not an emergency hotline is ours.
+  - Public Safety and Security Office: [City page](https://davaocity.gov.ph/public-safety-and-security-office/): address, hours, email, flight permits, inspections and patrols. The 2026 Citizen's Charter, Volume II (pp. 644-662): CCTV, event security and drone services.
+  - Vices Regulation Unit: [City page](https://davaocity.gov.ph/departments/social-services/vices-regulation-unit/) (last changed in 2022): email and services. The unit's [own website](https://vrucms.davaocity.gov.ph/) (shows news up to November 2026): Door 7, office days, and the same phone and email. Rules and penalties come from the ordinances it links, [No. 0472-24](https://lissp2.davaocity.gov.ph/uploads/items/18168/Ordinance%20No.%200472-24.pdf) (sections 4, 9 and 11) and [No. 0489-24](https://lissp2.davaocity.gov.ph/uploads/items/17055/Ordinance%20No.%200489-24%20Comprehensive%20Liquor%20Code%20of%20DC.pdf) (sections 6 to 11, 15 and 17). The penalty tables were read as page images, because text extraction loses the merged cells. The 2026 Citizen's Charter, Volume II (pp. 673-676): the two permits. The unit's [own charter](https://vrucms.davaocity.gov.ph/citizens-charter/pdf): the ₱100 certification fee and ₱3,000 as the first-offense fine for smoking and liquor; the ordinances set no second-offense level for individuals, only for establishments, and the page says so. Head: City news of [November 27, 2026](https://davaocity.gov.ph/health/davao-city-firms-up-fight-vs-smoking-vaping/), matching the Directory.
+  - Ancillary Services Unit: [City page](https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/): address, hours and email. The 2026 Citizen's Charter, Volume I (pp. 19-20): drainage and sidewalk clearing. City news of [April 14, 2026](https://davaocity.gov.ph/local-government/asu-prioritizes-flood-hit-areas-for-clearing-operations/): barangay requests. The page's Roxas Night Market role is left out, since City news of May 2022 has the City Economic Enterprise taking vendor applications.
+  - City Cooperative Development Office: [City page](https://davaocity.gov.ph/departments/economic-development/city-cooperative-development-office/): address, hours, email and programs. The 2026 Citizen's Charter, Volume I (pp. 430-450): services and district offices. City news of [August 27, 2026](https://davaocity.gov.ph/local-government/davao-city-lgu-expands-livelihood-opportunities-for-dabawenyos/): loan amounts and terms. City news of [September 14, 2026](https://davaocity.gov.ph/local-government/ccdo-unveils-comprehensive-month-long-celebration-for-cooperatives/) gives start-up capital as ₱5,000 to ₱10,000 instead of ₱10,000 to ₱20,000; both are shown with dates. City news of [December 11, 2025](https://davaocity.gov.ph/local-government/davao-city-coop-turns-25/): accreditation requirement. City news of [October 15, 2026](https://davaocity.gov.ph/local-government/16th-cooperative-leaders-conversation-held/) names Prialyn Carpio Officer-in-Charge, as does news of December 11, 2025, so the Directory's Ms. Donna P. España (last named July 8, 2025) is not shown.
+  - Davao City Investment Promotion Center: [City page](https://davaocity.gov.ph/departments/economic-development/davao-city-investment-promotion-center/): address, hours, email, services and (082) 285-5750. The 2026 Citizen's Charter, Volume II (pp. 291-295): incentives and filing fee. City news of [July 11, 2025](https://davaocity.gov.ph/local-government/dcipc-boosts-promotions-initiatives-refines-investment-perks/) (help for investors) and [December 15, 2025](https://davaocity.gov.ph/local-government/expanded-tax-holidays-for-msmes-under-new-incentive-code-okd/) (amended code; its text was not opened, so no exemption terms are shown). The Charter's office list (p. 706) still gives "Room 7, Magsaysay Complex", which is not shown.
+  - City Economic Enterprise Office: [City page](https://davaocity.gov.ph/departments/fiscal-management/city-admin-economic-enterprise/): address, hours, email, services and (082) 225-3240 (also in the Charter's office list, Volume II p. 705). The 2026 Citizen's Charter, Volume I (p. 184 and pp. 466-491): services. City news of [November 19, 2026](https://davaocity.gov.ph/economy/cee-market-operation-revenue-up-10-12/) (the eight markets) and [July 6, 2026](https://davaocity.gov.ph/local-government/davao-city-reconstitutes-slaughterhouse-management-board/) (slaughterhouses).
+  - City Tourism Operations Office: [City page](https://davaocity.gov.ph/departments/economic-development/city-tourism-operations-office/): address, hours, email and services. The 2026 Citizen's Charter, Volume II (pp. 311-385): certificate types. City news of [October 15, 2026](https://davaocity.gov.ph/tourism/ctoo-tells-tourism-biz-owners-renew-register/): yearly renewal. City news of [November 18, 2026](https://davaocity.gov.ph/tourism/ctoo-unveils-pasko-fiesta-sayawan-guidelines/): (082) 285-5755. City news of October 19, 2026 confirms the 4th-floor address, so the trade fairs guide no longer gives the Pasalubong Center (the Charter's office list and the tourism site's undated contact page still do).
+  - City College of Davao: [City page](https://davaocity.gov.ph/city-college-of-davao/): address, hours and email. The 2026 Citizen's Charter, Volume II (pp. 678-699): services. City news of [August 6, 2025](https://davaocity.gov.ph/education/city-college-of-davao-enrollees-near-1000/) (programs, free tuition) and [August 9, 2023](https://davaocity.gov.ph/education/city-college-of-davao-classes-start/) (campus). The Departments page's ccd.edu.gov.ph email domain does not exist, so it is not shown.
+  - Museo Dabawenyo: City news of [May 13, 2025](https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/): location, opening hours and free admission. [City page](https://davaocity.gov.ph/departments/economic-development/museo-dabawenyo/): role and email; its Pichon St. address predates the 2025 move. The 2026 Citizen's Charter, Volume II (pp. 493-494): tours; its office list still gives the University Ave. address the museum has left.
+  - Davao City Culture and the Arts Office: No City page, Departments page entry or 2026 Charter section. Everything on its page comes from the City news items cited there (October 2, 2024 to September 15, 2026). The City uses several names for it; they are search aliases.
+  - Sports Development Division: the 2026 Citizen's Charter, Volume II (pp. 663-672): services; p. 708: address, matching the City Anti-Drug Abuse Council page. City news of [December 9, 2025](https://davaocity.gov.ph/sports/sports-organizers-told-to-submit-requests-3-months-before-events/) (road closures), [June 23, 2025](https://davaocity.gov.ph/local-government/city-govt-offers-free-school-for-sports-program-to-young-dabawenyo-athletes/) (free training) and [August 27, 2026](https://davaocity.gov.ph/education/ato-na-scholarship-for-student-athletes-opens-september-2026/) (ATO NA scholarship; [May 7, 2026](https://davaocity.gov.ph/education/davao-city-empowers-athletes-via-scholarship-program/) news adds that applicants must have represented the city; amounts left out because two City articles word them differently). ATO NA eligibility: [Executive Order No. 15, s. 2026](https://drive.google.com/file/d/1WRJRChKuTpQ%5F3MQY1x2Tlqi9FUIK1xDN/view), sections 2 and 3.
+  - Davao City Muslim Affairs Office: [Executive Order No. 19, s. 2024](https://davaocity.gov.ph/wp-content/uploads/2024/06/Signed%5FRCD-2024-107415%5FASD060624-35.QR%5F.pdf) (a scan, read by OCR): functions. City news of [November 24, 2025](https://davaocity.gov.ph/local-government/davao-city-muslim-affairs-office-gets-two-new-vehicles/): location and vehicles. City news of [July 2, 2026](https://davaocity.gov.ph/local-government/iranun-deputy-mayor-new-dcmao-chair/): Pamikeren Latip P. Arumpac Jr. became chairman on June 30, replacing Gabriel Nakan. That article credits EO 14; the City's list of executive orders says EO 19. Not in the 2026 Charter.
+  - Barangay and Cultural Communities Affairs Division: [City page](https://davaocity.gov.ph/departments/public-administration/barangay-and-cultural-commission-affairs-development/): role, address and community work. The page showed a site error in place of its text, which was read through the site's WordPress feed, so `index.yaml` has no `officePage` and the office page does not link to it. The 2026 Citizen's Charter, Volume I (pp. 27-39): services.
+  - Madrasah Comprehensive Development and Promotion Unit: [City page](https://davaocity.gov.ph/madrasah-comprehensive-development-and-promotion-unit/): role, address, hours, email and Facebook. The 2026 Citizen's Charter, Volume II (pp. 484-492): services. City news of [April 10, 2025](https://davaocity.gov.ph/local-government/citys-madrasah-centers-produce-3000-graduates-for-sy-2024-2025/): number of centers, free education.
 - Davao City Housing Office: no City page (the Departments page links it to
   "#"). Its office page (`davao-city-housing-office.md` and `.json`) and
   `description` come from the DCHO section of the 2026 Citizen's Charter,
@@ -451,6 +472,25 @@ offices, so the pin marks the building, not the office. "Davao City Disaster
 Risk Reduction and Management Office" (CDRRMO) was checked on 2026-12-13 and
 lands on a single pin, which Google gives as "Central 911, Bldg Daang
 Patnubay, Talomo".
+
+The map names for the offices added 2026-12-31 were checked that day with an
+automated browser, using the same search link the site builds. Each lands on a
+single pin whose address matches the page: "Davao City Hall" (Gender and
+Development, Peace 911, Economic Enterprise, Barangay and Cultural
+Communities), "Davao City Hall Annex Building" (Cooperative Development),
+"Ramon Magsaysay Park, Davao City" (Ancillary Services, Muslim Affairs,
+Madrasah unit; the pin marks the park, not the office), "Vices Regulation
+Unit, Davao City" (the office's own pin in the park, given by the maintainer),
+"Davao City Investment Promotion Center" (that office and Tourism, which share
+what Google calls the "DCIPC & CTOO Building"), "City College of Davao",
+"Museo Dabawenyo Event Center", "Public Safety and Security Command Center,
+Davao City", "Davao City Treatment and Rehabilitation Center for Drug
+Dependents" and "Davao City Recreation Center" (Sports Development; the pin
+marks the center). The Culture and the Arts Office uses the "Davao City
+Investment Promotion Center" pin, since it is in that building. The City
+Anti-Drug Abuse Council links its own pin, "Davao City Anti Drug Abuse Council (CADAC Davao)", given by
+the maintainer. The maintainer checked these pins by hand
+on 2026-12-31.
 
 ### Citizen's Charter 2026 check (December 2026)
 
@@ -690,17 +730,59 @@ empty.
 - City Accountant's Office: the Departments page links
   https://accounting.davaocity.gov.ph/, which did not respond on 2026-12-07,
   so `index.yaml` has no `officePage` for it. Add it back once the site loads.
-- Peace 911: neither City list gives a phone number, and the site's hotlines
-  page has no Peace 911 entry, so the office has no `link` or `phones`.
-- Office heads in `index.yaml` where the Directory and the office's own City
-  page disagree, so no head is shown: Vices Regulation Unit (Jacy Jay B. Francia; Hernando Q. Las) and
-  City Anti-Drug Abuse Council (Jaffar U. Marohomsalic at 225-1216; Michael
-  Denton P. Aportadera at 221-0031 on the office page). The City Anti-Drug
-  Abuse Council shows the Directory's 225-1216, with a `phoneCaveat` naming
-  221-0031.
-- Davao City Muslim Affairs Office: the Directory gives "Mr. Gabriel F. Nakan,
-  Chairman-Council of 11 Tribal Deputy Mayors", which does not read as this
-  office's head, so no head is shown.
+- City Anti-Drug Abuse Council phone: the Directory gives 225-1216, the
+  office's City page 221-0031 (the Sports Development Division's line), and its
+  Google Maps listing, which no one has claimed, 225-0102. The Directory's is
+  shown, with a `phoneCaveat`. No dated source gives a phone (all 19 City news
+  items since June 2024 checked 2026-12-31). Ask at adac@davaocity.gov.ph.
+- Davao City Muslim Affairs Office chairman's first name: the City writes
+  "Pamikeren" in July 2024, July 2026 and August 27, 2026 news (shown),
+  "Pamikiren" twice in July 2024 and "Pamikirin" once in October 2026. Confirm
+  when next in touch with the office (293-6065).
+- Davao City Treatment and Rehabilitation Center email: the City page's text and
+  City news of November 2025 and November 2026 all print dctrcdd@gmail.com, which
+  is shown. The Departments page gives dcdr@davaocity.gov.ph; the City uses
+  "DCDR" for its Davao City Disaster Radio, so that is probably a mix-up. Ask
+  the center (226-3664).
+- City Tourism Operations Office phone: 285-5755 is shown first because City
+  news of September to November 2026 uses it. The Directory (222-1956 to 59),
+  the 2026 Charter (222-1956 to 58) and the tourism website still give the
+  older lines, but no City news since June 2024 does.
+- City Cooperative Development Office phone: City news of May 21 and October 2,
+  2025 gives 225-0393, shown with the Directory's 241-1000 local 354/357. Its
+  City page gives 225-0305 and 225-1346, and the 2026 Charter (Vol II p. 706)
+  locals 356 and 354.
+- City Cooperative Development Office start-up loans: City news of November and
+  December 2024, March 25 and August 27, 2026 gives ₱10,000 to ₱20,000; only
+  September 14, 2026 gives ₱5,000 to ₱10,000. Both are shown.
+- Museo Dabawenyo opening hours: City news of May 13, 2025 gives Monday to
+  Saturday, 8:30 AM to 5:30 PM (shown, with its date). The museum's Facebook page
+  gives Monday to Friday, 8:30 AM to 5:00 PM, closed on weekends, but was "updated
+  about 2 years ago" (read by the maintainer on 2026-12-31), before the Mabini
+  Street location opened. The page asks residents to call before a Saturday
+  visit. Ask the museum (222-6011) if it opens on Saturdays.
+- Davao City Culture and the Arts Office: no City source gives an address, hours
+  or email, and its mobile number appears only in the Directory. The address
+  shown (2nd Floor, Davao City Tourism, Investment and Promotions Building) was
+  given by the maintainer on 2026-12-31 and carries the "Needs verification"
+  stamp. Edge Davao (May 2025) puts the office "temporarily" in the same
+  building, but no source found gives the floor. Record where the address was
+  published, then remove the stamp.
+- ATO NA scholarship: when the next applications open. SunStar Davao,
+  [Athletes scholarship applications open](https://www.sunstar.com.ph/davao/sports/athletes-scholarship-applications-open)
+  (September 2026; text supplied by the maintainer on 2026-12-31, because the
+  site refuses automated access), says they ran from September 7 to 30, 2026,
+  shown as reported. No City source gives the dates or says if they were
+  extended. Eligibility comes from Executive Order No. 15, s. 2026.
+- Vices Regulation Unit fine for drinking in public: Ordinance No. 0489-24 (sec.
+  15, item 3) sets ₱1,000, but City news of [April 8, 2026](https://davaocity.gov.ph/peace-and-order/over-700-public-drinking-liquor-ban-violators-apprehended/) and the
+  unit's own charter give ₱3,000 for liquor ban violations. Both are shown. Also
+  ask if the Permit to Sell has a ₱100 fee: the unit's charter lists it, the 2026
+  Citizen's Charter does not (224-0079).
+- Davao City Indigenous People's Affairs Office: City news of
+  [April 28, 2026](https://davaocity.gov.ph/local-government/davao-city-forms-ip-affairs-office/)
+  says Executive Order No. 14 created it. It is on neither City list, so it is
+  not in the directory.
 - City Administrator's Office: the Directory's "241-1000 Local 293/308-1153"
   is read as local 293 plus a direct line, (082) 308-1153.
 - City Archives and Records Office and Records and Correspondence Division:

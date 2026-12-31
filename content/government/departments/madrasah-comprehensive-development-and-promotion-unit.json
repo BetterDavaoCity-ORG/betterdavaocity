@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "1st Floor, Door 8, Magsaysay Park, Sta. Ana Avenue, Davao City",
+        "map": "Ramon Magsaysay Park, Davao City"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM; 7:00 AM to 3:30 PM during Ramadan (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "madrasah@davaocity.gov.ph",
+        "href": "mailto:madrasah@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/madrasahdavaocity",
+        "href": "https://www.facebook.com/madrasahdavaocity"
+      }
+    ],
+    "source": {
+      "label": "Madrasah Comprehensive Development and Promotion Unit, City Government of Davao",
+      "url": "https://davaocity.gov.ph/madrasah-comprehensive-development-and-promotion-unit/"
+    }
+  }
+}

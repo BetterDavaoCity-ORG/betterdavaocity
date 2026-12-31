@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Museo Dabawenyo Event Center, Mabini Street, Barangay 10-A, Davao City (behind Davao City National High School)",
+        "map": "Museo Dabawenyo Event Center"
+      },
+      {
+        "label": "Hours",
+        "value": "Monday to Saturday, 8:30 AM to 5:30 PM (as of May 2025). Call before a Saturday visit."
+      },
+      {
+        "label": "Email",
+        "value": "museo_dabawenyo@davaocity.gov.ph",
+        "href": "mailto:museo_dabawenyo@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/museodabawenyo",
+        "href": "https://www.facebook.com/museodabawenyo/"
+      }
+    ],
+    "source": {
+      "label": "City Government of Davao news, May 13, 2025",
+      "url": "https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "4th Floor, Davao City Tourism, Investment and Promotions Building, Palma Gil St., Davao City",
+        "map": "Davao City Investment Promotion Center"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "ctoo@davaocity.gov.ph",
+        "href": "mailto:ctoo@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/DavaoCityTourism",
+        "href": "https://www.facebook.com/DavaoCityTourism/"
+      }
+    ],
+    "source": {
+      "label": "City Tourism Operations Office, City Government of Davao",
+      "url": "https://davaocity.gov.ph/departments/economic-development/city-tourism-operations-office/"
+    }
+  },
+  "services": [
+    {
+      "category": "business",
+      "slug": "join-trade-fairs-business-expos-or-tourism-promotions"
+    }
+  ]
+}

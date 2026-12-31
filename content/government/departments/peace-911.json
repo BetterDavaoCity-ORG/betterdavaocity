@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Room 8-B, Mezzanine Floor, City Hall Building, City Hall Drive, San Pedro Street, Davao City",
+        "map": "Davao City Hall"
+      },
+      {
+        "label": "Hours",
+        "value": "8:00 AM to 5:00 PM (the City's page does not list the days)"
+      },
+      {
+        "label": "Email",
+        "value": "peace911@davaocity.gov.ph",
+        "href": "mailto:peace911@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/peace911official",
+        "href": "https://www.facebook.com/peace911official/"
+      }
+    ],
+    "source": {
+      "label": "Peace 911, City Government of Davao",
+      "url": "https://davaocity.gov.ph/peace-911/"
+    }
+  }
+}

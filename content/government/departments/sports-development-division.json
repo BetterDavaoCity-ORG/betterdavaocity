@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "facts": [
+      {
+        "label": "Where",
+        "value": "Davao City Recreation Center (Almendras Gym) compound, Quimpo Boulevard, Davao City",
+        "map": "Davao City Recreation Center"
+      },
+      {
+        "label": "Email",
+        "value": "sports@davaocity.gov.ph",
+        "href": "mailto:sports@davaocity.gov.ph"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook.com/citysportsdevelopmentdivision",
+        "href": "https://www.facebook.com/citysportsdevelopmentdivision/"
+      }
+    ],
+    "source": {
+      "label": "Citizen's Charter 2026, Volume II, City Government of Davao",
+      "url": "https://davaocity.gov.ph/transparency/citizens-charter-handbook/"
+    }
+  }
+}
